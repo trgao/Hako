@@ -36,7 +36,7 @@ struct AboutView: View {
                 Link("URLMacro", destination: #URL("https://github.com/alex-npmn/URLMacro"))
             }
         } photo: {
-            Image(uiImage: UIImage(named: "AppIcon.png")!)
+            Image(uiImage: UIImage(named: UIApplication.shared.alternateIconName == "AltAppIcon" ? "AltAppIcon.png" : "AppIcon.png")!)
                 .resizable()
                 .scaledToFill()
                 .frame(width: 60, height: 60)

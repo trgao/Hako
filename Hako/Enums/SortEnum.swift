@@ -8,7 +8,7 @@
 import Foundation
 
 enum SortEnum: String {
-    case listScore, mean, listUpdatedAt, animeTitle, animeStartDate, mangaTitle, mangaStartDate, noOfUsers
+    case listScore, mean, listUpdatedAt, animeTitle, animeStartDate, mangaTitle, mangaStartDate, noOfUsers, score, members, title, startDate
 
     func toParameter() -> String {
         switch self {
@@ -18,28 +18,36 @@ enum SortEnum: String {
         case .animeStartDate: return "anime_start_date"
         case .mangaTitle: return "manga_title"
         case .mangaStartDate: return "manga_start_date"
+        case .score: return "score"
+        case .members: return "members"
+        case .title: return "title"
+        case .startDate: return "start_date"
         default: return ""
         }
+    }
+
+    func toDirection() -> String {
+        self == .title ? "asc" : "desc"
     }
 
     func toString() -> String {
         switch self {
         case .listScore: return "By user score"
-        case .mean: return "By score"
+        case .mean, .score: return "By score"
         case .listUpdatedAt: return "By last update"
-        case .animeTitle, .mangaTitle: return "By title"
-        case .animeStartDate, .mangaStartDate: return "By start date"
-        case .noOfUsers: return "By members"
+        case .animeTitle, .mangaTitle, .title: return "By title"
+        case .animeStartDate, .mangaStartDate, .startDate: return "By start date"
+        case .noOfUsers, .members: return "By members"
         }
     }
 
     func toIcon() -> String {
         switch self {
-        case .listScore, .mean: return "star"
+        case .listScore, .mean, .score: return "star"
         case .listUpdatedAt: return "arrow.trianglehead.clockwise.rotate.90"
-        case .animeTitle, .mangaTitle: return "character"
-        case .animeStartDate, .mangaStartDate: return "calendar"
-        case .noOfUsers: return "person.2"
+        case .animeTitle, .mangaTitle, .title: return "character"
+        case .animeStartDate, .mangaStartDate, .startDate: return "calendar"
+        case .noOfUsers, .members: return "person.2"
         }
     }
 }

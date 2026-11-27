@@ -149,8 +149,7 @@ struct SeasonsView: View {
                                 }
                             }
                         } label: {
-                            Label("Menu", systemImage: "line.3.horizontal.decrease.circle")
-                                .labelStyle(.iconOnly)
+                            Label("Menu", systemImage: "line.3.horizontal.decrease.circle").labelStyle(.iconOnly)
                         }
                         .disabled(controller.loadingState == .loading)
                         .onChange(of: controller.sort) {

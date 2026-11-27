@@ -70,6 +70,7 @@ struct GroupDetailsView: View {
                             .padding(.vertical, 20)
                     }
                 }
+                .id("\(controller.sort)") // To reset scroll view to top position on sort change
                 .refreshable {
                     isRefresh = true
                 }
@@ -87,6 +88,23 @@ struct GroupDetailsView: View {
         .navigationBarTitleDisplayMode(.large)
         .navigationTitle(title ?? "")
         .toolbar {
+            Menu {
+                Picker("Sort", selection: $controller.sort) {
+                    ForEach(Constants.groupSorts, id: \.self) { sort in
+                        Label(sort.toString(), systemImage: sort.toIcon())
+                    }
+                }
+                .pickerStyle(.inline)
+                .labelsVisibility(.visible)
+            } label: {
+                Label("Menu", systemImage: "arrow.up.arrow.down.circle").labelStyle(.iconOnly)
+            }
+            .disabled(controller.loadingState == .loading || controller.loadingState == .paginating)
+            .onChange(of: controller.sort) {
+                Task {
+                    await controller.refresh()
+                }
+            }
             ShareLink(item: URL(string: "https://myanimelist.net/\(type.rawValue)/\(group)/\(id)")!) {
                 Image(systemName: "square.and.arrow.up")
             }

@@ -639,13 +639,13 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
         return response.data
     }
 
-    func getAnimeList(group: String, id: Int, page: Int) async throws -> [ThirdPartyListItem] {
-        let response = try await getTenraiResponse(urlExtend: "/anime?\(group)=\(id)&page=\(page)&limit=50&order_by=members&sort=desc", type: ThirdPartyListResponse.self)
+    func getAnimeList(group: String, id: Int, page: Int, sort: SortEnum) async throws -> [ThirdPartyListItem] {
+        let response = try await getTenraiResponse(urlExtend: "/anime?\(group)=\(id)&page=\(page)&limit=50&order_by=\(sort.toParameter())&sort=\(sort.toDirection())", type: ThirdPartyListResponse.self)
         return response.data
     }
 
-    func getMangaList(group: String, id: Int, page: Int) async throws -> [ThirdPartyListItem] {
-        let response = try await getTenraiResponse(urlExtend: "/manga?\(group)=\(id)&page=\(page)&limit=50&order_by=members&sort=desc", type: ThirdPartyListResponse.self)
+    func getMangaList(group: String, id: Int, page: Int, sort: SortEnum) async throws -> [ThirdPartyListItem] {
+        let response = try await getTenraiResponse(urlExtend: "/manga?\(group)=\(id)&page=\(page)&limit=50&order_by=\(sort.toParameter())&sort=\(sort.toDirection())", type: ThirdPartyListResponse.self)
         return response.data
     }
 

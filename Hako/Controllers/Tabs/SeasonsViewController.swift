@@ -38,11 +38,11 @@ class SeasonsViewController: ObservableObject {
 
     private func comparator(for sort: SortEnum) -> any SortComparator<MALListAnime> {
         switch sort {
-        case .mean:
+        case .score:
             return KeyPathComparator(\.node.mean, order: .reverse)
-        case .animeTitle:
+        case .title:
             return KeyPathComparator(\.node.title)
-        case .animeStartDate:
+        case .startDate:
             return KeyPathComparator(\.node.startDate, order: .reverse)
         default: return KeyPathComparator(\.node.numListUsers, order: .reverse)
         }

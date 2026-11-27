@@ -11,6 +11,8 @@ import Foundation
 class GroupDetailsViewController: ObservableObject {
     @Published var items: [ThirdPartyListItem] = []
     @Published var loadingState: LoadingEnum = .loading
+    @Published var sort: SortEnum = .members
+
     private var currentPage = 1
     private var canLoadMorePages = true
     private let group: String
@@ -35,9 +37,9 @@ class GroupDetailsViewController: ObservableObject {
         do {
             var itemsList: [ThirdPartyListItem] = []
             if type == .anime {
-                itemsList = try await networker.getAnimeList(group: group, id: id, page: currentPage)
+                itemsList = try await networker.getAnimeList(group: group, id: id, page: currentPage, sort: sort)
             } else if type == .manga {
-                itemsList = try await networker.getMangaList(group: group, id: id, page: currentPage)
+                itemsList = try await networker.getMangaList(group: group, id: id, page: currentPage, sort: sort)
             }
             currentPage = 2
             canLoadMorePages = !itemsList.isEmpty
@@ -59,9 +61,9 @@ class GroupDetailsViewController: ObservableObject {
         do {
             var itemsList: [ThirdPartyListItem] = []
             if type == .anime {
-                itemsList = try await networker.getAnimeList(group: group, id: id, page: currentPage)
+                itemsList = try await networker.getAnimeList(group: group, id: id, page: currentPage, sort: sort)
             } else if type == .manga {
-                itemsList = try await networker.getMangaList(group: group, id: id, page: currentPage)
+                itemsList = try await networker.getMangaList(group: group, id: id, page: currentPage, sort: sort)
             }
             currentPage += 1
             canLoadMorePages = !itemsList.isEmpty

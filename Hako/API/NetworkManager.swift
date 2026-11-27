@@ -715,7 +715,7 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func getAnimeReviewsList(id: Int, page: Int, sentiment: SentimentEnum) async throws -> [Review] {
-        var urlExtend = "/anime/\(id)/reviews?preliminary=true&page=\(page)"
+        var urlExtend = "/anime/\(id)/reviews?preliminary=true&spoilers=true&page=\(page)"
         if sentiment != .all {
             urlExtend += "&sentiment=\(sentiment.rawValue)"
         }
@@ -747,7 +747,7 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func getMangaReviewsList(id: Int, page: Int, sentiment: SentimentEnum) async throws -> [Review] {
-        var urlExtend = "/manga/\(id)/reviews?preliminary=true&page=\(page)"
+        var urlExtend = "/manga/\(id)/reviews?preliminary=true&spoilers=true&page=\(page)"
         if sentiment != .all {
             urlExtend += "&sentiment=\(sentiment.rawValue)"
         }

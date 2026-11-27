@@ -36,11 +36,12 @@ struct ReviewDetailsView: View {
                     if let recommended = item.tags?.filter({ $0 == "Recommended" || $0 == "Not Recommended" || $0 == "Mixed Feelings" }).first {
                         TagItem(text: recommended)
                     }
+                    if item.isSpoiler {
+                        TagItem(text: "Spoiler", systemImage: "exclamationmark.triangle.fill")
+                    }
                     Spacer()
                     if let score = item.score, score > 0 {
-                        Text("\(score) ⭐")
-                            .bold()
-                            .font(.subheadline)
+                        Text("\(score) ⭐").font(.footnote.bold())
                     }
                 }
                 if let text = item.review {

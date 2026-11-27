@@ -9,10 +9,15 @@ import SwiftUI
 
 struct ReviewItem: View {
     @Environment(\.colorScheme) private var colorScheme
+    @State private var isSpoilerRevealed = false
     private let item: Review
 
     init(item: Review) {
         self.item = item
+    }
+
+    private var isSpoilerHidden: Bool {
+        item.isSpoiler && !isSpoilerRevealed
     }
 
     var body: some View {
@@ -34,17 +39,35 @@ struct ReviewItem: View {
                     if let recommended = item.tags?.filter({ $0 == "Recommended" || $0 == "Not Recommended" || $0 == "Mixed Feelings" }).first {
                         TagItem(text: recommended)
                     }
+                    if item.isSpoiler {
+                        TagItem(text: "Spoiler", systemImage: "exclamationmark.triangle.fill")
+                    }
                     Spacer()
                     if let score = item.score, score > 0 {
-                        Text("\(score) ⭐")
-                            .bold()
-                            .font(.subheadline)
+                        Text("\(score) ⭐").font(.footnote.bold())
                     }
                 }
-                Text(item.review ?? "")
-                    .multilineTextAlignment(.leading)
-                    .lineLimit(5)
-                    .fixedSize(horizontal: false, vertical: true)
+                if isSpoilerHidden {
+                    Button {
+                        withAnimation(.easeInOut(duration: 0.25)) {
+                            isSpoilerRevealed = true
+                        }
+                    } label: {
+                        Label("Show spoiler", systemImage: "eye")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+                            .padding(.vertical, 14)
+                            .background(Color.secondary.opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
+                    }
+                    .buttonStyle(.plain)
+                } else {
+                    Text(item.review ?? "")
+                        .multilineTextAlignment(.leading)
+                        .lineLimit(5)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .transition(.opacity)
+                }
             }
             .frame(maxHeight: .infinity, alignment: .top)
             .padding(20)

@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct TagItem: View {
-    @Environment(\.colorScheme) private var colorScheme
     @EnvironmentObject private var settings: SettingsManager
     private let text: String
     private let systemImage: String?
@@ -18,25 +17,24 @@ struct TagItem: View {
         self.systemImage = systemImage
     }
 
+    private var background: Color {
+        switch text {
+        case "Recommended": .green
+        case "Not Recommended": .red
+        case "Mixed Feelings": .gray
+        case "Spoiler": .yellow
+        default: settings.getAccentColor()
+        }
+    }
+
+    private var textColor: Color {
+        switch background {
+        case .green, .teal, .orange, .yellow, .mint, .cyan: .black
+        default: .white
+        }
+    }
+
     var body: some View {
-        var background: Color {
-            if text == "Recommended" {
-                return .green
-            } else if text == "Not Recommended" {
-                return .red
-            } else if text == "Mixed Feelings" {
-                return .gray
-            } else {
-                return settings.getAccentColor()
-            }
-        }
-        var textColor: Color {
-            if background == .green || background == .teal || background == .orange {
-                return .black
-            } else {
-                return .white
-            }
-        }
         Group {
             if let systemImage {
                 Label(text, systemImage: systemImage)
@@ -45,9 +43,9 @@ struct TagItem: View {
             }
         }
         .font(.footnote)
-        .padding(8)
         .foregroundStyle(textColor)
-        .background(background)
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .padding(.horizontal, 10)
+        .padding(.vertical, 7)
+        .background(background, in: RoundedRectangle(cornerRadius: 10))
     }
 }

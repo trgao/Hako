@@ -31,8 +31,8 @@ struct GeneralView: View {
                         Text("Use app without account")
                         Text("It will hide the login button and My list tab")
                     }
-                    .onChange(of: settings.useWithoutAccount) { _, cur in
-                        if cur == true && settings.defaultView == 3 {
+                    .onChange(of: settings.useWithoutAccount) {
+                        if settings.useWithoutAccount && settings.defaultView == 3 {
                             settings.defaultView = 0
                         }
                     }

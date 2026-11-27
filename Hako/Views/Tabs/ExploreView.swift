@@ -169,7 +169,7 @@ struct ExploreView: View {
                                         nothingFoundView
                                     }
                                 } else {
-                                    ForEach(Array(controller.animeItems.enumerated()), id: \.1.id) { _, item in
+                                    ForEach(controller.animeItems, id: \.id) { item in
                                         AnimeListItem(anime: item, selectedAnime: $selectedAnime)
                                     }
                                 }
@@ -185,7 +185,7 @@ struct ExploreView: View {
                                         nothingFoundView
                                     }
                                 } else {
-                                    ForEach(Array(controller.mangaItems.enumerated()), id: \.1.id) { _, item in
+                                    ForEach(controller.mangaItems, id: \.id) { item in
                                         MangaListItem(manga: item, selectedManga: $selectedManga)
                                     }
                                 }

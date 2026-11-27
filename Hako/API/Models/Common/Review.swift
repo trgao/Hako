@@ -16,6 +16,7 @@ struct Review: Codable, Identifiable, Hashable {
     let tags: [String]?
     let user: ReviewUser?
     let score: Int?
+    let isSpoiler: Bool
 }
 
 struct ReviewUser: Codable, Hashable {

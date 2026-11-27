@@ -47,11 +47,11 @@ struct AnimeEditView: View {
             PageList {
                 Section {
                     StatusPickerRow(selection: $listStatus.status, type: .anime)
-                        .onChange(of: listStatus.status) { _, status in
-                            if status == .watching && listStatus.startDate == nil && settings.autofillStartDate {
+                        .onChange(of: listStatus.status) {
+                            if listStatus.status == .watching && listStatus.startDate == nil && settings.autofillStartDate {
                                 listStatus.startDate = Date()
                             }
-                            if status == .completed {
+                            if listStatus.status == .completed {
                                 if listStatus.finishDate == nil && settings.autofillEndDate {
                                     listStatus.finishDate = Date()
                                 }

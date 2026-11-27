@@ -47,11 +47,11 @@ struct MangaEditView: View {
             PageList {
                 Section {
                     StatusPickerRow(selection: $listStatus.status, type: .manga)
-                        .onChange(of: listStatus.status) { _, status in
-                            if status == .reading && listStatus.startDate == nil && settings.autofillStartDate {
+                        .onChange(of: listStatus.status) {
+                            if listStatus.status == .reading && listStatus.startDate == nil && settings.autofillStartDate {
                                 listStatus.startDate = Date()
                             }
-                            if status == .completed {
+                            if listStatus.status == .completed {
                                 if listStatus.finishDate == nil && settings.autofillEndDate {
                                     listStatus.finishDate = Date()
                                 }

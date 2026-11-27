@@ -401,7 +401,7 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
         }
 
         let url = URL(string: malBaseApi + "/anime/\(id)/my_list_status")!
-        let body = "status=\(status.toParameter())&score=\(listStatus.score)&num_watched_episodes=\(listStatus.numEpisodesWatched)&start_date=\(listStatus.startDate?.toMALString() ?? "")&finish_date=\(listStatus.finishDate?.toMALString() ?? "")".data(using: .utf8)!
+        let body = "status=\(status.toParameter())&score=\(listStatus.score)&num_watched_episodes=\(listStatus.numEpisodesWatched)&start_date=\(listStatus.startDate?.toMALString() ?? "")&finish_date=\(listStatus.finishDate?.toMALString() ?? "")&comments=\(listStatus.comments.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")".data(using: .utf8)!
         let updatedListStatus: MyListStatus = try await sendMALRequest(url: url, method: "PATCH", body: body, "application/x-www-form-urlencoded")
         if isSignedIn {
             setAnimeListStatus(id, updatedListStatus)
@@ -415,7 +415,7 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
         }
 
         let url = URL(string: malBaseApi + "/manga/\(id)/my_list_status")!
-        let body = "status=\(status.toParameter())&score=\(listStatus.score)&num_volumes_read=\(listStatus.numVolumesRead)&num_chapters_read=\(listStatus.numChaptersRead)&start_date=\(listStatus.startDate?.toMALString() ?? "")&finish_date=\(listStatus.finishDate?.toMALString() ?? "")".data(using: .utf8)!
+        let body = "status=\(status.toParameter())&score=\(listStatus.score)&num_volumes_read=\(listStatus.numVolumesRead)&num_chapters_read=\(listStatus.numChaptersRead)&start_date=\(listStatus.startDate?.toMALString() ?? "")&finish_date=\(listStatus.finishDate?.toMALString() ?? "")&comments=\(listStatus.comments.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")".data(using: .utf8)!
         let updatedListStatus: MyListStatus = try await sendMALRequest(url: url, method: "PATCH", body: body, "application/x-www-form-urlencoded")
         if isSignedIn {
             setMangaListStatus(id, updatedListStatus)

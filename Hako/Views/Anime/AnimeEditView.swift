@@ -75,6 +75,10 @@ struct AnimeEditView: View {
                     DatePickerRow(title: "Start date", date: $listStatus.startDate)
                     DatePickerRow(title: "Finish date", date: $listStatus.finishDate)
                 }
+                Section("Notes") {
+                    TextField("Add notes", text: $listStatus.comments, axis: .vertical)
+                        .lineLimit(3...8)
+                }
                 if initialData.updatedAt != nil {
                     Button {
                         isConfirmDeleting = true

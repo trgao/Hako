@@ -67,8 +67,7 @@ struct MangaDetailsView: View {
                                             .padding(.leading, 15)
                                     }
                                 }
-                                .bold()
-                                .font(UIDevice.current.userInterfaceIdiom == .phone ? .title3 : .title2)
+                                .font(UIDevice.current.userInterfaceIdiom == .phone ? .callout : .body)
                                 .padding(.bottom, 5)
                                 VStack {
                                     if let mediaType = manga.mediaType, let status = manga.status {

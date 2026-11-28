@@ -67,7 +67,7 @@ struct AnimeDetailsView: View {
                                             .padding(.leading, 15)
                                     }
                                 }
-                                .font(UIDevice.current.userInterfaceIdiom == .phone ? .title3 : .title2)
+                                .font(UIDevice.current.userInterfaceIdiom == .phone ? .callout : .body)
                                 .bold()
                                 .padding(.bottom, 5)
                                 VStack {
@@ -89,12 +89,12 @@ struct AnimeDetailsView: View {
                                 if geometry.size.width >= 900 && dynamicTypeSize <= .xxxLarge {
                                     HStack(alignment: .top, spacing: 0) {
                                         VStack {
+                                            if !settings.hideUpcoming {
+                                                Upcoming(nextEpisode: controller.nextEpisode, load: controller.loadAiringSchedule)
+                                            }
                                             TextBox(title: "Synopsis", text: anime.synopsis)
                                             if networker.isSignedIn && !settings.hideAnimeProgress && !anime.isEmpty() {
                                                 AnimeProgress(anime: anime, isLoading: controller.loadingState == .loading)
-                                            }
-                                            if !settings.hideUpcoming {
-                                                Upcoming(nextEpisode: controller.nextEpisode, load: controller.loadAiringSchedule)
                                             }
                                         }
                                         .padding(.trailing, -8)
@@ -103,15 +103,15 @@ struct AnimeDetailsView: View {
                                         }
                                     }
                                 } else {
+                                    if !settings.hideUpcoming {
+                                        Upcoming(nextEpisode: controller.nextEpisode, load: controller.loadAiringSchedule)
+                                    }
                                     TextBox(title: "Synopsis", text: anime.synopsis)
                                     if networker.isSignedIn && !settings.hideAnimeProgress && !anime.isEmpty() {
                                         AnimeProgress(anime: anime, isLoading: controller.loadingState == .loading)
                                     }
                                     if !settings.hideAnimeInformation {
                                         AnimeInformation(anime: anime)
-                                    }
-                                    if !settings.hideUpcoming {
-                                        Upcoming(nextEpisode: controller.nextEpisode, load: controller.loadAiringSchedule)
                                     }
                                 }
                                 if !settings.hideTrailers {

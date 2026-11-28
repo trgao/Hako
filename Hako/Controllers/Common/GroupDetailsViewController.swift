@@ -30,7 +30,10 @@ class GroupDetailsViewController: ObservableObject {
     }
 
     // Refresh the current anime/manga list
-    func refresh() async {
+    func refresh(_ clear: Bool = false) async {
+        if clear {
+            items = []
+        }
         loadingState = .loading
         currentPage = 1
         canLoadMorePages = true

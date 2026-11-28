@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct Upcoming: View {
+    @Environment(\.colorScheme) private var colorScheme
+    @EnvironmentObject private var settings: SettingsManager
     private let nextEpisode: NextAiringEpisode?
     private let load: () async -> Void
 
@@ -19,26 +21,45 @@ struct Upcoming: View {
     var body: some View {
         VStack {
             if let nextEpisode {
-                let airingDate = Date(timeIntervalSince1970: TimeInterval(nextEpisode.airingAt))
-                let timeToAiring = Calendar(identifier: .gregorian).dateComponents([.day, .hour], from: Date(), to: airingDate)
-                var timeToAiringString: String {
-                    var result = "in "
-                    if (timeToAiring.day == nil || timeToAiring.day == 0) && (timeToAiring.hour == nil || timeToAiring.hour == 0) {
-                        return "soon"
-                    }
-                    if let day = timeToAiring.day, day > 0 {
-                        result += "\(day) day\(day == 1 ? "" : "s")"
-                        if let hour = timeToAiring.hour, hour > 0 {
-                            result += " "
+                TimelineView(.everyMinute) { context in
+                    let airingDate = Date(timeIntervalSince1970: TimeInterval(nextEpisode.airingAt))
+                    var countdown: String {
+                        guard airingDate > context.date else {
+                            return "aired"
                         }
+
+                        let formatter = DateComponentsFormatter()
+                        formatter.allowedUnits = [.day, .hour, .minute]
+                        formatter.maximumUnitCount = 2
+                        formatter.unitsStyle = .full
+                        formatter.zeroFormattingBehavior = .dropAll
+
+                        guard let text = formatter.string(from: context.date, to: airingDate) else {
+                            return "airing soon"
+                        }
+
+                        return "airing in " + text
                     }
-                    if let hour = timeToAiring.hour, hour > 0 {
-                        result += "\(hour) hour\(hour == 1 ? "" : "s")"
+                    let upcomingText = "Episode \(nextEpisode.episode) \(countdown) (\(airingDate.toFullString()))"
+                    ScrollViewSection {
+                        Label(upcomingText, systemImage: "alarm.fill")
+                            .foregroundStyle(settings.getAccentColor())
+                            .font(.footnote.bold())
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 10)
+                            .background(colorScheme == .light ? Color(.systemBackground) : Color(.systemGray6))
+                            .contentShape(RoundedRectangle(cornerRadius: 10))
+                            .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
+                            .contextMenu {
+                                Button {
+                                    UIPasteboard.general.string = upcomingText
+                                } label: {
+                                    Text("Copy")
+                                    Text(upcomingText)
+                                }
+                            }
                     }
-                    return result
-                }
-                ScrollViewSection(title: "Upcoming") {
-                    ScrollViewRow("Episode \(nextEpisode.episode) airing \(timeToAiringString) (\(airingDate.toFullString()))")
                 }
             }
         }

@@ -30,7 +30,7 @@ struct GroupDetailsView: View {
                 if controller.loadingState == .loading {
                     LoadingGrid()
                 } else if controller.loadingState == .error {
-                    ErrorView(refresh: controller.refresh)
+                    ErrorView(refresh: { await controller.refresh() })
                 } else if controller.loadingState == .idle {
                     VStack {
                         Image(systemName: "text.page.fill")
@@ -102,7 +102,7 @@ struct GroupDetailsView: View {
             .disabled(controller.loadingState == .loading || controller.loadingState == .paginating)
             .onChange(of: controller.sort) {
                 Task {
-                    await controller.refresh()
+                    await controller.refresh(true)
                 }
             }
             ShareLink(item: URL(string: "https://myanimelist.net/\(type.rawValue)/\(group)/\(id)")!) {

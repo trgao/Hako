@@ -24,9 +24,6 @@ class GroupDetailsViewController: ObservableObject {
         self.group = group
         self.id = id
         self.type = type
-        Task {
-            await refresh()
-        }
     }
 
     // Refresh the current anime/manga list

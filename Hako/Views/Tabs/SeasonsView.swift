@@ -209,7 +209,6 @@ struct SeasonsView: View {
                 }
                 if !isInit {
                     controller.sort = settings.getSeasonSort()
-
                     fadeAnimeOnList = settings.defaultFadeAnime
                 }
                 year = nil

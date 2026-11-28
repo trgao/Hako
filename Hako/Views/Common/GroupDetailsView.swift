@@ -9,7 +9,9 @@ import SwiftUI
 
 struct GroupDetailsView: View {
     @Environment(\.screenRatio) private var screenRatio
+    @EnvironmentObject private var settings: SettingsManager
     @StateObject private var controller: GroupDetailsViewController
+    @State private var isInit = false
     @State private var isRefresh = false
     private let title: String?
     private let group: String
@@ -74,12 +76,6 @@ struct GroupDetailsView: View {
                 .refreshable {
                     isRefresh = true
                 }
-                .task(id: isRefresh) {
-                    if isRefresh {
-                        await controller.refresh()
-                        isRefresh = false
-                    }
-                }
             }
             if isRefresh {
                 LoadingView()
@@ -87,6 +83,16 @@ struct GroupDetailsView: View {
         }
         .navigationBarTitleDisplayMode(.large)
         .navigationTitle(title ?? "")
+        .task(id: isRefresh) {
+            if !isInit {
+                controller.sort = settings.getGroupSort()
+            }
+            if controller.items.isEmpty || isRefresh {
+                await controller.refresh()
+                isRefresh = false
+            }
+            isInit = true
+        }
         .toolbar {
             Menu {
                 Picker("Sort", selection: $controller.sort) {
@@ -101,8 +107,10 @@ struct GroupDetailsView: View {
             }
             .disabled(controller.loadingState == .loading || controller.loadingState == .paginating)
             .onChange(of: controller.sort) {
-                Task {
-                    await controller.refresh(true)
+                if isInit {
+                    Task {
+                        await controller.refresh(true)
+                    }
                 }
             }
             ShareLink(item: URL(string: "https://myanimelist.net/\(type.rawValue)/\(group)/\(id)")!) {

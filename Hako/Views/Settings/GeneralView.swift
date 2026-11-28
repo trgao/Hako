@@ -98,6 +98,14 @@ struct GeneralView: View {
                     PickerRow(title: "Manga read progress", selection: $settings.mangaReadProgress, labels: ["Chapters", "Volumes"])
                 }
             }
+            Section {
+                let groupSorts = Constants.groupSorts.map { $0.toString() }
+                PickerRow(title: "Default sort", selection: $settings.defaultGroupSort, labels: groupSorts)
+            } header: {
+                Text("Group")
+            } footer: {
+                Text("This is the default sort for anime or manga grid view for genres, studios or magazines")
+            }
             if networker.isSignedIn {
                 Section("Edit") {
                     Toggle(isOn: $settings.autofillStartDate) {

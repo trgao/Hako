@@ -39,6 +39,8 @@ class SettingsManager: ObservableObject {
     @AppStorage("swipeActionAutoComplete") var swipeActionAutoComplete = true
     @AppStorage("mangaReadProgress") var mangaReadProgress = 0
 
+    @AppStorage("defaultGroupSort") var defaultGroupSort = 1
+
     @AppStorage("autofillStartDate") var autofillStartDate = true
     @AppStorage("autofillEndDate") var autofillEndDate = true
 
@@ -135,6 +137,10 @@ class SettingsManager: ObservableObject {
 
     func getMangaSort() -> SortEnum {
         pick(Constants.mangaSorts, defaultMangaSort)
+    }
+
+    func getGroupSort() -> SortEnum {
+        pick(Constants.groupSorts, defaultGroupSort)
     }
 
     func getLineLimit() -> Int? {

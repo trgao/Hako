@@ -70,7 +70,9 @@ struct MangaGridItem: View {
                         }
                         if isRecentlyViewed {
                             Button {
-                                settings.recentlyViewedItems.removeAll { $0.id == "manga\(id)" }
+                                withAnimation {
+                                    settings.recentlyViewedItems.removeAll { $0.id == "manga\(id)" }
+                                }
                             } label: {
                                 Label("Remove", systemImage: "trash")
                             }

@@ -165,6 +165,7 @@
 		EEAA2871309EDA3900DA5CC4 /* MALAnimeStatistics.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEAA2870309EDA3500DA5CC4 /* MALAnimeStatistics.swift */; };
 		EEAA2873309EDABC00DA5CC4 /* MALUserAnimeStatisticsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEAA2872309EDAB600DA5CC4 /* MALUserAnimeStatisticsResponse.swift */; };
 		EEAA2875309F080300DA5CC4 /* ThickProgressViewStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEAA2874309F080300DA5CC4 /* ThickProgressViewStyle.swift */; };
+		EEAA287730C0430200DA5CC4 /* RecentlyViewedItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEAA287630C042FD00DA5CC4 /* RecentlyViewedItems.swift */; };
 		EEAA574E2E2CB3EA00377906 /* ScrollViewLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEAA574D2E2CB3EA00377906 /* ScrollViewLink.swift */; };
 		EEAA57502E2CB7DE00377906 /* ThirdPartyUserFavouritesResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEAA574F2E2CB7D800377906 /* ThirdPartyUserFavouritesResponse.swift */; };
 		EEAA57522E2CB7F800377906 /* UserFavourites.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEAA57512E2CB7F500377906 /* UserFavourites.swift */; };
@@ -443,6 +444,7 @@
 		EEAA2870309EDA3500DA5CC4 /* MALAnimeStatistics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MALAnimeStatistics.swift; sourceTree = "<group>"; };
 		EEAA2872309EDAB600DA5CC4 /* MALUserAnimeStatisticsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MALUserAnimeStatisticsResponse.swift; sourceTree = "<group>"; };
 		EEAA2874309F080300DA5CC4 /* ThickProgressViewStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThickProgressViewStyle.swift; sourceTree = "<group>"; };
+		EEAA287630C042FD00DA5CC4 /* RecentlyViewedItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentlyViewedItems.swift; sourceTree = "<group>"; };
 		EEAA574D2E2CB3EA00377906 /* ScrollViewLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollViewLink.swift; sourceTree = "<group>"; };
 		EEAA574F2E2CB7D800377906 /* ThirdPartyUserFavouritesResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThirdPartyUserFavouritesResponse.swift; sourceTree = "<group>"; };
 		EEAA57512E2CB7F500377906 /* UserFavourites.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserFavourites.swift; sourceTree = "<group>"; };
@@ -1209,6 +1211,7 @@
 		EEBAE870308364B200F77C2C /* Explore */ = {
 			isa = PBXGroup;
 			children = (
+				EEAA287630C042FD00DA5CC4 /* RecentlyViewedItems.swift */,
 				EEBAE871308364C500F77C2C /* ExploreItems.swift */,
 				EEB985862FFBE1B7003F4238 /* ExploreBox.swift */,
 			);
@@ -1583,6 +1586,7 @@
 				EEEB893B2F81020100CDEDD7 /* AiringScheduleItem.swift in Sources */,
 				EE91BE572BFCAA28002AC6C4 /* PersonDetailsView.swift in Sources */,
 				EEBC7B182E2248BC00AF83BB /* Picture.swift in Sources */,
+				EEAA287730C0430200DA5CC4 /* RecentlyViewedItems.swift in Sources */,
 				EECA42322FFCD2D80099A19B /* PlaceholderEpisode.swift in Sources */,
 				EE3A59A42BD21479009E9F79 /* MainView.swift in Sources */,
 				EE4107652F10EE410086D4AC /* CompaniesListViewController.swift in Sources */,

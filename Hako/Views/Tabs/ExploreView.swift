@@ -59,15 +59,7 @@ struct ExploreView: View {
                 ExploreItems()
                 Spacer()
                 if !settings.hideRecentlyViewed && !settings.recentlyViewedItems.isEmpty {
-                    ScrollViewCarousel(title: "Recently viewed") {
-                        ForEach(settings.recentlyViewedItems.reversed()) { item in
-                            if let anime = item.anime {
-                                AnimeGridItem(id: anime.id, title: anime.title, enTitle: anime.alternativeTitles?.en, jaTitle: anime.alternativeTitles?.ja, imageUrl: anime.mainPicture?.large, anime: anime, isRecentlyViewed: true)
-                            } else if let manga = item.manga {
-                                MangaGridItem(id: manga.id, title: manga.title, enTitle: manga.alternativeTitles?.en, jaTitle: manga.alternativeTitles?.ja, imageUrl: manga.mainPicture?.large, manga: manga, isRecentlyViewed: true)
-                            }
-                        }
-                    }
+                    RecentlyViewedItems()
                 }
                 if networker.isSignedIn && !settings.hideAnimeForYou {
                     ScrollViewCarousel(title: "Anime for you", loadingState: controller.suggestionsLoadingState, refresh: controller.loadAnimeSuggestions) {

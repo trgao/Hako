@@ -73,7 +73,9 @@ struct AnimeGridItem: View {
                         }
                         if isRecentlyViewed {
                             Button {
-                                settings.recentlyViewedItems.removeAll { $0.id == "anime\(id)" }
+                                withAnimation {
+                                    settings.recentlyViewedItems.removeAll { $0.id == "anime\(id)" }
+                                }
                             } label: {
                                 Label("Remove", systemImage: "trash")
                             }

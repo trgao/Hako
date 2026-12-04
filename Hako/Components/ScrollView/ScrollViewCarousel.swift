@@ -75,11 +75,10 @@ struct ScrollViewCarousel<Content: View, Placeholder: View>: View {
                 }
             }
             .padding(.horizontal, 17)
-            .padding(.top, (count ?? 0) > 10 ? 17 : 50)
             .scrollTargetLayout()
         }
         .scrollIndicators(.never)
-        .padding(.top, (count ?? 0) > 10 ? -15 : -50)
+        .scrollClipDisabled()
         .disabled((loadingState == .loading || loadingState == .error) && count == nil)
     }
 

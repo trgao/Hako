@@ -27,16 +27,17 @@ struct NameText: View {
                     .multilineTextAlignment(.center)
                     .contentShape(Rectangle())
             }
-            if let japanese {
-                Text(japanese)
-                    .opacity(0.7)
-                    .multilineTextAlignment(.center)
+            Group {
+                if let japanese {
+                    Text(japanese)
+                }
+                if let birthday {
+                    Text("Birthday: \(birthday)")
+                }
             }
-            if let birthday {
-                Text("Birthday: \(birthday)")
-                    .opacity(0.7)
-                    .multilineTextAlignment(.center)
-            }
+            .opacity(0.7)
+            .font(UIDevice.current.userInterfaceIdiom == .phone ? .body : .title3)
+            .multilineTextAlignment(.center)
         }
         .padding(.vertical, 5)
         .frame(maxWidth: .infinity, alignment: .center)

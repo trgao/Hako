@@ -40,6 +40,7 @@ struct TitleText: View {
                 }
             }
             .opacity(0.7)
+            .font(UIDevice.current.userInterfaceIdiom == .phone ? .body : .title3)
             .multilineTextAlignment(.center)
         }
         .padding(.vertical, 5)

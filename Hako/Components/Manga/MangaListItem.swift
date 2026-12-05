@@ -92,7 +92,7 @@ struct MangaListItem: View {
                             .bold()
                         }
                         .opacity(0.7)
-                        .font(.footnote)
+                        .font(.caption)
                         .foregroundStyle(Color.primary)
                         Spacer()
                         if networker.isSignedIn && !isOtherUser {

@@ -81,7 +81,7 @@ struct UserListStatusPicker: View {
             ScrollView(.horizontal) {
                 ClearSegmentedPicker(selection: $selection, options: options, onAutoScroll: autoScroll(by:)).disabled(isLoading)
             }
-            .background(colorScheme == .light ? Color(.systemGray4).opacity(0.3) : Color(.systemGray5).opacity(0.7), in: RoundedRectangle(cornerRadius: cornerRadius))
+            .background(Color(.systemGray4).opacity(colorScheme == .light ? 0.4 : 0.7), in: RoundedRectangle(cornerRadius: cornerRadius))
             .padding(.horizontal, 6)
             .scrollPosition($scrollPosition)
             .scrollClipDisabled()
@@ -429,6 +429,7 @@ private struct PressureObserver: UIViewRepresentable {
 
 struct ClearSegmentedPicker: View {
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.colorScheme) private var colorScheme
     @Binding var selection: StatusEnum
     let options: [StatusEnum]
     var onAutoScroll: ((CGFloat) -> Void)?
@@ -455,7 +456,6 @@ struct ClearSegmentedPicker: View {
     private let lensPad: CGFloat = 16 // room around the labels for the expanded lens
     private let restLensStrength: CGFloat = 0 // no refraction while the solid capsule is showing
     private let pressedLensStrength: CGFloat = 1.0 // full edge refraction at full pressure
-    private let idleIndicatorColor = Color(.systemGray) // solid capsule when not dragging
     private let dragGlassOpacity: CGFloat = 0.2 // opacity of the glass while pressed/dragging
 
     private var isActive: Bool { isPressed || isDragging }
@@ -552,7 +552,7 @@ struct ClearSegmentedPicker: View {
             Text(option.toString())
                 .font(.system(size: 13, weight: .medium))
                 .padding(.horizontal, 14)
-                .padding(.vertical, 5)
+                .padding(.vertical, 7)
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)
@@ -616,8 +616,7 @@ struct ClearSegmentedPicker: View {
     private var solidIndicator: some View {
         if #available(iOS 26.0, *), let frame = lensFrame {
             Capsule()
-                .fill(idleIndicatorColor)
-                .opacity(0.6)
+                .fill(colorScheme == .light ? .white :  Color(.systemGray))
                 .frame(width: frame.width, height: frame.height)
                 .offset(x: frame.minX, y: frame.minY)
                 .opacity(isActive ? 0 : 1)

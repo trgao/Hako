@@ -72,9 +72,8 @@ class GroupDetailsViewController: ObservableObject {
         loadingState = .idle
     }
 
-    // Load more items when reaching the 4th last items in list
-    func loadMoreIfNeeded(index: Int) async {
-        if index == items.endIndex - 5 {
+    func loadMoreIfNeeded(id: Int) async {
+        if items.suffix(5).contains(where: { $0.id == id }) {
             return await loadMore()
         }
     }

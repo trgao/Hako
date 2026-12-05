@@ -70,9 +70,8 @@ class ReviewsListViewController: ObservableObject {
         loadingState = .idle
     }
 
-    // Load more reviews when reaching the 3rd last review in list
-    func loadMoreIfNeeded(index: Int) async {
-        if index == reviews.endIndex - 5 {
+    func loadMoreIfNeeded(id: Int) async {
+        if reviews.suffix(5).contains(where: { $0.id == id }) {
             return await loadMore()
         }
     }

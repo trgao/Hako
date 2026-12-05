@@ -37,12 +37,12 @@ struct ReviewsListView: View {
             } else {
                 ScrollView {
                     LazyVStack {
-                        ForEach(Array(controller.reviews.enumerated()), id: \.1.id) { index, item in
+                        ForEach(controller.reviews) { item in
                             ReviewItem(item: item)
                                 .id(item.id)
                                 .onAppear {
                                     Task {
-                                        await controller.loadMoreIfNeeded(index: index)
+                                        await controller.loadMoreIfNeeded(id: item.id)
                                     }
                                 }
                         }

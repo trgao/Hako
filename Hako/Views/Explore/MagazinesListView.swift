@@ -8,19 +8,21 @@
 import SwiftUI
 
 struct MagazinesListView: View {
-    @StateObject private var controller = MagazinesListViewController()
+    @StateObject private var controller = SimplePaginatedController { page in
+        try await NetworkManager.shared.getMagazines(page: page)
+    }
     @State private var isRefresh = false
 
     var body: some View {
         ZStack {
-            if controller.loadingState == .error && controller.magazines.isEmpty {
+            if controller.loadingState == .error && controller.items.isEmpty {
                 ErrorView(refresh: controller.refresh)
             } else {
                 List {
-                    if controller.loadingState == .loading && controller.magazines.isEmpty {
+                    if controller.loadingState == .loading && controller.items.isEmpty {
                         LoadingList(showImage: false)
                     } else {
-                        ForEach(controller.magazines) { magazine in
+                        ForEach(controller.items) { magazine in
                             if let name = magazine.name {
                                 NavigationLink(value: Route.groupDetail(GroupDetail(id: magazine.id, name: name, type: .manga, group: "magazines"))) {
                                     VStack(alignment: .leading, spacing: 3) {
@@ -34,9 +36,7 @@ struct MagazinesListView: View {
                                 }
                                 .onAppear {
                                     Task {
-                                        if magazine.id == controller.magazines.last?.id {
-                                            await controller.loadMore()
-                                        }
+                                        await controller.loadMoreIfNeeded(current: magazine)
                                     }
                                 }
                             }
@@ -48,12 +48,12 @@ struct MagazinesListView: View {
                         }
                     }
                 }
-                .disabled(controller.loadingState == .loading && controller.magazines.isEmpty)
+                .disabled(controller.loadingState == .loading && controller.items.isEmpty)
                 .refreshable {
                     isRefresh = true
                 }
                 .task(id: isRefresh) {
-                    if controller.magazines.isEmpty || isRefresh {
+                    if controller.items.isEmpty || isRefresh {
                         await controller.refresh()
                         isRefresh = false
                     }

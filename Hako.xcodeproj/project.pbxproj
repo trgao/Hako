@@ -11,7 +11,6 @@
 		EE0696BF2EDD73B200F965B2 /* CheckSwipeDismissChanges.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE0696BE2EDD73B200F965B2 /* CheckSwipeDismissChanges.swift */; };
 		EE0696C12EDD801800F965B2 /* ScrollViewBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE0696C02EDD801500F965B2 /* ScrollViewBox.swift */; };
 		EE0696C32EDD8DC500F965B2 /* NewsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE0696C22EDD8DC500F965B2 /* NewsListView.swift */; };
-		EE0696C52EDD8F1200F965B2 /* NewsListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE0696C42EDD8F1200F965B2 /* NewsListViewController.swift */; };
 		EE0696CA2EDD97F500F965B2 /* FeedKit in Frameworks */ = {isa = PBXBuildFile; productRef = EE0696C92EDD97F500F965B2 /* FeedKit */; };
 		EE0696CC2EDD97F500F965B2 /* XMLKit in Frameworks */ = {isa = PBXBuildFile; productRef = EE0696CB2EDD97F500F965B2 /* XMLKit */; };
 		EE09287C2CE17525008FCB2A /* ImageFrameController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE09287B2CE1751F008FCB2A /* ImageFrameController.swift */; };
@@ -36,7 +35,6 @@
 		EE2A46712F74DF8300347967 /* Upcoming.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2A46702F74DF8100347967 /* Upcoming.swift */; };
 		EE2E485E3080F67500922968 /* Chapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2E485D3080F67500922968 /* Chapter.swift */; };
 		EE2E48603080F71C00922968 /* ChaptersListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2E485F3080F71C00922968 /* ChaptersListView.swift */; };
-		EE2E48623080F75000922968 /* ChaptersListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2E48613080F75000922968 /* ChaptersListViewController.swift */; };
 		EE2E48653080F84000922968 /* Chapters.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2E48633080F84000922968 /* Chapters.swift */; };
 		EE31A1FD2F4AEB660004296A /* DatePickerRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE31A1FC2F4AEB660004296A /* DatePickerRow.swift */; };
 		EE33360D2EAB3487005F2613 /* CharacterGridItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE33360C2EAB3487005F2613 /* CharacterGridItem.swift */; };
@@ -85,9 +83,7 @@
 		EE3FAD1B2E22876600CE9CB9 /* ImageSaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE3FAD1A2E22876400CE9CB9 /* ImageSaver.swift */; };
 		EE40F56E2BEF936F00BB2E79 /* Trailers.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE40F56D2BEF936F00BB2E79 /* Trailers.swift */; };
 		EE4107632F10EE1D0086D4AC /* CompaniesListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE4107622F10EE1D0086D4AC /* CompaniesListView.swift */; };
-		EE4107652F10EE410086D4AC /* CompaniesListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE4107642F10EE410086D4AC /* CompaniesListViewController.swift */; };
 		EE4107672F10F9CD0086D4AC /* MagazinesListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE4107662F10F9CD0086D4AC /* MagazinesListView.swift */; };
-		EE4107692F10F9E10086D4AC /* MagazinesListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE4107682F10F9E10086D4AC /* MagazinesListViewController.swift */; };
 		EE429BE02DDB2BEB00D399BA /* SignInSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE429BDF2DDB2BE800D399BA /* SignInSections.swift */; };
 		EE45CD9A2EACB61B00DED576 /* UIImageExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE45CD992EACB61700DED576 /* UIImageExtension.swift */; };
 		EE4729E62BF4D503005D17EF /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE4729E52BF4D503005D17EF /* User.swift */; };
@@ -143,6 +139,7 @@
 		EE9A891E2BEF39790048DD73 /* ThirdPartyListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE9A891D2BEF39790048DD73 /* ThirdPartyListItem.swift */; };
 		EE9A89202BEF3C6C0048DD73 /* AlternativeTitles.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE9A891F2BEF3C6C0048DD73 /* AlternativeTitles.swift */; };
 		EEA237882E2B7FD1005ED3CC /* CustomiseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA237872E2B7FD1005ED3CC /* CustomiseView.swift */; };
+		EEA2F1A630C3E82900C2104A /* SimplePaginatedController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA2F1A530C3E82500C2104A /* SimplePaginatedController.swift */; };
 		EEA5E93F2CEE825B00B2513B /* ImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA5E93E2CEE825800B2513B /* ImageCache.swift */; };
 		EEA5E9412CEE826900B2513B /* ItemCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA5E9402CEE826200B2513B /* ItemCache.swift */; };
 		EEA5E94E2CEE8D4100B2513B /* GeneralView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA5E94D2CEE8D3B00B2513B /* GeneralView.swift */; };
@@ -182,9 +179,7 @@
 		EEBC7B1A2E2257A200AF83BB /* ImageCarousel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEBC7B192E22579E00AF83BB /* ImageCarousel.swift */; };
 		EEBD55482F76B7B2008AD3E4 /* WrappingHStack in Frameworks */ = {isa = PBXBuildFile; productRef = EEBD55472F76B7B2008AD3E4 /* WrappingHStack */; };
 		EEC150D82F0E5D54000BAE9F /* ExploreCharactersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEC150D72F0E5D54000BAE9F /* ExploreCharactersView.swift */; };
-		EEC150DA2F0E5DB4000BAE9F /* ExploreCharactersViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEC150D92F0E5DB4000BAE9F /* ExploreCharactersViewController.swift */; };
 		EEC150DE2F0E5EB6000BAE9F /* ExplorePeopleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEC150DD2F0E5EB6000BAE9F /* ExplorePeopleView.swift */; };
-		EEC150E02F0E5EF7000BAE9F /* ExplorePeopleViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEC150DF2F0E5EF7000BAE9F /* ExplorePeopleViewController.swift */; };
 		EEC1B8F82BF117DA001E08C4 /* MangaDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEC1B8F72BF117DA001E08C4 /* MangaDetailsViewController.swift */; };
 		EEC1B9022BF1266B001E08C4 /* ListCharacter.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEC1B9012BF1266B001E08C4 /* ListCharacter.swift */; };
 		EEC1B9042BF127D5001E08C4 /* MangaInformation.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEC1B9032BF127D5001E08C4 /* MangaInformation.swift */; };
@@ -204,7 +199,6 @@
 		EECA42262FFCCB090099A19B /* EpisodesListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECA42252FFCCB050099A19B /* EpisodesListView.swift */; };
 		EECA42282FFCCB1B0099A19B /* Episode.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECA42272FFCCB190099A19B /* Episode.swift */; };
 		EECA422A2FFCCC640099A19B /* Episodes.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECA42292FFCCC610099A19B /* Episodes.swift */; };
-		EECA422E2FFCCDA50099A19B /* EpisodesListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECA422D2FFCCD9F0099A19B /* EpisodesListViewController.swift */; };
 		EECA42322FFCD2D80099A19B /* PlaceholderEpisode.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECA42312FFCD2D30099A19B /* PlaceholderEpisode.swift */; };
 		EECA42342FFCDF450099A19B /* EpisodeItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECA42332FFCDF420099A19B /* EpisodeItem.swift */; };
 		EECA423A2FFE6C580099A19B /* EpisodeDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECA42392FFE6C540099A19B /* EpisodeDetailsView.swift */; };
@@ -282,7 +276,6 @@
 		EE0696BE2EDD73B200F965B2 /* CheckSwipeDismissChanges.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckSwipeDismissChanges.swift; sourceTree = "<group>"; };
 		EE0696C02EDD801500F965B2 /* ScrollViewBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollViewBox.swift; sourceTree = "<group>"; };
 		EE0696C22EDD8DC500F965B2 /* NewsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsListView.swift; sourceTree = "<group>"; };
-		EE0696C42EDD8F1200F965B2 /* NewsListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsListViewController.swift; sourceTree = "<group>"; };
 		EE09287B2CE1751F008FCB2A /* ImageFrameController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageFrameController.swift; sourceTree = "<group>"; };
 		EE0A68372F14EF36003D15D3 /* HakoExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HakoExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		EE0C53962BDF5CE800DEB6F1 /* ImageFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageFrame.swift; sourceTree = "<group>"; };
@@ -304,7 +297,6 @@
 		EE2A46702F74DF8100347967 /* Upcoming.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Upcoming.swift; sourceTree = "<group>"; };
 		EE2E485D3080F67500922968 /* Chapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Chapter.swift; sourceTree = "<group>"; };
 		EE2E485F3080F71C00922968 /* ChaptersListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChaptersListView.swift; sourceTree = "<group>"; };
-		EE2E48613080F75000922968 /* ChaptersListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChaptersListViewController.swift; sourceTree = "<group>"; };
 		EE2E48633080F84000922968 /* Chapters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Chapters.swift; sourceTree = "<group>"; };
 		EE31A1FC2F4AEB660004296A /* DatePickerRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatePickerRow.swift; sourceTree = "<group>"; };
 		EE33360C2EAB3487005F2613 /* CharacterGridItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterGridItem.swift; sourceTree = "<group>"; };
@@ -353,9 +345,7 @@
 		EE3FAD1A2E22876400CE9CB9 /* ImageSaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageSaver.swift; sourceTree = "<group>"; };
 		EE40F56D2BEF936F00BB2E79 /* Trailers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trailers.swift; sourceTree = "<group>"; };
 		EE4107622F10EE1D0086D4AC /* CompaniesListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompaniesListView.swift; sourceTree = "<group>"; };
-		EE4107642F10EE410086D4AC /* CompaniesListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompaniesListViewController.swift; sourceTree = "<group>"; };
 		EE4107662F10F9CD0086D4AC /* MagazinesListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagazinesListView.swift; sourceTree = "<group>"; };
-		EE4107682F10F9E10086D4AC /* MagazinesListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagazinesListViewController.swift; sourceTree = "<group>"; };
 		EE429BDF2DDB2BE800D399BA /* SignInSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInSections.swift; sourceTree = "<group>"; };
 		EE45CD992EACB61700DED576 /* UIImageExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIImageExtension.swift; sourceTree = "<group>"; };
 		EE4729E52BF4D503005D17EF /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
@@ -410,6 +400,7 @@
 		EE9A891D2BEF39790048DD73 /* ThirdPartyListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThirdPartyListItem.swift; sourceTree = "<group>"; };
 		EE9A891F2BEF3C6C0048DD73 /* AlternativeTitles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlternativeTitles.swift; sourceTree = "<group>"; };
 		EEA237872E2B7FD1005ED3CC /* CustomiseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomiseView.swift; sourceTree = "<group>"; };
+		EEA2F1A530C3E82500C2104A /* SimplePaginatedController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimplePaginatedController.swift; sourceTree = "<group>"; };
 		EEA5E93E2CEE825800B2513B /* ImageCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCache.swift; sourceTree = "<group>"; };
 		EEA5E9402CEE826200B2513B /* ItemCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemCache.swift; sourceTree = "<group>"; };
 		EEA5E94D2CEE8D3B00B2513B /* GeneralView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralView.swift; sourceTree = "<group>"; };
@@ -447,9 +438,7 @@
 		EEBC7B172E2248B900AF83BB /* Picture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Picture.swift; sourceTree = "<group>"; };
 		EEBC7B192E22579E00AF83BB /* ImageCarousel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCarousel.swift; sourceTree = "<group>"; };
 		EEC150D72F0E5D54000BAE9F /* ExploreCharactersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreCharactersView.swift; sourceTree = "<group>"; };
-		EEC150D92F0E5DB4000BAE9F /* ExploreCharactersViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreCharactersViewController.swift; sourceTree = "<group>"; };
 		EEC150DD2F0E5EB6000BAE9F /* ExplorePeopleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExplorePeopleView.swift; sourceTree = "<group>"; };
-		EEC150DF2F0E5EF7000BAE9F /* ExplorePeopleViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExplorePeopleViewController.swift; sourceTree = "<group>"; };
 		EEC1B8F72BF117DA001E08C4 /* MangaDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MangaDetailsViewController.swift; sourceTree = "<group>"; };
 		EEC1B9012BF1266B001E08C4 /* ListCharacter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListCharacter.swift; sourceTree = "<group>"; };
 		EEC1B9032BF127D5001E08C4 /* MangaInformation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MangaInformation.swift; sourceTree = "<group>"; };
@@ -469,7 +458,6 @@
 		EECA42252FFCCB050099A19B /* EpisodesListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodesListView.swift; sourceTree = "<group>"; };
 		EECA42272FFCCB190099A19B /* Episode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Episode.swift; sourceTree = "<group>"; };
 		EECA42292FFCCC610099A19B /* Episodes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Episodes.swift; sourceTree = "<group>"; };
-		EECA422D2FFCCD9F0099A19B /* EpisodesListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodesListViewController.swift; sourceTree = "<group>"; };
 		EECA42312FFCD2D30099A19B /* PlaceholderEpisode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderEpisode.swift; sourceTree = "<group>"; };
 		EECA42332FFCDF420099A19B /* EpisodeItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeItem.swift; sourceTree = "<group>"; };
 		EECA42392FFE6C540099A19B /* EpisodeDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeDetailsView.swift; sourceTree = "<group>"; };
@@ -806,12 +794,8 @@
 		EE3A59D82BD24544009E9F79 /* Controllers */ = {
 			isa = PBXGroup;
 			children = (
-				EEAF9CCA2F6A934200167837 /* Anime */,
-				EEAF9CCC2F6A935B00167837 /* Manga */,
-				EEAF9CCD2F6A935F00167837 /* Character */,
-				EEAF9CCE2F6A936300167837 /* Person */,
+				EEA2F1A730C3ED2700C2104A /* Details */,
 				EEAF9CD12F6A93CD00167837 /* User */,
-				EEAF9CCF2F6A938200167837 /* Explore */,
 				EEAF9CD32F6A940000167837 /* Common */,
 				EEAF9CD02F6A93B700167837 /* Tabs */,
 			);
@@ -997,6 +981,8 @@
 				EEAA57572E2CD18000377906 /* ExploreMangaView.swift */,
 				EEC150D72F0E5D54000BAE9F /* ExploreCharactersView.swift */,
 				EEC150DD2F0E5EB6000BAE9F /* ExplorePeopleView.swift */,
+				EE4107622F10EE1D0086D4AC /* CompaniesListView.swift */,
+				EE4107662F10F9CD0086D4AC /* MagazinesListView.swift */,
 				EE0696C22EDD8DC500F965B2 /* NewsListView.swift */,
 			);
 			path = Explore;
@@ -1006,7 +992,6 @@
 			isa = PBXGroup;
 			children = (
 				EE3F1D1F2BDF4FE2009992AC /* AnimeDetailsView.swift */,
-				EE4107622F10EE1D0086D4AC /* CompaniesListView.swift */,
 				EEA924332DD5ED1200FB40A9 /* ThemesListView.swift */,
 				EECA42392FFE6C540099A19B /* EpisodeDetailsView.swift */,
 				EECA42252FFCCB050099A19B /* EpisodesListView.swift */,
@@ -1019,7 +1004,6 @@
 			isa = PBXGroup;
 			children = (
 				EE222D7A2BE8D6AB00A14A45 /* MangaDetailsView.swift */,
-				EE4107662F10F9CD0086D4AC /* MagazinesListView.swift */,
 				EE2E485F3080F71C00922968 /* ChaptersListView.swift */,
 				EEB274782C0635F700D6F257 /* MangaEditView.swift */,
 			);
@@ -1060,6 +1044,17 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		EEA2F1A730C3ED2700C2104A /* Details */ = {
+			isa = PBXGroup;
+			children = (
+				EE3F1D232BDF5523009992AC /* AnimeDetailsViewController.swift */,
+				EEC1B8F72BF117DA001E08C4 /* MangaDetailsViewController.swift */,
+				EEC3578D2BE3889900DAAB0B /* CharacterDetailsViewController.swift */,
+				EE91BE582BFCAA4D002AC6C4 /* PersonDetailsViewController.swift */,
+			);
+			path = Details;
+			sourceTree = "<group>";
+		};
 		EEA5E94B2CEE8D1500B2513B /* Settings */ = {
 			isa = PBXGroup;
 			children = (
@@ -1072,52 +1067,6 @@
 				EEAB73DE2DDDCDAB00D15137 /* AboutView.swift */,
 			);
 			path = Settings;
-			sourceTree = "<group>";
-		};
-		EEAF9CCA2F6A934200167837 /* Anime */ = {
-			isa = PBXGroup;
-			children = (
-				EE3F1D232BDF5523009992AC /* AnimeDetailsViewController.swift */,
-				EECA422D2FFCCD9F0099A19B /* EpisodesListViewController.swift */,
-			);
-			path = Anime;
-			sourceTree = "<group>";
-		};
-		EEAF9CCC2F6A935B00167837 /* Manga */ = {
-			isa = PBXGroup;
-			children = (
-				EEC1B8F72BF117DA001E08C4 /* MangaDetailsViewController.swift */,
-				EE2E48613080F75000922968 /* ChaptersListViewController.swift */,
-			);
-			path = Manga;
-			sourceTree = "<group>";
-		};
-		EEAF9CCD2F6A935F00167837 /* Character */ = {
-			isa = PBXGroup;
-			children = (
-				EEC3578D2BE3889900DAAB0B /* CharacterDetailsViewController.swift */,
-			);
-			path = Character;
-			sourceTree = "<group>";
-		};
-		EEAF9CCE2F6A936300167837 /* Person */ = {
-			isa = PBXGroup;
-			children = (
-				EE91BE582BFCAA4D002AC6C4 /* PersonDetailsViewController.swift */,
-			);
-			path = Person;
-			sourceTree = "<group>";
-		};
-		EEAF9CCF2F6A938200167837 /* Explore */ = {
-			isa = PBXGroup;
-			children = (
-				EE4107642F10EE410086D4AC /* CompaniesListViewController.swift */,
-				EE4107682F10F9E10086D4AC /* MagazinesListViewController.swift */,
-				EEC150D92F0E5DB4000BAE9F /* ExploreCharactersViewController.swift */,
-				EEC150DF2F0E5EF7000BAE9F /* ExplorePeopleViewController.swift */,
-				EE0696C42EDD8F1200F965B2 /* NewsListViewController.swift */,
-			);
-			path = Explore;
 			sourceTree = "<group>";
 		};
 		EEAF9CD02F6A93B700167837 /* Tabs */ = {
@@ -1143,6 +1092,7 @@
 		EEAF9CD32F6A940000167837 /* Common */ = {
 			isa = PBXGroup;
 			children = (
+				EEA2F1A530C3E82500C2104A /* SimplePaginatedController.swift */,
 				EE33A4CF2BE1EC9F00A98F00 /* GroupDetailsViewController.swift */,
 				EE712FEC2DFDA6C800DC7202 /* ReviewsListViewController.swift */,
 				EE09287B2CE1751F008FCB2A /* ImageFrameController.swift */,
@@ -1405,7 +1355,6 @@
 			files = (
 				EEB274792C0635F700D6F257 /* MangaEditView.swift in Sources */,
 				EE33360D2EAB3487005F2613 /* CharacterGridItem.swift in Sources */,
-				EEC150E02F0E5EF7000BAE9F /* ExplorePeopleViewController.swift in Sources */,
 				EECA42262FFCCB090099A19B /* EpisodesListView.swift in Sources */,
 				EE8B96D12DD097460070DD4E /* MangaGridItem.swift in Sources */,
 				EEA924382DD62A2600FB40A9 /* AppearanceView.swift in Sources */,
@@ -1467,6 +1416,7 @@
 				EECA423A2FFE6C580099A19B /* EpisodeDetailsView.swift in Sources */,
 				EE3A2FD13094D80B000E7D0A /* PlaceholderChapter.swift in Sources */,
 				EEE7F75E2F8CED2A009BFA7D /* LoadingGrid.swift in Sources */,
+				EEA2F1A630C3E82900C2104A /* SimplePaginatedController.swift in Sources */,
 				EE135DFD2E054A2C00F02638 /* ScrollViewSection.swift in Sources */,
 				EE712FE92DFDA2A900DC7202 /* ReviewItem.swift in Sources */,
 				EE3A59DA2BD24550009E9F79 /* UserListViewController.swift in Sources */,
@@ -1520,7 +1470,6 @@
 				EEC86C312F0FD58F002F760F /* SortEnum.swift in Sources */,
 				EE3A59B12BD21707009E9F79 /* TopView.swift in Sources */,
 				EEB7DE5E2E0D259500A2C8CC /* RandomAnimeView.swift in Sources */,
-				EE0696C52EDD8F1200F965B2 /* NewsListViewController.swift in Sources */,
 				EE31A1FD2F4AEB660004296A /* DatePickerRow.swift in Sources */,
 				EEB7DE662E0D2AD500A2C8CC /* RandomPersonView.swift in Sources */,
 				EECC79642CF1443B00C1C773 /* UserProfileViewController.swift in Sources */,
@@ -1537,7 +1486,6 @@
 				EEAA287730C0430200DA5CC4 /* RecentlyViewedItems.swift in Sources */,
 				EECA42322FFCD2D80099A19B /* PlaceholderEpisode.swift in Sources */,
 				EE3A59A42BD21479009E9F79 /* MainView.swift in Sources */,
-				EE4107652F10EE410086D4AC /* CompaniesListViewController.swift in Sources */,
 				EED4118C2DD71AFC00F78170 /* LoadingList.swift in Sources */,
 				EEBAE872308364C700F77C2C /* ExploreItems.swift in Sources */,
 				EE3A59C62BD23D0C009E9F79 /* Video.swift in Sources */,
@@ -1596,21 +1544,17 @@
 				EE7CA1D92FFFEC4000F538E3 /* SentimentEnum.swift in Sources */,
 				EE8BE6322DFDD86A00D09F46 /* ReviewDetailsView.swift in Sources */,
 				EEEEA3172DD32F6A00302A81 /* PageList.swift in Sources */,
-				EECA422E2FFCCDA50099A19B /* EpisodesListViewController.swift in Sources */,
 				EEC150DE2F0E5EB6000BAE9F /* ExplorePeopleView.swift in Sources */,
 				EE38471F2F0CEA360081A79E /* ViewTypeEnum.swift in Sources */,
 				EEAA57522E2CB7F800377906 /* UserFavourites.swift in Sources */,
 				EE3A59A22BD21479009E9F79 /* HakoApp.swift in Sources */,
 				EEA924342DD5ED1700FB40A9 /* ThemesListView.swift in Sources */,
 				EE3D4F5C2EE3E11C00926357 /* ListItem.swift in Sources */,
-				EEC150DA2F0E5DB4000BAE9F /* ExploreCharactersViewController.swift in Sources */,
 				EE7854782F6EA29E005D97EE /* MangaRelated.swift in Sources */,
 				EEAA286C309EC6F600DA5CC4 /* ImageLoader.swift in Sources */,
 				EE4729EA2BF4FE0F005D17EF /* StatusEnum.swift in Sources */,
 				EEEEA31F2DD336E100302A81 /* DateExtension.swift in Sources */,
-				EE2E48623080F75000922968 /* ChaptersListViewController.swift in Sources */,
 				EEAA2866309B6C7E00DA5CC4 /* ObservableBox.swift in Sources */,
-				EE4107692F10F9E10086D4AC /* MagazinesListViewController.swift in Sources */,
 				EEFB9CEF2F1A742E00B6DBC6 /* UserListView.swift in Sources */,
 				EEC1B9022BF1266B001E08C4 /* ListCharacter.swift in Sources */,
 				EE4729E82BF4FD3D005D17EF /* AnimeListItem.swift in Sources */,

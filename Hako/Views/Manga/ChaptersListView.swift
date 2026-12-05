@@ -10,25 +10,25 @@ import SwiftUI
 struct ChaptersListView: View {
     @Environment(\.colorScheme) private var colorScheme
     @EnvironmentObject private var settings: SettingsManager
-    @StateObject private var controller: ChaptersListViewController
+    @StateObject private var controller: SimplePaginatedController<Chapter>
     @State private var isRefresh = false
-    private let id: Int
 
     init(id: Int) {
-        self.id = id
-        self._controller = StateObject(wrappedValue: ChaptersListViewController(id: id))
+        self._controller = StateObject(wrappedValue: SimplePaginatedController { page in
+            try await NetworkManager.shared.getMangaChaptersList(id: id, page: page)
+        })
     }
 
     var body: some View {
         ZStack {
-            if controller.loadingState == .error && controller.chapters.isEmpty {
+            if controller.loadingState == .error && controller.items.isEmpty {
                 ErrorView(refresh: controller.refresh)
             } else {
                 List {
-                    if controller.loadingState == .loading && controller.chapters.isEmpty {
+                    if controller.loadingState == .loading && controller.items.isEmpty {
                         LoadingList(showImage: false)
                     } else {
-                        ForEach(controller.chapters) { chapter in
+                        ForEach(controller.items) { chapter in
                             VStack(alignment: .leading) {
                                 Text(chapter.title)
                                 HStack {
@@ -51,9 +51,7 @@ struct ChaptersListView: View {
                             }
                             .onAppear {
                                 Task {
-                                    if chapter.id == controller.chapters.last?.id {
-                                        await controller.loadMore()
-                                    }
+                                    await controller.loadMoreIfNeeded(current: chapter)
                                 }
                             }
                         }
@@ -64,12 +62,12 @@ struct ChaptersListView: View {
                         }
                     }
                 }
-                .disabled(controller.loadingState == .loading && controller.chapters.isEmpty)
+                .disabled(controller.loadingState == .loading && controller.items.isEmpty)
                 .refreshable {
                     isRefresh = true
                 }
                 .task(id: isRefresh) {
-                    if controller.chapters.isEmpty || isRefresh {
+                    if controller.items.isEmpty || isRefresh {
                         await controller.refresh()
                         isRefresh = false
                     }

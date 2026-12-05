@@ -6,22 +6,36 @@
 //
 
 import SwiftUI
+import FeedKit
 
 struct NewsListView: View {
     @EnvironmentObject private var settings: SettingsManager
-    @StateObject private var controller = NewsListViewController()
+    @State private var news: [RSSFeedItem] = []
+    @State private var loadingState: LoadingEnum = .loading
     @State private var isRefresh = false
+    private let networker = NetworkManager.shared
+
+    func refresh() async {
+        loadingState = .loading
+        do {
+            let news = try await networker.getNews() ?? []
+            self.news = news
+            loadingState = .idle
+        } catch {
+            loadingState = .error
+        }
+    }
 
     var body: some View {
         ZStack {
-            if controller.loadingState == .error && controller.news.isEmpty {
-                ErrorView(refresh: controller.refresh)
+            if loadingState == .error && news.isEmpty {
+                ErrorView(refresh: refresh)
             } else {
                 List {
-                    if controller.loadingState == .loading && controller.news.isEmpty {
+                    if loadingState == .loading && news.isEmpty {
                         LoadingList()
                     } else {
-                        ForEach(controller.news.filter { URL(string: $0.link ?? "") != nil }, id: \.hashValue) { item in
+                        ForEach(news.filter { URL(string: $0.link ?? "") != nil }, id: \.hashValue) { item in
                             if let link = item.link {
                                 Link(destination: URL(string: link)!) {
                                     HStack {
@@ -50,13 +64,13 @@ struct NewsListView: View {
                         }
                     }
                 }
-                .disabled(controller.loadingState == .loading && controller.news.isEmpty)
+                .disabled(loadingState == .loading && news.isEmpty)
                 .refreshable {
                     isRefresh = true
                 }
                 .task(id: isRefresh) {
-                    if controller.news.isEmpty || isRefresh {
-                        await controller.refresh()
+                    if news.isEmpty || isRefresh {
+                        await refresh()
                         isRefresh = false
                     }
                 }

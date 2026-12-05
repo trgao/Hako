@@ -8,19 +8,21 @@
 import SwiftUI
 
 struct CompaniesListView: View {
-    @StateObject private var controller = CompaniesListViewController()
+    @StateObject private var controller = SimplePaginatedController { page in
+        try await NetworkManager.shared.getCompanies(page: page)
+    }
     @State private var isRefresh = false
 
     var body: some View {
         ZStack {
-            if controller.loadingState == .error && controller.companies.isEmpty {
+            if controller.loadingState == .error && controller.items.isEmpty {
                 ErrorView(refresh: controller.refresh)
             } else {
                 List {
-                    if controller.loadingState == .loading && controller.companies.isEmpty {
+                    if controller.loadingState == .loading && controller.items.isEmpty {
                         LoadingList(showImage: false)
                     } else {
-                        ForEach(controller.companies) { company in
+                        ForEach(controller.items) { company in
                             if let title = company.titles?.first(where: { $0.type == "Default" })?.title {
                                 NavigationLink(value: Route.groupDetail(GroupDetail(id: company.id, name: title, type: .anime, group: "producers"))) {
                                     VStack(alignment: .leading, spacing: 3) {
@@ -42,9 +44,7 @@ struct CompaniesListView: View {
                                 }
                                 .onAppear {
                                     Task {
-                                        if company.id == controller.companies.last?.id {
-                                            await controller.loadMore()
-                                        }
+                                        await controller.loadMoreIfNeeded(current: company)
                                     }
                                 }
                             }
@@ -56,12 +56,12 @@ struct CompaniesListView: View {
                         }
                     }
                 }
-                .disabled(controller.loadingState == .loading && controller.companies.isEmpty)
+                .disabled(controller.loadingState == .loading && controller.items.isEmpty)
                 .refreshable {
                     isRefresh = true
                 }
                 .task(id: isRefresh) {
-                    if controller.companies.isEmpty || isRefresh {
+                    if controller.items.isEmpty || isRefresh {
                         await controller.refresh()
                         isRefresh = false
                     }

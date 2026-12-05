@@ -10,25 +10,25 @@ import SwiftUI
 struct EpisodesListView: View {
     @Environment(\.colorScheme) private var colorScheme
     @EnvironmentObject private var settings: SettingsManager
-    @StateObject private var controller: EpisodesListViewController
+    @StateObject private var controller: SimplePaginatedController<Episode>
     @State private var isRefresh = false
-    private let id: Int
 
     init(id: Int) {
-        self.id = id
-        self._controller = StateObject(wrappedValue: EpisodesListViewController(id: id))
+        self._controller = StateObject(wrappedValue: SimplePaginatedController { page in
+            try await NetworkManager.shared.getAnimeEpisodesList(id: id, page: page)
+        })
     }
 
     var body: some View {
         ZStack {
-            if controller.loadingState == .error && controller.episodes.isEmpty {
+            if controller.loadingState == .error && controller.items.isEmpty {
                 ErrorView(refresh: controller.refresh)
             } else {
                 List {
-                    if controller.loadingState == .loading && controller.episodes.isEmpty {
+                    if controller.loadingState == .loading && controller.items.isEmpty {
                         LoadingList(showImage: false)
                     } else {
-                        ForEach(controller.episodes) { episode in
+                        ForEach(controller.items) { episode in
                             NavigationLink(value: Route.episode(episode)) {
                                 VStack(alignment: .leading) {
                                     let title = settings.getTitle(romaji: episode.titleRomanji, english: episode.title, native: episode.titleJapanese)
@@ -69,9 +69,7 @@ struct EpisodesListView: View {
                             .buttonStyle(.plain)
                             .onAppear {
                                 Task {
-                                    if episode.id == controller.episodes.last?.id {
-                                        await controller.loadMore()
-                                    }
+                                    await controller.loadMoreIfNeeded(current: episode)
                                 }
                             }
                         }
@@ -82,12 +80,12 @@ struct EpisodesListView: View {
                         }
                     }
                 }
-                .disabled(controller.loadingState == .loading && controller.episodes.isEmpty)
+                .disabled(controller.loadingState == .loading && controller.items.isEmpty)
                 .refreshable {
                     isRefresh = true
                 }
                 .task(id: isRefresh) {
-                    if controller.episodes.isEmpty || isRefresh {
+                    if controller.items.isEmpty || isRefresh {
                         await controller.refresh()
                         isRefresh = false
                     }

@@ -8,23 +8,25 @@
 import SwiftUI
 
 struct ExplorePeopleView: View {
-    @StateObject private var controller = ExplorePeopleViewController()
+    @StateObject private var controller = SimplePaginatedController { page in
+        try await NetworkManager.shared.getPeople(page: page)
+    }
     @State private var isRefresh = false
 
     var body: some View {
         ZStack {
-            if controller.loadingState == .error && controller.people.isEmpty {
+            if controller.loadingState == .error && controller.items.isEmpty {
                 ErrorView(refresh: controller.refresh)
             } else {
                 List {
-                    if controller.loadingState == .loading && controller.people.isEmpty {
+                    if controller.loadingState == .loading && controller.items.isEmpty {
                         LoadingList()
                     } else {
-                        ForEach(Array(controller.people.enumerated()), id: \.1.id) { index, person in
+                        ForEach(controller.items) { person in
                             PersonListItem(person: person)
                                 .onAppear {
                                     Task {
-                                        await controller.loadMoreIfNeeded(index: index)
+                                        await controller.loadMoreIfNeeded(current: person)
                                     }
                                 }
                         }
@@ -35,12 +37,12 @@ struct ExplorePeopleView: View {
                         }
                     }
                 }
-                .disabled(controller.loadingState == .loading && controller.people.isEmpty)
+                .disabled(controller.loadingState == .loading && controller.items.isEmpty)
                 .refreshable {
                     isRefresh = true
                 }
                 .task(id: isRefresh) {
-                    if controller.people.isEmpty || isRefresh {
+                    if controller.items.isEmpty || isRefresh {
                         await controller.refresh()
                         isRefresh = false
                     }

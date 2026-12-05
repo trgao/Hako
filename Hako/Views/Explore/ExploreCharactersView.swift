@@ -8,23 +8,25 @@
 import SwiftUI
 
 struct ExploreCharactersView: View {
-    @StateObject private var controller = ExploreCharactersViewController()
+    @StateObject private var controller = SimplePaginatedController { page in
+        try await NetworkManager.shared.getCharacters(page: page)
+    }
     @State private var isRefresh = false
 
     var body: some View {
         ZStack {
-            if controller.loadingState == .error && controller.characters.isEmpty {
+            if controller.loadingState == .error && controller.items.isEmpty {
                 ErrorView(refresh: controller.refresh)
             } else {
                 List {
-                    if controller.loadingState == .loading && controller.characters.isEmpty {
+                    if controller.loadingState == .loading && controller.items.isEmpty {
                         LoadingList()
                     } else {
-                        ForEach(Array(controller.characters.enumerated()), id: \.1.id) { index, character in
+                        ForEach(controller.items) { character in
                             CharacterListItem(character: character)
                                 .onAppear {
                                     Task {
-                                        await controller.loadMoreIfNeeded(index: index)
+                                        await controller.loadMoreIfNeeded(current: character)
                                     }
                                 }
                         }
@@ -35,12 +37,12 @@ struct ExploreCharactersView: View {
                         }
                     }
                 }
-                .disabled(controller.loadingState == .loading && controller.characters.isEmpty)
+                .disabled(controller.loadingState == .loading && controller.items.isEmpty)
                 .refreshable {
                     isRefresh = true
                 }
                 .task(id: isRefresh) {
-                    if controller.characters.isEmpty || isRefresh {
+                    if controller.items.isEmpty || isRefresh {
                         await controller.refresh()
                         isRefresh = false
                     }

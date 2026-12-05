@@ -19,11 +19,13 @@ struct MangaGridItem: View {
     private let subtitle: String?
     private let manga: Manga
     private let isRecentlyViewed: Bool
+    private let showFade: Bool
+
     private var itemTitle: String {
         settings.getTitle(romaji: title, english: enTitle, native: jaTitle)
     }
 
-    init(id: Int, title: String?, enTitle: String?, jaTitle: String?, imageUrl: String?, subtitle: String? = nil, manga: Manga? = nil, isRecentlyViewed: Bool = false) {
+    init(id: Int, title: String?, enTitle: String?, jaTitle: String?, imageUrl: String?, subtitle: String? = nil, manga: Manga? = nil, isRecentlyViewed: Bool = false, showFade: Bool = false) {
         self.id = id
         self.title = title
         self.enTitle = enTitle
@@ -32,6 +34,7 @@ struct MangaGridItem: View {
         self.subtitle = subtitle
         self.manga = manga ?? Manga(id: id, title: title ?? "", enTitle: enTitle, jaTitle: jaTitle, imageUrl: imageUrl)
         self.isRecentlyViewed = isRecentlyViewed
+        self.showFade = showFade
     }
 
     var body: some View {
@@ -53,6 +56,7 @@ struct MangaGridItem: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                         }
                     }
+                    .listedFade(show: showFade, id: id, type: .manga)
                     .contentShape(RoundedRectangle(cornerRadius: 10))
                     .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
                     .contextMenu {

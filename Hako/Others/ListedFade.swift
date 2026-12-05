@@ -37,8 +37,7 @@ struct ListedFade: ViewModifier {
                         .foregroundStyle(.white)
                         .padding(5)
                         .background(.black.opacity(0.6), in: Capsule())
-                        .padding(.top, 7)
-                        .padding(.trailing, 12)
+                        .padding(5)
                 }
             }
             .animation(.easeInOut(duration: 0.2), value: showFade)

@@ -82,13 +82,10 @@ struct RecentlyViewedItems: View {
             }
         }
         .alert("Clear recently viewed items?", isPresented: $showClearConfirmation) {
-            Button("Confirm") {
+            Button("Confirm", role: .destructive) {
                 withAnimation {
                     settings.recentlyViewedItems.removeAll()
                 }
-            }
-            Button("Cancel", role: .cancel) {
-                showClearConfirmation = false
             }
         }
     }

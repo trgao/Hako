@@ -107,6 +107,28 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
         getMangaListStatus(id).value = status
     }
 
+    private func makeURL(base: String, path: String? = nil, query: [URLQueryItem] = []) throws -> URL {
+        guard var components = URLComponents(string: base) else {
+            throw NetworkError.invalidURL
+        }
+
+        if let path {
+            components.path += path
+        }
+        if !query.isEmpty {
+            components.queryItems = query
+            // URLComponents leaves "+" as-is, but servers read "+" as a space. Encode it explicitly.
+            components.percentEncodedQuery = components.percentEncodedQuery?
+                .replacingOccurrences(of: "+", with: "%2B")
+        }
+
+        guard let url = components.url else {
+            throw NetworkError.invalidURL
+        }
+
+        return url
+    }
+
     // Generic MALApi request
     private func sendMALRequest<T: Decodable & Sendable>(url: URL, method: String, body: Data? = nil, token: String? = nil, _ contentType: String? = nil, _ retries: Int = 3) async throws -> T {
         if retries == 0 {
@@ -315,16 +337,16 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     // Generic MALApi GET request
-    private func getMALResponse<T: Codable & Sendable>(urlExtend: String, type: T.Type) async throws -> T {
-        let url = URL(string: malBaseApi + urlExtend)!
+    private func getMALResponse<T: Codable & Sendable>(path: String, query: [URLQueryItem] = [], type: T.Type) async throws -> T {
+        let url = try makeURL(base: malBaseApi, path: path, query: query)
         await malBucket.consumeOrWaitAsync()
         let decoded: T = try await sendMALRequest(url: url, method: "GET")
         return decoded
     }
 
     // Generic TenraiAPI GET request
-    private func getTenraiResponse<T: Codable & Sendable>(urlExtend: String, type: T.Type) async throws -> T {
-        let url = URL(string: tenraiBaseApi + urlExtend)!
+    private func getTenraiResponse<T: Codable & Sendable>(path: String, query: [URLQueryItem] = [], type: T.Type) async throws -> T {
+        let url = try makeURL(base: tenraiBaseApi, path: path, query: query)
         await tenraiBucket.consumeOrWaitAsync()
         let (data, response) = try await URLSession.shared.data(for: URLRequest(url: url))
 
@@ -349,7 +371,17 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func getUserAnimeList(user: String, page: Int, status: StatusEnum, sort: SortEnum) async throws -> [MALListAnime] {
-        let response = try await getMALResponse(urlExtend: "/users/\(user)/animelist?fields=\(animeFields)&nsfw=true\(status == .none ? "" : "&status=\(status.toParameter())")&sort=\(sort.toParameter())&limit=1000&offset=\((page - 1) * 1000)", type: APIDataResponse<[MALListAnime]>.self)
+        var query: [URLQueryItem] = [
+            .init(name: "fields", value: animeFields),
+            .init(name: "nsfw", value: "true"),
+            .init(name: "sort", value: sort.toParameter()),
+            .init(name: "limit", value: "1000"),
+            .init(name: "offset", value: String((page - 1) * 1000))
+        ]
+        if status != .none {
+            query.append(.init(name: "status", value: status.toParameter()))
+        }
+        let response = try await getMALResponse(path: "/users/\(user)/animelist", query: query, type: APIDataResponse<[MALListAnime]>.self)
         if isSignedIn && user == Constants.user {
             response.data.forEach { item in
                 setAnimeListStatus(item.id, item.node.myListStatus)
@@ -359,7 +391,17 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func getUserMangaList(user: String, page: Int, status: StatusEnum, sort: SortEnum) async throws -> [MALListManga] {
-        let response = try await getMALResponse(urlExtend: "/users/\(user)/mangalist?fields=\(mangaFields)&nsfw=true\(status == .none ? "" : "&status=\(status.toParameter())")&sort=\(sort.toParameter())&limit=1000&offset=\((page - 1) * 1000)", type: APIDataResponse<[MALListManga]>.self)
+        var query: [URLQueryItem] = [
+            .init(name: "fields", value: mangaFields),
+            .init(name: "nsfw", value: "true"),
+            .init(name: "sort", value: sort.toParameter()),
+            .init(name: "limit", value: "1000"),
+            .init(name: "offset", value: String((page - 1) * 1000))
+        ]
+        if status != .none {
+            query.append(.init(name: "status", value: status.toParameter()))
+        }
+        let response = try await getMALResponse(path: "/users/\(user)/mangalist", query: query, type: APIDataResponse<[MALListManga]>.self)
         if isSignedIn && user == Constants.user {
             response.data.forEach { item in
                 setMangaListStatus(item.id, item.node.myListStatus)
@@ -369,7 +411,7 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func getUserProfile(_ token: String? = nil) async throws {
-        let url = URL(string: malBaseApi + "/users/@me")!
+        let url = try makeURL(base: malBaseApi, path: "/users/@me")
         let user: User = try await sendMALRequest(url: url, method: "GET", token: token)
         self.user = user
         UserDefaults.standard.set(user.name, forKey: "name")
@@ -390,7 +432,8 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
 
     // Temporary for anime statistics
     func getUserAnimeStatistics() async throws -> MALAnimeStatistics {
-        let response = try await getMALResponse(urlExtend: "/users/@me?fields=anime_statistics", type: MALUserAnimeStatisticsResponse.self)
+        let query: [URLQueryItem] = [.init(name: "fields", value: "anime_statistics")]
+        let response = try await getMALResponse(path: "/users/@me", query: query, type: MALUserAnimeStatisticsResponse.self)
         return response.animeStatistics
     }
 
@@ -400,8 +443,16 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
             return
         }
 
-        let url = URL(string: malBaseApi + "/anime/\(id)/my_list_status")!
-        let body = "status=\(status.toParameter())&score=\(listStatus.score)&num_watched_episodes=\(listStatus.numEpisodesWatched)&start_date=\(listStatus.startDate?.toMALString() ?? "")&finish_date=\(listStatus.finishDate?.toMALString() ?? "")&comments=\(listStatus.comments.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")".data(using: .utf8)!
+        let url = try makeURL(base: malBaseApi, path: "/anime/\(id)/my_list_status")
+        var components = URLComponents()
+        components.queryItems = [
+            .init(name: "status", value: status.toParameter()),
+            .init(name: "score", value: String(listStatus.score)),
+            .init(name: "num_watched_episodes", value: String(listStatus.numEpisodesWatched)),
+            .init(name: "start_date", value: listStatus.startDate?.toMALString() ?? ""),
+            .init(name: "finish_date", value: listStatus.finishDate?.toMALString() ?? "")
+        ]
+        let body = components.percentEncodedQuery?.data(using: .utf8)
         let updatedListStatus: MyListStatus = try await sendMALRequest(url: url, method: "PATCH", body: body, "application/x-www-form-urlencoded")
         if isSignedIn {
             setAnimeListStatus(id, updatedListStatus)
@@ -414,8 +465,17 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
             return
         }
 
-        let url = URL(string: malBaseApi + "/manga/\(id)/my_list_status")!
-        let body = "status=\(status.toParameter())&score=\(listStatus.score)&num_volumes_read=\(listStatus.numVolumesRead)&num_chapters_read=\(listStatus.numChaptersRead)&start_date=\(listStatus.startDate?.toMALString() ?? "")&finish_date=\(listStatus.finishDate?.toMALString() ?? "")&comments=\(listStatus.comments.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")".data(using: .utf8)!
+        let url = try makeURL(base: malBaseApi, path: "/manga/\(id)/my_list_status")
+        var components = URLComponents()
+        components.queryItems = [
+            .init(name: "status", value: status.toParameter()),
+            .init(name: "score", value: String(listStatus.score)),
+            .init(name: "num_volumes_read", value: String(listStatus.numVolumesRead)),
+            .init(name: "num_chapters_read", value: String(listStatus.numChaptersRead)),
+            .init(name: "start_date", value: listStatus.startDate?.toMALString() ?? ""),
+            .init(name: "finish_date", value: listStatus.finishDate?.toMALString() ?? "")
+        ]
+        let body = components.percentEncodedQuery?.data(using: .utf8)
         let updatedListStatus: MyListStatus = try await sendMALRequest(url: url, method: "PATCH", body: body, "application/x-www-form-urlencoded")
         if isSignedIn {
             setMangaListStatus(id, updatedListStatus)
@@ -423,7 +483,7 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func deleteUserAnime(id: Int) async throws {
-        let url = URL(string: malBaseApi + "/anime/\(id)/my_list_status")!
+        let url = try makeURL(base: malBaseApi, path: "/anime/\(id)/my_list_status")
         let _: APIEmptyResponse = try await sendMALRequest(url: url, method: "DELETE")
         if isSignedIn {
             setAnimeListStatus(id, nil)
@@ -431,7 +491,7 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func deleteUserManga(id: Int) async throws {
-        let url = URL(string: malBaseApi + "/manga/\(id)/my_list_status")!
+        let url = try makeURL(base: malBaseApi, path: "/manga/\(id)/my_list_status")
         let _: APIEmptyResponse = try await sendMALRequest(url: url, method: "DELETE")
         if isSignedIn {
             setMangaListStatus(id, nil)
@@ -439,42 +499,66 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func getRandomAnime() async throws -> Int {
-        let response = try await getTenraiResponse(urlExtend: "/random/anime", type: APIDataResponse<ThirdPartyListItem>.self)
+        let response = try await getTenraiResponse(path: "/random/anime", type: APIDataResponse<ThirdPartyListItem>.self)
         return response.data.malId
     }
 
     func getRandomManga() async throws -> Int {
-        let response = try await getTenraiResponse(urlExtend: "/random/manga", type: APIDataResponse<ThirdPartyListItem>.self)
+        let response = try await getTenraiResponse(path: "/random/manga", type: APIDataResponse<ThirdPartyListItem>.self)
         return response.data.malId
     }
 
     func getRandomCharacter() async throws -> Int {
-        let response = try await getTenraiResponse(urlExtend: "/random/characters", type: APIDataResponse<ThirdPartyListItem>.self)
+        let response = try await getTenraiResponse(path: "/random/characters", type: APIDataResponse<ThirdPartyListItem>.self)
         return response.data.malId
     }
 
     func getRandomPerson() async throws -> Int {
-        let response = try await getTenraiResponse(urlExtend: "/random/people", type: APIDataResponse<ThirdPartyListItem>.self)
+        let response = try await getTenraiResponse(path: "/random/people", type: APIDataResponse<ThirdPartyListItem>.self)
         return response.data.malId
     }
 
     func getCompanies(page: Int) async throws -> [ThirdPartyListItem] {
-        let response = try await getTenraiResponse(urlExtend: "/producers?order_by=favorites&sort=desc&limit=50&page=\(page)", type: APIDataResponse<[ThirdPartyListItem]>.self)
+        let query: [URLQueryItem] = [
+            .init(name: "order_by", value: "favorites"),
+            .init(name: "sort", value: "desc"),
+            .init(name: "limit", value: "50"),
+            .init(name: "page", value: String(page))
+        ]
+        let response = try await getTenraiResponse(path: "/producers", query: query, type: APIDataResponse<[ThirdPartyListItem]>.self)
         return response.data
     }
 
     func getMagazines(page: Int) async throws -> [ThirdPartyListItem] {
-        let response = try await getTenraiResponse(urlExtend: "/magazines?order_by=name&sort=asc&limit=100&page=\(page)", type: APIDataResponse<[ThirdPartyListItem]>.self)
+        let query: [URLQueryItem] = [
+            .init(name: "order_by", value: "name"),
+            .init(name: "sort", value: "asc"),
+            .init(name: "limit", value: "100"),
+            .init(name: "page", value: String(page))
+        ]
+        let response = try await getTenraiResponse(path: "/magazines", query: query, type: APIDataResponse<[ThirdPartyListItem]>.self)
         return response.data
     }
 
     func getCharacters(page: Int) async throws -> [ThirdPartyListItem] {
-        let response = try await getTenraiResponse(urlExtend: "/characters?order_by=favorites&sort=desc&limit=50&page=\(page)", type: APIDataResponse<[ThirdPartyListItem]>.self)
+        let query: [URLQueryItem] = [
+            .init(name: "order_by", value: "favorites"),
+            .init(name: "sort", value: "desc"),
+            .init(name: "limit", value: "50"),
+            .init(name: "page", value: String(page))
+        ]
+        let response = try await getTenraiResponse(path: "/characters", query: query, type: APIDataResponse<[ThirdPartyListItem]>.self)
         return response.data
     }
 
     func getPeople(page: Int) async throws -> [ThirdPartyListItem] {
-        let response = try await getTenraiResponse(urlExtend: "/people?order_by=favorites&sort=desc&limit=50&page=\(page)", type: APIDataResponse<[ThirdPartyListItem]>.self)
+        let query: [URLQueryItem] = [
+            .init(name: "order_by", value: "favorites"),
+            .init(name: "sort", value: "desc"),
+            .init(name: "limit", value: "50"),
+            .init(name: "page", value: String(page))
+        ]
+        let response = try await getTenraiResponse(path: "/people", query: query, type: APIDataResponse<[ThirdPartyListItem]>.self)
         return response.data
     }
 
@@ -484,7 +568,8 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func getUserAnimeSuggestionList() async throws -> [MALListAnime] {
-        let response = try await getMALResponse(urlExtend: "/anime/suggestions?fields=\(animeFields)", type: APIDataResponse<[MALListAnime]>.self)
+        let query: [URLQueryItem] = [.init(name: "fields", value: animeFields)]
+        let response = try await getMALResponse(path: "/anime/suggestions", query: query, type: APIDataResponse<[MALListAnime]>.self)
         if isSignedIn {
             response.data.forEach { item in
                 setAnimeListStatus(item.id, item.node.myListStatus)
@@ -494,7 +579,12 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func getAnimeTopAiringList() async throws -> [MALListAnime] {
-        let response = try await getMALResponse(urlExtend: "/anime/ranking?ranking_type=airing&limit=10&fields=\(animeFields)", type: APIDataResponse<[MALListAnime]>.self)
+        let query: [URLQueryItem] = [
+            .init(name: "ranking_type", value: "airing"),
+            .init(name: "limit", value: "10"),
+            .init(name: "fields", value: animeFields)
+        ]
+        let response = try await getMALResponse(path: "/anime/ranking", query: query, type: APIDataResponse<[MALListAnime]>.self)
         if isSignedIn {
             response.data.forEach { item in
                 setAnimeListStatus(item.id, item.node.myListStatus)
@@ -504,7 +594,12 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func getAnimeTopUpcomingList() async throws -> [MALListAnime] {
-        let response = try await getMALResponse(urlExtend: "/anime/ranking?ranking_type=upcoming&limit=10&fields=\(animeFields)", type: APIDataResponse<[MALListAnime]>.self)
+        let query: [URLQueryItem] = [
+            .init(name: "ranking_type", value: "upcoming"),
+            .init(name: "limit", value: "10"),
+            .init(name: "fields", value: animeFields)
+        ]
+        let response = try await getMALResponse(path: "/anime/ranking", query: query, type: APIDataResponse<[MALListAnime]>.self)
         if isSignedIn {
             response.data.forEach { item in
                 setAnimeListStatus(item.id, item.node.myListStatus)
@@ -514,17 +609,36 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func getAnimeNewlyAddedList() async throws -> [ThirdPartyListItem] {
-        let response = try await getTenraiResponse(urlExtend: "/anime?order_by=mal_id&sort=desc&limit=20&sfw=true", type: APIDataResponse<[ThirdPartyListItem]>.self)
+        let query: [URLQueryItem] = [
+            .init(name: "order_by", value: "mal_id"),
+            .init(name: "sort", value: "desc"),
+            .init(name: "limit", value: "20"),
+            .init(name: "sfw", value: "true")
+        ]
+        let response = try await getTenraiResponse(path: "/anime", query: query, type: APIDataResponse<[ThirdPartyListItem]>.self)
         return response.data
     }
 
     func getMangaNewlyAddedList() async throws -> [ThirdPartyListItem] {
-        let response = try await getTenraiResponse(urlExtend: "/manga?order_by=mal_id&sort=desc&limit=20&sfw=true", type: APIDataResponse<[ThirdPartyListItem]>.self)
+        let query: [URLQueryItem] = [
+            .init(name: "order_by", value: "mal_id"),
+            .init(name: "sort", value: "desc"),
+            .init(name: "limit", value: "20"),
+            .init(name: "sfw", value: "true")
+        ]
+        let response = try await getTenraiResponse(path: "/manga", query: query, type: APIDataResponse<[ThirdPartyListItem]>.self)
         return response.data
     }
 
     func getTopAnimeList(rankingType: RankingEnum, page: Int) async throws -> [MALListAnime] {
-        let response = try await getMALResponse(urlExtend: "/anime/ranking?ranking_type=\(rankingType.rawValue)&limit=500&offset=\((page - 1) * 500)&fields=\(animeFields)&nsfw=true", type: APIDataResponse<[MALListAnime]>.self)
+        let query: [URLQueryItem] = [
+            .init(name: "ranking_type", value: rankingType.rawValue),
+            .init(name: "limit", value: "500"),
+            .init(name: "offset", value: String((page - 1) * 500)),
+            .init(name: "fields", value: animeFields),
+            .init(name: "nsfw", value: "true")
+        ]
+        let response = try await getMALResponse(path: "/anime/ranking", query: query, type: APIDataResponse<[MALListAnime]>.self)
         if isSignedIn {
             response.data.forEach { item in
                 setAnimeListStatus(item.id, item.node.myListStatus)
@@ -534,7 +648,14 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func getTopMangaList(rankingType: RankingEnum, page: Int) async throws -> [MALListManga] {
-        let response = try await getMALResponse(urlExtend: "/manga/ranking?ranking_type=\(rankingType.rawValue)&limit=500&offset=\((page - 1) * 500)&fields=\(mangaFields)&nsfw=true", type: APIDataResponse<[MALListManga]>.self)
+        let query: [URLQueryItem] = [
+            .init(name: "ranking_type", value: rankingType.rawValue),
+            .init(name: "limit", value: "500"),
+            .init(name: "offset", value: String((page - 1) * 500)),
+            .init(name: "fields", value: mangaFields),
+            .init(name: "nsfw", value: "true")
+        ]
+        let response = try await getMALResponse(path: "/manga/ranking", query: query, type: APIDataResponse<[MALListManga]>.self)
         if isSignedIn {
             response.data.forEach { item in
                 setMangaListStatus(item.id, item.node.myListStatus)
@@ -544,7 +665,14 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func getSeasonAnimeList(season: SeasonEnum, year: Int, page: Int) async throws -> [MALListAnime] {
-        let response = try await getMALResponse(urlExtend: "/anime/season/\(year)/\(season.rawValue)?nsfw=true&fields=\(animeFields)&sort=anime_num_list_users&limit=500&offset=\((page - 1) * 500)", type: APIDataResponse<[MALListAnime]>.self)
+        let query: [URLQueryItem] = [
+            .init(name: "nsfw", value: "true"),
+            .init(name: "fields", value: animeFields),
+            .init(name: "sort", value: "anime_num_list_users"),
+            .init(name: "limit", value: "500"),
+            .init(name: "offset", value: String((page - 1) * 500))
+        ]
+        let response = try await getMALResponse(path: "/anime/season/\(year)/\(season.rawValue)", query: query, type: APIDataResponse<[MALListAnime]>.self)
         if isSignedIn {
             response.data.forEach { item in
                 setAnimeListStatus(item.id, item.node.myListStatus)
@@ -554,7 +682,7 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func getAnimeScheduleList(page: Int) async throws -> [AiringSchedule] {
-        let url = URL(string: anilistBaseApi)!
+        let url = try makeURL(base: anilistBaseApi)
         let calendar = Calendar.current
         let start = calendar.startOfDay(for: .now)
         let weekStart = Int(start.timeIntervalSince1970) - 1
@@ -610,7 +738,13 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func searchAnime(anime: String) async throws -> [MALListAnime] {
-        let response = try await getMALResponse(urlExtend: "/anime?q=\(anime)&limit=100&nsfw=true&fields=\(animeFields)", type: APIDataResponse<[MALListAnime]>.self)
+        let query: [URLQueryItem] = [
+            .init(name: "q", value: anime),
+            .init(name: "limit", value: "100"),
+            .init(name: "nsfw", value: "true"),
+            .init(name: "fields", value: animeFields)
+        ]
+        let response = try await getMALResponse(path: "/anime", query: query, type: APIDataResponse<[MALListAnime]>.self)
         if isSignedIn {
             response.data.forEach { item in
                 setAnimeListStatus(item.id, item.node.myListStatus)
@@ -620,7 +754,13 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func searchManga(manga: String) async throws -> [MALListManga] {
-        let response = try await getMALResponse(urlExtend: "/manga?q=\(manga)&limit=100&nsfw=true&fields=\(mangaFields)", type: APIDataResponse<[MALListManga]>.self)
+        let query: [URLQueryItem] = [
+            .init(name: "q", value: manga),
+            .init(name: "limit", value: "100"),
+            .init(name: "nsfw", value: "true"),
+            .init(name: "fields", value: mangaFields)
+        ]
+        let response = try await getMALResponse(path: "/manga", query: query, type: APIDataResponse<[MALListManga]>.self)
         if isSignedIn {
             response.data.forEach { item in
                 setMangaListStatus(item.id, item.node.myListStatus)
@@ -630,27 +770,52 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func searchCharacters(character: String) async throws -> [ThirdPartyListItem] {
-        let response = try await getTenraiResponse(urlExtend: "/characters?q=\(character)&order_by=favorites&sort=desc", type: APIDataResponse<[ThirdPartyListItem]>.self)
+        let query: [URLQueryItem] = [
+            .init(name: "q", value: character),
+            .init(name: "order_by", value: "favorites"),
+            .init(name: "sort", value: "desc")
+        ]
+        let response = try await getTenraiResponse(path: "/characters", query: query, type: APIDataResponse<[ThirdPartyListItem]>.self)
         return response.data
     }
 
     func searchPeople(person: String) async throws -> [ThirdPartyListItem] {
-        let response = try await getTenraiResponse(urlExtend: "/people?q=\(person)&order_by=favorites&sort=desc", type: APIDataResponse<[ThirdPartyListItem]>.self)
+        let query: [URLQueryItem] = [
+            .init(name: "q", value: person),
+            .init(name: "order_by", value: "favorites"),
+            .init(name: "sort", value: "desc")
+        ]
+        let response = try await getTenraiResponse(path: "/people", query: query, type: APIDataResponse<[ThirdPartyListItem]>.self)
         return response.data
     }
 
     func getAnimeList(group: String, id: Int, page: Int, sort: SortEnum) async throws -> [ThirdPartyListItem] {
-        let response = try await getTenraiResponse(urlExtend: "/anime?\(group)=\(id)&page=\(page)&limit=50&order_by=\(sort.toParameter())&sort=\(sort.toDirection())", type: APIDataResponse<[ThirdPartyListItem]>.self)
+        let query: [URLQueryItem] = [
+            .init(name: group, value: String(id)),
+            .init(name: "page", value: String(page)),
+            .init(name: "limit", value: "50"),
+            .init(name: "order_by", value: sort.toParameter()),
+            .init(name: "sort", value: sort.toDirection())
+        ]
+        let response = try await getTenraiResponse(path: "/anime", query: query, type: APIDataResponse<[ThirdPartyListItem]>.self)
         return response.data
     }
 
     func getMangaList(group: String, id: Int, page: Int, sort: SortEnum) async throws -> [ThirdPartyListItem] {
-        let response = try await getTenraiResponse(urlExtend: "/manga?\(group)=\(id)&page=\(page)&limit=50&order_by=\(sort.toParameter())&sort=\(sort.toDirection())", type: APIDataResponse<[ThirdPartyListItem]>.self)
+        let query: [URLQueryItem] = [
+            .init(name: group, value: String(id)),
+            .init(name: "page", value: String(page)),
+            .init(name: "limit", value: "50"),
+            .init(name: "order_by", value: sort.toParameter()),
+            .init(name: "sort", value: sort.toDirection())
+        ]
+        let response = try await getTenraiResponse(path: "/manga", query: query, type: APIDataResponse<[ThirdPartyListItem]>.self)
         return response.data
     }
 
     func getAnimeDetails(id: Int) async throws -> Anime {
-        let response = try await getMALResponse(urlExtend: "/anime/\(id)?fields=\(animeFields)", type: Anime.self)
+        let query: [URLQueryItem] = [.init(name: "fields", value: animeFields)]
+        let response = try await getMALResponse(path: "/anime/\(id)", query: query, type: Anime.self)
         if isSignedIn {
             setAnimeListStatus(id, response.myListStatus)
         }
@@ -658,7 +823,7 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func getAnimeNextAiringDetails(id: Int) async throws -> NextAiringEpisode? {
-        let url = URL(string: anilistBaseApi)!
+        let url = try makeURL(base: anilistBaseApi)
         let query = """
             query {
                 Media(idMal: \(id), type: ANIME) {
@@ -695,36 +860,42 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func getAnimeCharacters(id: Int) async throws -> [ListCharacter] {
-        let response = try await getTenraiResponse(urlExtend: "/anime/\(id)/characters", type: APIDataResponse<[ListCharacter]>.self)
+        let response = try await getTenraiResponse(path: "/anime/\(id)/characters", type: APIDataResponse<[ListCharacter]>.self)
         return response.data
     }
 
     func getAnimeRelations(id: Int) async throws -> [Related] {
-        let response = try await getTenraiResponse(urlExtend: "/anime/\(id)/relations", type: APIDataResponse<[Related]>.self)
+        let response = try await getTenraiResponse(path: "/anime/\(id)/relations", type: APIDataResponse<[Related]>.self)
         return response.data
     }
 
     func getAnimeStaff(id: Int) async throws -> [Staff] {
-        let response = try await getTenraiResponse(urlExtend: "/anime/\(id)/staff", type: APIDataResponse<[Staff]>.self)
+        let response = try await getTenraiResponse(path: "/anime/\(id)/staff", type: APIDataResponse<[Staff]>.self)
         return response.data
     }
 
     func getAnimeEpisodesList(id: Int, page: Int) async throws -> [Episode] {
-        let response = try await getTenraiResponse(urlExtend: "/anime/\(id)/episodes?page=\(page)", type: APIDataResponse<[Episode]>.self)
+        let query: [URLQueryItem] = [.init(name: "page", value: String(page))]
+        let response = try await getTenraiResponse(path: "/anime/\(id)/episodes", query: query, type: APIDataResponse<[Episode]>.self)
         return response.data
     }
 
     func getAnimeReviewsList(id: Int, page: Int, sentiment: SentimentEnum) async throws -> [Review] {
-        var urlExtend = "/anime/\(id)/reviews?preliminary=true&spoilers=true&page=\(page)"
+        var query: [URLQueryItem] = [
+            .init(name: "preliminary", value: "true"),
+            .init(name: "spoilers", value: "true"),
+            .init(name: "page", value: String(page))
+        ]
         if sentiment != .all {
-            urlExtend += "&sentiment=\(sentiment.rawValue)"
+            query.append(.init(name: "sentiment", value: sentiment.rawValue))
         }
-        let response = try await getTenraiResponse(urlExtend: urlExtend, type: APIDataResponse<[Review]>.self)
+        let response = try await getTenraiResponse(path: "/anime/\(id)/reviews", query: query, type: APIDataResponse<[Review]>.self)
         return response.data
     }
 
     func getMangaDetails(id: Int) async throws -> Manga {
-        let response = try await getMALResponse(urlExtend: "/manga/\(id)?fields=\(mangaFields)", type: Manga.self)
+        let query: [URLQueryItem] = [.init(name: "fields", value: mangaFields)]
+        let response = try await getMALResponse(path: "/manga/\(id)", query: query, type: Manga.self)
         if isSignedIn {
             setMangaListStatus(id, response.myListStatus)
         }
@@ -732,36 +903,41 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
     }
 
     func getMangaCharacters(id: Int) async throws -> [ListCharacter] {
-        let response = try await getTenraiResponse(urlExtend: "/manga/\(id)/characters", type: APIDataResponse<[ListCharacter]>.self)
+        let response = try await getTenraiResponse(path: "/manga/\(id)/characters", type: APIDataResponse<[ListCharacter]>.self)
         return response.data
     }
 
     func getMangaRelations(id: Int) async throws -> [Related] {
-        let response = try await getTenraiResponse(urlExtend: "/manga/\(id)/relations", type: APIDataResponse<[Related]>.self)
+        let response = try await getTenraiResponse(path: "/manga/\(id)/relations", type: APIDataResponse<[Related]>.self)
         return response.data
     }
 
     func getMangaChaptersList(id: Int, page: Int) async throws -> [Chapter] {
-        let response = try await getTenraiResponse(urlExtend: "/manga/\(id)/forum?page=\(page)", type: APIDataResponse<[Chapter]>.self)
+        let query: [URLQueryItem] = [.init(name: "page", value: String(page))]
+        let response = try await getTenraiResponse(path: "/manga/\(id)/forum", query: query, type: APIDataResponse<[Chapter]>.self)
         return response.data
     }
 
     func getMangaReviewsList(id: Int, page: Int, sentiment: SentimentEnum) async throws -> [Review] {
-        var urlExtend = "/manga/\(id)/reviews?preliminary=true&spoilers=true&page=\(page)"
+        var query: [URLQueryItem] = [
+            .init(name: "preliminary", value: "true"),
+            .init(name: "spoilers", value: "true"),
+            .init(name: "page", value: String(page))
+        ]
         if sentiment != .all {
-            urlExtend += "&sentiment=\(sentiment.rawValue)"
+            query.append(.init(name: "sentiment", value: sentiment.rawValue))
         }
-        let response = try await getTenraiResponse(urlExtend: urlExtend, type: APIDataResponse<[Review]>.self)
+        let response = try await getTenraiResponse(path: "/manga/\(id)/reviews", query: query, type: APIDataResponse<[Review]>.self)
         return response.data
     }
 
     func getCharacterDetails(id: Int) async throws -> Character {
-        let response = try await getTenraiResponse(urlExtend: "/characters/\(id)/full", type: APIDataResponse<Character>.self)
+        let response = try await getTenraiResponse(path: "/characters/\(id)/full", type: APIDataResponse<Character>.self)
         return response.data
     }
 
     func getPersonDetails(id: Int) async throws -> Person {
-        let response = try await getTenraiResponse(urlExtend: "/people/\(id)/full", type: APIDataResponse<Person>.self)
+        let response = try await getTenraiResponse(path: "/people/\(id)/full", type: APIDataResponse<Person>.self)
         return response.data
     }
 

@@ -13,6 +13,26 @@ struct CopySongButton: View {
     @State private var isCopied = false
     private let text: String
 
+    private var spotifyURL: URL? {
+        var spotifyComponents = URLComponents()
+        spotifyComponents.scheme = "spotify"
+        spotifyComponents.host = "search"
+        spotifyComponents.path = "/\(text)"
+        return spotifyComponents.url
+    }
+
+    private var appleMusicURL: URL? {
+        var appleMusicComponents = URLComponents()
+        appleMusicComponents.scheme = "https"
+        appleMusicComponents.host = "music.apple.com"
+        appleMusicComponents.path = "/search"
+        appleMusicComponents.queryItems = [.init(name: "term", value: text)]
+        // URLComponents leaves "+" as-is, but servers read "+" as a space. Encode it explicitly.
+        appleMusicComponents.percentEncodedQuery = appleMusicComponents.percentEncodedQuery?
+            .replacingOccurrences(of: "+", with: "%2B")
+        return appleMusicComponents.url
+    }
+
     init(text: String) {
         self.text = text
     }
@@ -40,17 +60,17 @@ struct CopySongButton: View {
                 } label: {
                     Label("Copy", systemImage: "document.on.document")
                 }
-                let spotifyUrl = URL(string: "spotify://search/\(text)")!
-                if UIApplication.shared.canOpenURL(spotifyUrl) {
+
+                if let spotifyURL, UIApplication.shared.canOpenURL(spotifyURL) {
                     Button {
-                        openURL(spotifyUrl)
+                        openURL(spotifyURL)
                     } label: {
                         Label("Search in Spotify", systemImage: "magnifyingglass")
                     }
                 }
-                if let url = URL(string: "https://music.apple.com/search?term=\(text)") {
+                if let appleMusicURL {
                     Button {
-                        openURL(url)
+                        openURL(appleMusicURL)
                     } label: {
                         Label("Search in Apple Music", systemImage: "magnifyingglass")
                     }

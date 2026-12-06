@@ -10,7 +10,7 @@ enum NetworkError: Error {
     case notFound
     case badStatusCode(_ statusCode: Int)
     case badData
-    case badLocalUrl
+    case invalidURL
     case invalidRefreshToken
     case outOfRetries
     case jsonParseFailure
@@ -23,7 +23,7 @@ enum NetworkError: Error {
         case .notFound: return "Request failed 404"
         case let .badStatusCode(statusCode): return "Request failed \(statusCode)"
         case .badData: return "Data is not of correct type"
-        case .badLocalUrl: return "Bad local url of image"
+        case .invalidURL: return "Invalid url"
         case .invalidRefreshToken: return "Refresh token is no longer valid"
         case .outOfRetries: return "Retried same api call too many times"
         case .jsonParseFailure: return "Error parsing json"

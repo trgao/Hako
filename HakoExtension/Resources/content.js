@@ -1,40 +1,56 @@
 var isAutomatic = false
 
-function convertUrl() {
+function convertURL() {
     const url = window.location.href
     const path = window.location.pathname
     const urlParams = new URLSearchParams(window.location.search)
     const base = isAutomatic ? "https://hako-3e13b.web.app/" : "hako://"
     
     if (path.startsWith("/topanime.php")) {
-        let newUrl = `${base}top?type=anime`
+        let newURL = `${base}top?type=anime`
         if (urlParams.has("type")) {
-            newUrl += `&ranking=${urlParams.get("type")}`
+            newURL += `&ranking=${urlParams.get("type")}`
         }
-        window.location.replace(newUrl)
+        window.location.replace(newURL)
     } else if (path.startsWith("/topmanga.php")) {
-        let newUrl = `${base}top?type=manga`
+        let newURL = `${base}top?type=manga`
         if (urlParams.has("type")) {
-            newUrl += `&ranking=${urlParams.get("type")}`
+            newURL += `&ranking=${urlParams.get("type")}`
         }
-        window.location.replace(newUrl)
+        window.location.replace(newURL)
     } else if (path.startsWith("/anime/season")) {
-        let newUrl = `${base}seasons`
+        let newURL = `${base}seasons`
         const pathArray = path.slice(1).split("/")
         if (pathArray.length >= 4) {
-            newUrl += `?year=${pathArray[2]}&season=${pathArray[3]}`
+            newURL += `?year=${pathArray[2]}&season=${pathArray[3]}`
         }
-        window.location.replace(newUrl)
+        window.location.replace(newURL)
     } else if (path.startsWith("/search/all") && urlParams.has("q")) {
-        window.location.replace(`${base}explore?query=${urlParams.get("q")}`)
+        window.location.replace(`${base}explore?query=${encodeURIComponent(urlParams.get("q"))}`)
     } else if (path.startsWith("/anime.php")) {
-        window.location.replace(`${base}explore?type=anime`)
+        if (urlParams.has("q")) {
+            window.location.replace(`${base}explore?query=${encodeURIComponent(urlParams.get("q"))}&type=anime`)
+        } else {
+            window.location.replace(`${base}explore?type=anime`)
+        }
     } else if (path.startsWith("/manga.php")) {
-        window.location.replace(`${base}explore?type=manga`)
+        if (urlParams.has("q")) {
+            window.location.replace(`${base}explore?query=${encodeURIComponent(urlParams.get("q"))}&type=manga`)
+        } else {
+            window.location.replace(`${base}explore?type=manga`)
+        }
     } else if (path.startsWith("/character.php")) {
-        window.location.replace(`${base}explore?type=characters`)
+        if (urlParams.has("q")) {
+            window.location.replace(`${base}explore?query=${encodeURIComponent(urlParams.get("q"))}&type=character`)
+        } else {
+            window.location.replace(`${base}explore?type=characters`)
+        }
     } else if (path.startsWith("/people.php")) {
-        window.location.replace(`${base}explore?type=people`)
+        if (urlParams.has("q")) {
+            window.location.replace(`${base}explore?query=${encodeURIComponent(urlParams.get("q"))}&type=person`)
+        } else {
+            window.location.replace(`${base}explore?type=people`)
+        }
     } else if (path.startsWith("/news")) {
         window.location.replace(`${base}news`)
     } else if (path.startsWith("/anime/genre")) {
@@ -68,84 +84,84 @@ function convertUrl() {
     } else if (path.startsWith("/animelist")) {
         const pathArray = path.slice(1).split("/")
         if (pathArray.length >= 2) {
-            let newUrl = `${base}mylist?type=anime&user=${pathArray[1]}`
+            let newURL = `${base}mylist?type=anime&user=${pathArray[1]}`
             if (urlParams.has("status")) {
                 switch(urlParams.get("status")) {
                     case "1":
-                        newUrl += "&status=watching"
+                        newURL += "&status=watching"
                         break
                     case "2":
-                        newUrl += "&status=completed"
+                        newURL += "&status=completed"
                         break
                     case "3":
-                        newUrl += "&status=onHold"
+                        newURL += "&status=onHold"
                         break
                     case "4":
-                        newUrl += "&status=dropped"
+                        newURL += "&status=dropped"
                         break
                     case "6":
-                        newUrl += "&status=planToWatch"
+                        newURL += "&status=planToWatch"
                         break
                 }
             }
             if (urlParams.has("order")) {
                 switch(urlParams.get("order")) {
                     case "-4":
-                        newUrl += "&sort=listScore"
+                        newURL += "&sort=listScore"
                         break
                     case "-5":
-                        newUrl += "&sort=listUpdatedAt"
+                        newURL += "&sort=listUpdatedAt"
                         break
                     case "1":
-                        newUrl += "&sort=animeTitle"
+                        newURL += "&sort=animeTitle"
                         break
                     case "-14":
-                        newUrl += "&sort=animeStartDate"
+                        newURL += "&sort=animeStartDate"
                         break
                 }
             }
-            window.location.replace(newUrl)
+            window.location.replace(newURL)
         }
     } else if (path.startsWith("/mangalist")) {
         const pathArray = path.slice(1).split("/")
         if (pathArray.length >= 2) {
-            let newUrl = `${base}mylist?type=manga&user=${pathArray[1]}`
+            let newURL = `${base}mylist?type=manga&user=${pathArray[1]}`
             if (urlParams.has("status")) {
                 switch(urlParams.get("status")) {
                     case "1":
-                        newUrl += "&status=reading"
+                        newURL += "&status=reading"
                         break
                     case "2":
-                        newUrl += "&status=completed"
+                        newURL += "&status=completed"
                         break
                     case "3":
-                        newUrl += "&status=onHold"
+                        newURL += "&status=onHold"
                         break
                     case "4":
-                        newUrl += "&status=dropped"
+                        newURL += "&status=dropped"
                         break
                     case "6":
-                        newUrl += "&status=planToRead"
+                        newURL += "&status=planToRead"
                         break
                 }
             }
             if (urlParams.has("order")) {
                 switch(urlParams.get("order")) {
                     case "-4":
-                        newUrl += "&sort=listScore"
+                        newURL += "&sort=listScore"
                         break
                     case "-5":
-                        newUrl += "&sort=listUpdatedAt"
+                        newURL += "&sort=listUpdatedAt"
                         break
                     case "1":
-                        newUrl += "&sort=mangaTitle"
+                        newURL += "&sort=mangaTitle"
                         break
                     case "-12":
-                        newUrl += "&sort=mangaStartDate"
+                        newURL += "&sort=mangaStartDate"
                         break
                 }
             }
-            window.location.replace(newUrl)
+            window.location.replace(newURL)
         }
     } else if (path.startsWith("/anime")) {
         const pathArray = path.slice(1).split("/")
@@ -184,5 +200,5 @@ browser.storage.local.get((item) => {
         isAutomatic = automaticObj.isAutomatic;
     }
     
-    convertUrl()
+    convertURL()
 })

@@ -164,7 +164,7 @@ struct MainView: View {
     }
 
     // Handle deep links
-    private func handleUrl(url: URL) {
+    private func handleURL(url: URL) {
         let FIREBASE_LINK = Bundle.main.infoDictionary?["FIREBASE_LINK"] as? String
         guard let components = URLComponents(url: url, resolvingAgainstBaseURL: true) else {
             return
@@ -237,6 +237,9 @@ struct MainView: View {
             if let text = components.value("query") {
                 isSearchPresented = true
                 urlSearchText = text
+                if let typeText = components.value("type"), let type = SearchEnum(rawValue: typeText) {
+                    pickerSearchType = type
+                }
             } else if let type = components.value("type"), let screen = Screen(rawValue: type) {
                 isSearchPresented = false
                 exploreRouter.push(Route.screen(screen))
@@ -451,7 +454,7 @@ struct MainView: View {
                 isUnlocked = false
             }
         }
-        .onOpenURL(perform: handleUrl)
+        .onOpenURL(perform: handleURL)
         .handleOpenURLInApp(url: $url)
     }
 }

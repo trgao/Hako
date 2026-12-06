@@ -16,7 +16,6 @@ struct MyListStatus: Codable, Equatable, Hashable {
     var startDate: Date?
     var finishDate: Date?
     var updatedAt: Date?
-    var comments: String = ""
 
     static let animeDefault = MyListStatus(status: .planToWatch)
     static let mangaDefault = MyListStatus(status: .planToRead)
@@ -31,7 +30,6 @@ struct MyListStatus: Codable, Equatable, Hashable {
         self.startDate = try container.decodeIfPresent(Date.self, forKey: .startDate)
         self.finishDate = try container.decodeIfPresent(Date.self, forKey: .finishDate)
         self.updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt)
-        self.comments = try container.decodeIfPresent(String.self, forKey: .comments) ?? ""
     }
 
     init(status: StatusEnum) {

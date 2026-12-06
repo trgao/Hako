@@ -456,7 +456,7 @@ struct ClearSegmentedPicker: View {
     private let lensPad: CGFloat = 16 // room around the labels for the expanded lens
     private let restLensStrength: CGFloat = 0 // no refraction while the solid capsule is showing
     private let pressedLensStrength: CGFloat = 1.0 // full edge refraction at full pressure
-    private let dragGlassOpacity: CGFloat = 0.2 // opacity of the glass while pressed/dragging
+    private let dragGlassOpacity: CGFloat = 0.3 // opacity of the glass while pressed/dragging
 
     private var isActive: Bool { isPressed || isDragging }
 
@@ -616,7 +616,21 @@ struct ClearSegmentedPicker: View {
     private var solidIndicator: some View {
         if #available(iOS 26.0, *), let frame = lensFrame {
             Capsule()
-                .fill(colorScheme == .light ? .white :  Color(.systemGray))
+                .fill(colorScheme == .light ? .white : Color(.systemGray2))
+                .frame(width: frame.width, height: frame.height)
+                .offset(x: frame.minX, y: frame.minY)
+                .opacity(isActive ? 0 : 1)
+                .allowsHitTesting(false)
+        }
+    }
+
+    @ViewBuilder
+    private var solidIndicatorLabel: some View {
+        if let frame = indicatorFrame {
+            Text(selection.toString())
+                .font(.system(size: 13, weight: .medium))
+                .padding(.horizontal, 14)
+                .padding(.vertical, 7)
                 .frame(width: frame.width, height: frame.height)
                 .offset(x: frame.minX, y: frame.minY)
                 .opacity(isActive ? 0 : 1)
@@ -648,7 +662,8 @@ struct ClearSegmentedPicker: View {
 
     var body: some View {
         labelsLayer
-            .background(alignment: .topLeading) { solidIndicator }
+            .overlay(alignment: .topLeading) { solidIndicator }
+            .overlay(alignment: .topLeading) { solidIndicatorLabel }
             .overlay(alignment: .topLeading) { indicatorOverlay }
             .background {
                 PressureObserver(

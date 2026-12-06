@@ -50,7 +50,7 @@ class SeasonsViewController: ObservableObject {
 
     // Check if the anime list for the current season is empty
     func isSeasonEmpty() -> Bool {
-        return (season == .winter && winterItems.isEmpty) || (season == .spring && springItems.isEmpty) || (season == .summer && summerItems.isEmpty) || (season == .fall && fallItems.isEmpty)
+        return (season == .winter && winterItems.isEmpty && winterContinuingItems.isEmpty) || (season == .spring && springItems.isEmpty && springContinuingItems.isEmpty) || (season == .summer && summerItems.isEmpty && summerContinuingItems.isEmpty) || (season == .fall && fallItems.isEmpty && fallContinuingItems.isEmpty)
     }
 
     // Check if the current season is unreleased

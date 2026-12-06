@@ -93,9 +93,13 @@ class SeasonsViewController: ObservableObject {
             var initialList = try await networker.getSeasonAnimeList(season: season, year: year, page: 1)
 
             // Anime seasons have never exceeded 500 items, so this is just in case
-            if initialList.count == 500 {
-                let nextPageList = try await networker.getSeasonAnimeList(season: season, year: year, page: 2)
+            var hasMore = initialList.count == 500
+            var page = 2
+            while hasMore {
+                let nextPageList = try await networker.getSeasonAnimeList(season: season, year: year, page: page)
                 initialList.append(contentsOf: nextPageList)
+                hasMore = nextPageList.count == 500
+                page += 1
             }
 
             let animeList = initialList.filter { $0.node.rating != "rx" && $0.node.mediaType != "music" && $0.node.mediaType != "pv" }

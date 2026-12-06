@@ -578,6 +578,21 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
         return response.data
     }
 
+    func getAnimeTrendingList() async throws -> [MALListAnime] {
+        let query: [URLQueryItem] = [
+            .init(name: "ranking_type", value: "trend"),
+            .init(name: "limit", value: "10"),
+            .init(name: "fields", value: animeFields)
+        ]
+        let response = try await getMALResponse(path: "/anime/ranking", query: query, type: APIDataResponse<[MALListAnime]>.self)
+        if isSignedIn {
+            response.data.forEach { item in
+                setAnimeListStatus(item.id, item.node.myListStatus)
+            }
+        }
+        return response.data
+    }
+
     func getAnimeTopAiringList() async throws -> [MALListAnime] {
         let query: [URLQueryItem] = [
             .init(name: "ranking_type", value: "airing"),

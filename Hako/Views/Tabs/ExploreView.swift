@@ -71,6 +71,16 @@ struct ExploreView: View {
                         await controller.loadAnimeSuggestions()
                     }
                 }
+                if !settings.hideTrendingAnime {
+                    ScrollViewCarousel(title: "Trending anime", loadingState: controller.trendingLoadingState, refresh: controller.loadTrendingAnime) {
+                        ForEach(controller.trendingAnime) { item in
+                            AnimeGridItem(id: item.id, title: item.node.title, enTitle: item.node.alternativeTitles?.en, jaTitle: item.node.alternativeTitles?.ja, imageUrl: item.node.mainPicture?.large, anime: item.node)
+                        }
+                    }
+                    .task {
+                        await controller.loadTrendingAnime()
+                    }
+                }
                 if !settings.hideTopAiringAnime {
                     ScrollViewCarousel(title: "Top airing anime", loadingState: controller.airingLoadingState, refresh: controller.loadTopAiringAnime) {
                         ForEach(controller.topAiringAnime) { item in

@@ -37,9 +37,6 @@ struct CustomiseView: View {
                         Text("Hide anime for you")
                     }
                 }
-                Toggle(isOn: $settings.hideTrendingAnime) {
-                    Text("Hide trending anime")
-                }
                 Toggle(isOn: $settings.hideTopAiringAnime) {
                     Text("Hide top airing anime")
                 }

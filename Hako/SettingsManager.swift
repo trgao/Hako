@@ -62,7 +62,6 @@ class SettingsManager: ObservableObject {
     @AppStorage("hideRandom") var hideRandom = false
     @AppStorage("hideRecentlyViewed") var hideRecentlyViewed = false
     @AppStorage("hideAnimeForYou") var hideAnimeForYou = false
-    @AppStorage("hideTrendingAnime") var hideTrendingAnime = false
     @AppStorage("hideTopAiringAnime") var hideTopAiringAnime = false
     @AppStorage("hideTopUpcomingAnime") var hideTopUpcomingAnime = false
     @AppStorage("hideNewlyAddedAnime") var hideNewlyAddedAnime = false

@@ -28,14 +28,12 @@ class ExploreViewController: ObservableObject {
 
     // Explore page carousel variables
     @Published var animeSuggestions: [MALListAnime] = []
-    @Published var trendingAnime: [MALListAnime] = []
     @Published var topAiringAnime: [MALListAnime] = []
     @Published var topUpcomingAnime: [MALListAnime] = []
     @Published var newlyAddedAnime: [ThirdPartyListItem] = []
     @Published var newlyAddedManga: [ThirdPartyListItem] = []
 
     @Published var suggestionsLoadingState: LoadingEnum = .loading
-    @Published var trendingLoadingState: LoadingEnum = .loading
     @Published var airingLoadingState: LoadingEnum = .loading
     @Published var upcomingLoadingState: LoadingEnum = .loading
     @Published var newAnimeLoadingState: LoadingEnum = .loading
@@ -74,21 +72,6 @@ class ExploreViewController: ObservableObject {
             suggestionsLoadingState = .idle
         } catch {
             suggestionsLoadingState = .error
-        }
-    }
-
-    func loadTrendingAnime() async {
-        guard trendingAnime.isEmpty else {
-            trendingLoadingState = .idle
-            return
-        }
-
-        trendingLoadingState = .loading
-        do {
-            trendingAnime = try await networker.getAnimeTrendingList()
-            trendingLoadingState = .idle
-        } catch {
-            trendingLoadingState = .error
         }
     }
 

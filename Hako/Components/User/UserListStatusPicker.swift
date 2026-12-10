@@ -16,8 +16,6 @@ struct UserListStatusPicker: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.screenSize) private var screenSize
     @Binding private var selection: StatusEnum
-    @State private var firstZoneSize: CGFloat = 0
-    @State private var lastZoneSize: CGFloat = 0
     @State private var fade = EdgeFade()
     @State private var didInitialScroll = false
     @State private var scrollPosition = ScrollPosition()
@@ -31,10 +29,18 @@ struct UserListStatusPicker: View {
         var trailing: CGFloat = 0
     }
 
-    private final class ScrollMetricsBox {
+    private struct ScrollMetrics: Equatable {
         var offset: CGFloat = 0
         var contentWidth: CGFloat = 0
         var containerWidth: CGFloat = 0
+
+        var maxOffset: CGFloat { max(contentWidth - containerWidth, 0) }
+        var isReady: Bool { contentWidth > 0 && containerWidth > 0 }
+    }
+
+    // A class so per-frame scroll updates don't re-render the view.
+    private final class ScrollMetricsBox {
+        var value = ScrollMetrics()
     }
 
     init(selection: Binding<StatusEnum>, options: [StatusEnum], isLoading: Bool) {
@@ -59,11 +65,13 @@ struct UserListStatusPicker: View {
         }
     }
 
-    // Called by ClearSegmentedPicker while its indicator is dragged near an edge.
     private func autoScroll(by delta: CGFloat) {
-        let maxOffset = max(scrollMetrics.contentWidth - scrollMetrics.containerWidth, 0)
-        let target = min(max(scrollMetrics.offset + delta, 0), maxOffset)
-        scrollPosition.scrollTo(x: target)
+        let metrics = scrollMetrics.value
+        scrollPosition.scrollTo(x: min(max(metrics.offset + delta, 0), metrics.maxOffset))
+    }
+
+    private func scrollToSelection(_ proxy: ScrollViewProxy) {
+        proxy.scrollTo(selection, anchor: .center)
     }
 
     private var clearFadeMask: some View {
@@ -76,52 +84,43 @@ struct UserListStatusPicker: View {
         }
     }
 
+    @available(iOS 26.0, *)
     private var glassScrollView: some View {
         ScrollViewReader { proxy in
             ScrollView(.horizontal) {
-                ClearSegmentedPicker(selection: $selection, options: options, onAutoScroll: autoScroll(by:)).disabled(isLoading)
+                ClearSegmentedPicker(selection: $selection, options: options, onAutoScroll: autoScroll(by:))
+                    .disabled(isLoading)
             }
             .background(Color(.systemGray4).opacity(colorScheme == .light ? 0.4 : 0.7), in: RoundedRectangle(cornerRadius: cornerRadius))
             .padding(.horizontal, 6)
             .scrollPosition($scrollPosition)
             .scrollClipDisabled()
             .scrollIndicators(.never)
-            .onScrollGeometryChange(for: EdgeFade.self) { geometry in
-                let offset = geometry.contentOffset.x + geometry.contentInsets.leading
-                let maxOffset = geometry.contentSize.width - geometry.containerSize.width
-                return EdgeFade(
-                    leading: min(max(offset, 0), fadeLength),
-                    trailing: min(max(maxOffset - offset, 0), fadeLength)
+            .onScrollGeometryChange(for: ScrollMetrics.self) { geometry in
+                ScrollMetrics(
+                    offset: geometry.contentOffset.x,
+                    contentWidth: geometry.contentSize.width,
+                    containerWidth: geometry.containerSize.width
                 )
-            } action: { _, newValue in
-                fade = newValue
-            }
-            .onScrollGeometryChange(for: CGSize.self) { geometry in
-                // width = content offset, height unused; packed together to keep one callback per frame
-                CGSize(width: geometry.contentOffset.x, height: 0)
-            } action: { _, newValue in
-                scrollMetrics.offset = newValue.width
-            }
-            .onScrollGeometryChange(for: CGSize.self) { geometry in
-                CGSize(width: geometry.contentSize.width, height: geometry.containerSize.width)
-            } action: { _, newValue in
-                scrollMetrics.contentWidth = newValue.width
-                scrollMetrics.containerWidth = newValue.height
+            } action: { _, metrics in
+                scrollMetrics.value = metrics
+
+                let newFade = EdgeFade(
+                    leading: min(max(metrics.offset, 0), fadeLength),
+                    trailing: min(max(metrics.maxOffset - metrics.offset, 0), fadeLength)
+                )
+                if fade != newFade { fade = newFade }
+
+                if metrics.isReady, !didInitialScroll {
+                    didInitialScroll = true
+                    Task { @MainActor in scrollToSelection(proxy) }
+                }
             }
             .mask {
                 clearFadeMask.padding(.vertical, -20)
             }
-            .onScrollGeometryChange(for: Bool.self) { geometry in
-                geometry.contentSize.width > 0 && geometry.containerSize.width > 0
-            } action: { _, isReady in
-                guard isReady, !didInitialScroll else { return }
-                didInitialScroll = true
-                Task { @MainActor in
-                    proxy.scrollTo(selection, anchor: .center)
-                }
-            }
             .onChange(of: selection) {
-                withAnimation { proxy.scrollTo(selection, anchor: .center) }
+                withAnimation { scrollToSelection(proxy) }
             }
             .sensoryFeedback(.impact(weight: .light), trigger: selection)
         }
@@ -129,85 +128,70 @@ struct UserListStatusPicker: View {
 
     private var legacyScrollView: some View {
         ScrollViewReader { proxy in
-            GeometryReader { outer in
-                ScrollView(.horizontal) {
-                    ZStack {
-                        // This HStack is a hack for ScrollViewReader to scroll to position correctly without going into UIKit things
-                        HStack {
-                            ForEach(options, id: \.self) { option in
-                                Text(option.rawValue)
-                            }
+            ScrollView(.horizontal) {
+                ZStack {
+                    // Hidden labels give ScrollViewReader ids to scroll to without going into UIKit.
+                    HStack {
+                        ForEach(options, id: \.self) { option in
+                            Text(option.rawValue)
                         }
-                        .hidden()
-                        ScrollableSegmentedControl(selection: $selection, options: options)
-                            .disabled(isLoading)
-                            .onGeometryChange(for: CGRect.self) { geometry in
-                                geometry.frame(in: .scrollView)
-                            } action: { frame in
-                                let outerSize = outer.size
-                                let leadingZoneWidth = min(-frame.minX, 50)
-                                let trailingZoneWidth = min(frame.maxX - outerSize.width, 50)
-                                if firstZoneSize != leadingZoneWidth {
-                                    firstZoneSize = leadingZoneWidth
-                                }
-                                if lastZoneSize != trailingZoneWidth {
-                                    lastZoneSize = trailingZoneWidth
-                                }
-                            }
                     }
+                    .hidden()
+                    ScrollableSegmentedControl(selection: $selection, options: options)
+                        .disabled(isLoading)
                 }
-                .scrollIndicators(.never)
-                .mask {
-                    clearFadeMask
-                }
-                .background(Color(.systemGray4).opacity(0.7))
-                .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
-                .padding(.horizontal, horizontalPadding)
-                .onScrollGeometryChange(for: Bool.self) { geometry in
-                    geometry.contentSize.width > 0 && geometry.containerSize.width > 0
-                } action: { _, isReady in
-                    guard isReady, !didInitialScroll else { return }
-                    didInitialScroll = true
-                    Task { @MainActor in
-                        proxy.scrollTo(selection, anchor: .center)
-                    }
-                }
-                .onChange(of: selection) {
-                    withAnimation {
-                        proxy.scrollTo(selection, anchor: .center)
-                    }
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
-                .sensoryFeedback(.impact(weight: .light), trigger: selection)
             }
+            .scrollIndicators(.never)
+            .background(Color(.systemGray4).opacity(0.7))
+            .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
+            .padding(.horizontal, horizontalPadding)
+            .onScrollGeometryChange(for: Bool.self) { geometry in
+                geometry.contentSize.width > 0 && geometry.containerSize.width > 0
+            } action: { _, isReady in
+                guard isReady, !didInitialScroll else { return }
+                didInitialScroll = true
+                Task { @MainActor in scrollToSelection(proxy) }
+            }
+            .onChange(of: selection) {
+                withAnimation { scrollToSelection(proxy) }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+            .sensoryFeedback(.impact(weight: .light), trigger: selection)
         }
+    }
+
+    @ViewBuilder
+    private var legacyBackground: some View {
+        if #available(iOS 26.0, *) {
+            RoundedRectangle(cornerRadius: 20)
+                .foregroundStyle((colorScheme == .light ? Color.white : Color.black).opacity(0.6))
+                .glassEffect(.regular)
+                .padding(.horizontal, 15)
+        } else {
+            RoundedRectangle(cornerRadius: 10)
+                .foregroundStyle((colorScheme == .light ? Color.white : Color.black).opacity(0.9))
+                .padding(.horizontal, 7)
+        }
+    }
+
+    private var legacyPicker: some View {
+        ZStack {
+            legacyBackground
+            legacyScrollView
+        }
+        .frame(height: 42)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+        .padding(5)
     }
 
     var body: some View {
         if screenSize.width > 650 { // width of ScrollableSegmentedControl
             TabPicker(selection: $selection, options: options.map { ($0.toString(), $0) })
                 .disabled(isLoading)
+        } else if #available(iOS 26.2, *), horizontalSizeClass == .compact {
+            glassScrollView
         } else {
-            if #available(iOS 26.2, *), horizontalSizeClass == .compact {
-                glassScrollView
-            } else {
-                ZStack {
-                    if #available(iOS 26.0, *) {
-                        RoundedRectangle(cornerRadius: 20)
-                            .foregroundStyle((colorScheme == .light ? Color.white : Color.black).opacity(0.6))
-                            .glassEffect(.regular)
-                            .padding(.horizontal, 15)
-                    } else {
-                        RoundedRectangle(cornerRadius: 10)
-                            .foregroundStyle((colorScheme == .light ? Color.white : Color.black).opacity(0.9))
-                            .padding(.horizontal, 7)
-                    }
-                    legacyScrollView
-                }
-                .frame(height: 42)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-                .padding(5)
-            }
+            legacyPicker
         }
     }
 }
@@ -270,13 +254,12 @@ struct ScrollableSegmentedControl: UIViewRepresentable {
     }
 }
 
-// Runs the `glassLens` Metal shader (GlassLens.metal) over the labels. The lens rect and strength
-// are animatable, so the refraction follows the glass indicator through spring animations
-// (shader arguments are not interpolated by SwiftUI on their own).
+// Runs the glassLens Metal shader (GlassLens.metal) over the labels. SwiftUI doesn't interpolate
+// shader arguments, so rect and strength are animatable here to follow the indicator's springs.
 private struct LensRefraction: ViewModifier, Animatable {
     var rect: CGRect
     var strength: CGFloat
-    var pad: CGFloat // extra space around the labels so the lens can grow beyond their bounds
+    var pad: CGFloat
 
     var animatableData: AnimatablePair<CGRect.AnimatableData, CGFloat> {
         get { AnimatablePair(rect.animatableData, strength) }
@@ -299,7 +282,7 @@ private struct LensRefraction: ViewModifier, Animatable {
 
 private final class PressureRecognizer: UIGestureRecognizer, UIGestureRecognizerDelegate {
     weak var referenceView: UIView?
-    var hitFrame: CGRect? // in referenceView's coordinates
+    var hitFrame: CGRect?
     var onBegan: ((CGFloat) -> Void)?
     var onChanged: ((CGFloat) -> Void)?
     var onEnded: (() -> Void)?
@@ -323,15 +306,14 @@ private final class PressureRecognizer: UIGestureRecognizer, UIGestureRecognizer
     private func isOnIndicator(_ touch: UITouch) -> Bool {
         guard let view = referenceView, let window = view.window, let frame = hitFrame else { return false }
         guard frame.contains(touch.location(in: view)) else { return false }
-        // Ignore touches that land on something covering the picker from another presentation (e.g. a sheet).
+        // Ignore touches on something covering the picker from another presentation (e.g. a sheet).
         var root: UIView = view
         while let parent = root.superview, parent !== window { root = parent }
         guard let hit = window.hitTest(touch.location(in: window), with: nil) else { return false }
         return hit.isDescendant(of: root)
     }
 
-    // 0...1. Only hardware that really measures force (Apple Pencil, 3D Touch iPhones) gets a proportional value.
-    // Everything else reports 1, so the indicator always reaches its full size instead of being capped by a guess.
+    // Only hardware that measures force (Apple Pencil, 3D Touch iPhones) reports a proportional value; everything else reports 1.
     private func pressure(for touch: UITouch) -> CGFloat {
         let hasForce = touch.type == .pencil || referenceView?.traitCollection.forceTouchCapability == .available
         guard hasForce, touch.maximumPossibleForce > 0 else { return 1 }
@@ -339,7 +321,7 @@ private final class PressureRecognizer: UIGestureRecognizer, UIGestureRecognizer
     }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
-        guard tracked == nil else { return } // already following a finger; ignore extra ones
+        guard tracked == nil else { return }
         guard let touch = touches.first, isOnIndicator(touch) else {
             state = .failed
             return
@@ -388,7 +370,7 @@ private final class PressureObserverView: UIView {
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-        isUserInteractionEnabled = false // never intercepts SwiftUI's hit testing
+        isUserInteractionEnabled = false
         recognizer.referenceView = self
     }
 
@@ -396,7 +378,7 @@ private final class PressureObserverView: UIView {
         fatalError("init(coder:) has not been implemented")
     }
 
-    // The recognizer lives on the window so it hears every touch, including ones SwiftUI's gestures are still deciding on.
+    // Lives on the window so it hears every touch, including ones SwiftUI's gestures are still deciding on.
     override func didMoveToWindow() {
         super.didMoveToWindow()
         recognizer.view?.removeGestureRecognizer(recognizer)
@@ -409,7 +391,7 @@ private final class PressureObserverView: UIView {
 }
 
 private struct PressureObserver: UIViewRepresentable {
-    var hitFrame: CGRect? // only touches that start inside this frame (this view's coordinates) are reported
+    var hitFrame: CGRect?
     var onBegan: (CGFloat) -> Void
     var onChanged: (CGFloat) -> Void
     var onEnded: () -> Void
@@ -427,6 +409,7 @@ private struct PressureObserver: UIViewRepresentable {
     }
 }
 
+@available(iOS 26.0, *)
 struct ClearSegmentedPicker: View {
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.colorScheme) private var colorScheme
@@ -436,40 +419,35 @@ struct ClearSegmentedPicker: View {
 
     @State private var frames: [StatusEnum: CGRect] = [:]
     @State private var dragOffset: CGFloat = 0
-    @State private var originX: CGFloat = 0 // this view's minX in the scroll view's viewport
+    @State private var originX: CGFloat = 0
     @State private var viewportWidth: CGFloat = 0
     @State private var isDragging = false
-    @State private var isPressed = false // finger is down on the indicator (reported instantly by PressureObserver)
-    @State private var pressure: CGFloat = 0 // 0...1
+    @State private var isPressed = false
+    @State private var pressure: CGFloat = 0
     @State private var hasMoved = false
-    @State private var grabOffset: CGFloat = 0 // finger's x relative to the indicator's centre when grabbed
-    @State private var fingerX: CGFloat = 0 // finger's x in the viewport
-    @State private var edgeVelocity: CGFloat = 0 // -1...1, 0 when not near an edge
+    @State private var grabOffset: CGFloat = 0
+    @State private var fingerX: CGFloat = 0
+    @State private var edgeVelocity: CGFloat = 0
 
     private let space = "ClearSegmentedPicker"
     private let spring = Animation.spring(response: 0.3, dampingFraction: 0.7)
-    private let pressAnimation = Animation.spring(response: 0.18, dampingFraction: 0.75) // snappy, for touch-down
+    private let pressAnimation = Animation.spring(response: 0.18, dampingFraction: 0.75)
     private let edgeZone: CGFloat = 40
-    private let maxAutoScrollSpeed: CGFloat = 12 // points per frame at the very edge
-    private let expandedScale = CGSize(width: 1.3, height: 1.65) // indicator "lens" size at full pressure
-    private let minExpansion: CGFloat = 0.6 // share of expandedScale you get on a feather-light touch
-    private let lensPad: CGFloat = 16 // room around the labels for the expanded lens
-    private let restLensStrength: CGFloat = 0 // no refraction while the solid capsule is showing
-    private let pressedLensStrength: CGFloat = 1.0 // full edge refraction at full pressure
-    private let dragGlassOpacity: CGFloat = 0.3 // opacity of the glass while pressed/dragging
+    private let maxAutoScrollSpeed: CGFloat = 12
+    private let expandedScale = CGSize(width: 1.3, height: 1.65)
+    private let minExpansion: CGFloat = 0.6
+    private let lensPad: CGFloat = 16
+    private let dragGlassOpacity: CGFloat = 0.25
 
     private var isActive: Bool { isPressed || isDragging }
 
-    // 0 when idle. While touched it starts at minExpansion and rises to 1 with pressure.
+    // 0 when idle, then minExpansion rising to 1 with pressure. Also drives the lens strength.
     private var expansion: CGFloat {
         guard isActive else { return 0 }
-        // If the press observer didn't fire (so there's no pressure reading), a drag still gets the full size.
         let effectivePressure = isPressed ? pressure : 1
         return minExpansion + (1 - minExpansion) * effectivePressure
     }
 
-    // While dragging, the indicator is centred on the finger and its width blends
-    // between the widths of the segments it is passing over.
     private var indicatorFrame: CGRect? {
         guard let frame = frames[selection] else { return nil }
         guard dragOffset != 0 else { return frame }
@@ -478,8 +456,7 @@ struct ClearSegmentedPicker: View {
         return CGRect(x: center - width / 2, y: frame.minY, width: width, height: frame.height)
     }
 
-    // The indicator's frame including the pressed growth. The glass and the shader lens both use this,
-    // and it is resized as a frame (not with scaleEffect) so the glass is re-rendered crisply at the new size.
+    // Resized as a frame rather than with scaleEffect so the glass re-renders crisply.
     private var lensFrame: CGRect? {
         guard let frame = indicatorFrame else { return nil }
         let width = frame.width * (1 + (expandedScale.width - 1) * expansion)
@@ -491,7 +468,6 @@ struct ClearSegmentedPicker: View {
         edgeVelocity == 0 ? 0 : (edgeVelocity > 0 ? 1 : -1)
     }
 
-    // Places the indicator under the finger and works out whether to auto-scroll.
     private func updateDrag() {
         guard isDragging, let frame = frames[selection] else { return }
         let desiredCenter = (fingerX - originX) - grabOffset
@@ -510,18 +486,13 @@ struct ClearSegmentedPicker: View {
         return 0
     }
 
-    // The offset moves the indicator's centre, which stays between the first and last
-    // segment centres (so at either end the indicator exactly matches that segment).
     private func clampedOffset(_ offset: CGFloat) -> CGFloat {
         guard let current = frames[selection],
               let first = options.first.flatMap({ frames[$0] }),
               let last = options.last.flatMap({ frames[$0] }) else { return 0 }
-        let lowerBound = first.midX - current.midX
-        let upperBound = last.midX - current.midX
-        return min(max(offset, lowerBound), upperBound)
+        return min(max(offset, first.midX - current.midX), last.midX - current.midX)
     }
 
-    // Linearly blends the widths of the two segments whose centres surround `center`.
     private func interpolatedWidth(at center: CGFloat) -> CGFloat? {
         let segments = options.compactMap { frames[$0] }
         guard let first = segments.first, let last = segments.last else { return nil }
@@ -545,14 +516,18 @@ struct ClearSegmentedPicker: View {
         }
     }
 
+    private func labelText(_ option: StatusEnum) -> some View {
+        Text(option.toString())
+            .font(.system(size: 13, weight: .medium))
+            .padding(.horizontal, 14)
+            .padding(.vertical, 7)
+    }
+
     private func label(for option: StatusEnum) -> some View {
         Button {
             selection = option
         } label: {
-            Text(option.toString())
-                .font(.system(size: 13, weight: .medium))
-                .padding(.horizontal, 14)
-                .padding(.vertical, 7)
+            labelText(option)
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)
@@ -563,16 +538,7 @@ struct ClearSegmentedPicker: View {
         }
     }
 
-    private var labelsRow: some View {
-        HStack(spacing: 0) {
-            ForEach(options, id: \.self) { option in
-                label(for: option)
-            }
-        }
-    }
-
-    // The gesture is measured in the scroll view's viewport space, so the finger position
-    // stays meaningful while the content scrolls underneath it.
+    // Measured in the scroll view's viewport space so the finger position stays meaningful while content scrolls.
     private var dragGesture: some Gesture {
         DragGesture(minimumDistance: 0, coordinateSpace: .scrollView)
             .onChanged { value in
@@ -596,42 +562,23 @@ struct ClearSegmentedPicker: View {
             }
     }
 
-    @ViewBuilder
     private var labelsLayer: some View {
-        if #available(iOS 26.0, *) {
-            labelsRow
-                .padding(lensPad)
-                .modifier(LensRefraction(
-                    rect: lensFrame ?? .zero,
-                    strength: lensFrame == nil ? 0 : (isActive ? pressedLensStrength * expansion : restLensStrength),
-                    pad: lensPad
-                ))
-                .padding(-lensPad)
-        } else {
-            labelsRow
+        HStack(spacing: 0) {
+            ForEach(options, id: \.self) { option in
+                label(for: option)
+            }
         }
+        .padding(lensPad)
+        .modifier(LensRefraction(rect: lensFrame ?? .zero, strength: expansion, pad: lensPad))
+        .padding(-lensPad)
     }
 
     @ViewBuilder
     private var solidIndicator: some View {
-        if #available(iOS 26.0, *), let frame = lensFrame {
-            Capsule()
-                .fill(colorScheme == .light ? .white : Color(.systemGray2))
-                .frame(width: frame.width, height: frame.height)
-                .offset(x: frame.minX, y: frame.minY)
-                .opacity(isActive ? 0 : 1)
-                .allowsHitTesting(false)
-        }
-    }
-
-    @ViewBuilder
-    private var solidIndicatorLabel: some View {
         if let frame = indicatorFrame {
-            Text(selection.toString())
-                .font(.system(size: 13, weight: .medium))
-                .padding(.horizontal, 14)
-                .padding(.vertical, 7)
+            labelText(selection)
                 .frame(width: frame.width, height: frame.height)
+                .background(Capsule().fill(colorScheme == .light ? .white : Color(.systemGray2)))
                 .offset(x: frame.minX, y: frame.minY)
                 .opacity(isActive ? 0 : 1)
                 .allowsHitTesting(false)
@@ -641,10 +588,9 @@ struct ClearSegmentedPicker: View {
     @ViewBuilder
     private var indicatorOverlay: some View {
         ZStack(alignment: .topLeading) {
-            // Always in the hierarchy and faded with opacity, so it doesn't have to be built when the finger lands.
-            if #available(iOS 26.0, *), let frame = lensFrame {
+            if let frame = lensFrame {
                 Color.clear
-                    .glassEffect(.clear, in: Capsule())
+                    .glassEffect(isActive ? .clear : .identity, in: Capsule())
                     .opacity(isActive ? dragGlassOpacity : 0)
                     .frame(width: frame.width, height: frame.height)
                     .offset(x: frame.minX, y: frame.minY)
@@ -662,9 +608,8 @@ struct ClearSegmentedPicker: View {
 
     var body: some View {
         labelsLayer
-            .overlay(alignment: .topLeading) { solidIndicator }
-            .overlay(alignment: .topLeading) { solidIndicatorLabel }
             .overlay(alignment: .topLeading) { indicatorOverlay }
+            .overlay(alignment: .topLeading) { solidIndicator }
             .background {
                 PressureObserver(
                     hitFrame: isEnabled ? indicatorFrame : nil,
@@ -697,7 +642,6 @@ struct ClearSegmentedPicker: View {
                 while !Task.isCancelled {
                     onAutoScroll?(edgeVelocity * maxAutoScrollSpeed)
                     do { try await Task.sleep(for: .milliseconds(16)) } catch { break }
-                    // The content moved under a stationary finger, so re-derive the indicator.
                     updateDrag()
                 }
             }

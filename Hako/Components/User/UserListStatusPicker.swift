@@ -437,7 +437,7 @@ struct ClearSegmentedPicker: View {
     private let expandedScale = CGSize(width: 1.3, height: 1.65)
     private let minExpansion: CGFloat = 0.6
     private let lensPad: CGFloat = 16
-    private let dragGlassOpacity: CGFloat = 0.25
+    private let dragGlassOpacity: CGFloat = 0.3
 
     private var isActive: Bool { isPressed || isDragging }
 
@@ -575,10 +575,10 @@ struct ClearSegmentedPicker: View {
 
     @ViewBuilder
     private var solidIndicator: some View {
-        if let frame = indicatorFrame {
-            labelText(selection)
+        if let frame = lensFrame {
+            Capsule()
+                .fill(colorScheme == .light ? .white : Color(.systemGray2))
                 .frame(width: frame.width, height: frame.height)
-                .background(Capsule().fill(colorScheme == .light ? .white : Color(.systemGray2)))
                 .offset(x: frame.minX, y: frame.minY)
                 .opacity(isActive ? 0 : 1)
                 .allowsHitTesting(false)
@@ -590,7 +590,7 @@ struct ClearSegmentedPicker: View {
         ZStack(alignment: .topLeading) {
             if let frame = lensFrame {
                 Color.clear
-                    .glassEffect(isActive ? .clear : .identity, in: Capsule())
+                    .glassEffect(.clear, in: Capsule())
                     .opacity(isActive ? dragGlassOpacity : 0)
                     .frame(width: frame.width, height: frame.height)
                     .offset(x: frame.minX, y: frame.minY)
@@ -608,8 +608,8 @@ struct ClearSegmentedPicker: View {
 
     var body: some View {
         labelsLayer
+            .background(alignment: .topLeading) { solidIndicator }
             .overlay(alignment: .topLeading) { indicatorOverlay }
-            .overlay(alignment: .topLeading) { solidIndicator }
             .background {
                 PressureObserver(
                     hitFrame: isEnabled ? indicatorFrame : nil,

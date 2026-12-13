@@ -28,8 +28,7 @@ struct ScrollViewListItem: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            ImageFrame(id: id, imageUrl: imageUrl, imageSize: Constants.listImageSize)
-                .padding(.trailing, 10)
+            ImageFrame(id: id, imageUrl: imageUrl, imageSize: Constants.listImageSize).padding(.trailing, 10)
             HStack {
                 VStack(alignment: .leading) {
                     Text(title ?? "")
@@ -46,7 +45,7 @@ struct ScrollViewListItem: View {
                     .foregroundStyle(Color(.systemGray2))
             }
         }
-        .contentShape(RoundedRectangle(cornerRadius: 10))
+        .contentShape(.rect(cornerRadius: 10))
         .onTapGesture {
             isPressed = true
             router.push(item)
@@ -60,7 +59,7 @@ struct ScrollViewListItem: View {
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
         .background(isPressed ? Color(.systemGray4) : Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-        .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
+        .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
         .contextMenu {
             ShareLink(item: URL(string: url)!) {
                 Label("Share", systemImage: "square.and.arrow.up")

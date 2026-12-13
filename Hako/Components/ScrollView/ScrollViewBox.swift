@@ -26,8 +26,8 @@ struct ScrollViewBox: View {
     var body: some View {
         VStack(alignment: .center) {
             Text(title)
+                .foregroundStyle(.secondary)
                 .font(.footnote)
-                .opacity(0.7)
             Group {
                 if !content.isEmpty {
                     Label(content, systemImage: image)
@@ -47,7 +47,7 @@ struct ScrollViewBox: View {
         .frame(maxWidth: .infinity)
         .frame(height: height + 45)
         .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-        .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
+        .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
         .contextMenu {
             Button {
                 UIPasteboard.general.string = content

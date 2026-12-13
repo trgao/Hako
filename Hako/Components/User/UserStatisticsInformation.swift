@@ -30,8 +30,8 @@ struct UserStatisticsInformation: View {
     @ViewBuilder private func StatisticsRow<T>(_ title: String, _ content: T?, _ icon: String, _ color: Color) -> some View {
         HStack {
             Label(title, systemImage: icon).labelStyle(.iconTint(color))
+                .foregroundStyle(.secondary)
                 .font(.footnote)
-                .opacity(0.7)
             Spacer()
             if let content {
                 Text(String(describing: content))
@@ -42,8 +42,8 @@ struct UserStatisticsInformation: View {
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
         .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-        .contentShape(RoundedRectangle(cornerRadius: 10))
-        .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
+        .contentShape(.rect(cornerRadius: 10))
+        .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
         .contextMenu {
             if let content {
                 Button {
@@ -81,8 +81,8 @@ struct UserStatisticsInformation: View {
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
         .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-        .contentShape(RoundedRectangle(cornerRadius: 10))
-        .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
+        .contentShape(.rect(cornerRadius: 10))
+        .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
         .contextMenu {
             if let count {
                 Button {

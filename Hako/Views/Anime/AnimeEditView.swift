@@ -118,17 +118,17 @@ struct AnimeEditView: View {
                         .multilineTextAlignment(.center)
                     if let updatedAt = committed?.updatedAt?.toFullString() {
                         Text("Last updated at: \(updatedAt)")
+                            .foregroundStyle(.secondary)
                             .font(.caption)
-                            .opacity(0.7)
                     } else {
                         Text("Not added to list")
+                            .foregroundStyle(.secondary)
                             .font(.caption)
-                            .opacity(0.7)
                     }
                     if hasChanges {
                         Text("Unsaved changes")
+                            .foregroundStyle(.secondary)
                             .font(.caption)
-                            .opacity(0.7)
                     }
                 }
             }

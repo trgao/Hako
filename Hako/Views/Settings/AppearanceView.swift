@@ -60,7 +60,7 @@ struct AppearanceView: View {
                                 .resizable()
                                 .scaledToFill()
                                 .frame(width: 60, height: 60)
-                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                                .clipShape(.rect(cornerRadius: 10))
                                 .overlay {
                                     if !altIcon {
                                         RoundedRectangle(cornerRadius: 10)
@@ -87,7 +87,7 @@ struct AppearanceView: View {
                                 .resizable()
                                 .scaledToFill()
                                 .frame(width: 60, height: 60)
-                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                                .clipShape(.rect(cornerRadius: 10))
                                 .overlay {
                                     if altIcon {
                                         RoundedRectangle(cornerRadius: 10)

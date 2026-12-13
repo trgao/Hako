@@ -52,7 +52,6 @@ struct PlaceholderReview: View {
         }
         .padding(20)
         .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-        .shadow(radius: 0.5)
         .skeleton(isLoading)
     }
 }

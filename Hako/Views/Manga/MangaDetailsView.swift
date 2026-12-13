@@ -74,7 +74,7 @@ struct MangaDetailsView: View {
                                     }
                                     Text("\(manga.numVolumes == 0 || manga.numVolumes == nil ? "?" : String(manga.numVolumes!)) volume\(manga.numVolumes == 1 ? "" : "s"), \(manga.numChapters == 0 || manga.numChapters == nil ? "?" : String(manga.numChapters!)) chapter\(manga.numChapters == 1 ? "" : "s")")
                                 }
-                                .opacity(0.7)
+                                .foregroundStyle(.secondary)
                                 .font(.caption)
                             }
                             .padding(.horizontal, 20)

@@ -38,7 +38,7 @@ struct CompaniesListView: View {
                                                 Text("\(count) anime")
                                             }
                                         }
-                                        .opacity(0.7)
+                                        .foregroundStyle(.secondary)
                                         .font(.footnote)
                                     }
                                 }

@@ -48,8 +48,8 @@ struct Upcoming: View {
                             .padding(.horizontal, 20)
                             .padding(.vertical, 10)
                             .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-                            .contentShape(RoundedRectangle(cornerRadius: 10))
-                            .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
+                            .contentShape(.rect(cornerRadius: 10))
+                            .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
                             .contextMenu {
                                 Button {
                                     UIPasteboard.general.string = upcomingText

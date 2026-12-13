@@ -63,8 +63,8 @@ struct ProfileView: View {
                     }
                     HStack {
                         Text("This will bring you to the MyAnimeList website")
+                            .foregroundStyle(.secondary)
                             .font(.footnote)
-                            .opacity(0.7)
                         Spacer()
                     }
                     .padding(.horizontal, 30)
@@ -72,8 +72,8 @@ struct ProfileView: View {
                     if let dateString = networker.user?.joinedAt, let date = ISO8601DateFormatter().date(from: dateString) {
                         HStack {
                             Text("Joined MyAnimeList on \(date.toString())")
+                                .foregroundStyle(.secondary)
                                 .font(.footnote)
-                                .opacity(0.7)
                             Spacer()
                         }
                         .padding(.horizontal, 30)

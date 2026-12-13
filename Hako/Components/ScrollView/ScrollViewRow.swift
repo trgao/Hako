@@ -28,8 +28,8 @@ struct ScrollViewRow: View {
         HStack(alignment: .top) {
             if let title {
                 Text(title)
+                    .foregroundStyle(.secondary)
                     .font(.footnote)
-                    .opacity(0.7)
                 Spacer()
             }
             Group {
@@ -46,8 +46,8 @@ struct ScrollViewRow: View {
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
         .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-        .contentShape(RoundedRectangle(cornerRadius: 10))
-        .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
+        .contentShape(.rect(cornerRadius: 10))
+        .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
         .contextMenu {
             Button {
                 UIPasteboard.general.string = content

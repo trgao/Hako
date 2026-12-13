@@ -12,7 +12,7 @@ struct ThickProgressViewStyle: ProgressViewStyle {
       ProgressView(configuration)
           .frame(height: 6)
           .scaleEffect(x: 1, y: 2, anchor: .center)
-          .clipShape(RoundedRectangle(cornerRadius: 10))
+          .clipShape(.rect(cornerRadius: 10))
   }
 }
 

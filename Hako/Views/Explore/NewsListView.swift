@@ -46,10 +46,9 @@ struct NewsListView: View {
                                                 .bold()
                                                 .foregroundStyle(Color.primary)
                                             Text(item.pubDate?.toString() ?? "")
-                                                .opacity(0.7)
+                                                .foregroundStyle(Color.secondary)
                                                 .font(.footnote)
                                                 .padding(.top, 1)
-                                                .foregroundStyle(Color.primary)
                                         }
                                         .padding(5)
                                     }

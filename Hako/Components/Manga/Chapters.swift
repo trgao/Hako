@@ -52,7 +52,6 @@ struct Chapters: View {
                 .padding(20)
                 .frame(width: min(450, screenSize.width - 34), alignment: .center)
                 .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-                .shadow(radius: 0.5)
             }
         }
         .task {

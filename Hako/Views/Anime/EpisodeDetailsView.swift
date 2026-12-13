@@ -44,13 +44,13 @@ struct EpisodeDetailsView: View {
                 VStack(alignment: .leading) {
                     VStack(alignment: .leading) {
                         Text(title).bold()
-                        Text(subtitle).opacity(0.7)
+                        Text(subtitle).foregroundStyle(.secondary)
                     }
                     .padding(.vertical, 5)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
-                    .contentShape(RoundedRectangle(cornerRadius: 10))
-                    .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
+                    .clipShape(.rect(cornerRadius: 10))
+                    .contentShape(.rect(cornerRadius: 10))
+                    .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
                     .contextMenu {
                         if let romaji = item.titleRomanji {
                             Button {
@@ -83,7 +83,7 @@ struct EpisodeDetailsView: View {
                         }
                         Text("\(item.score == nil ? "N/A" : "\(item.score! * 2)") ⭐, \(item.duration == nil || item.duration == 0 ? "?" : "\(item.duration! / 60)") mins")
                     }
-                    .opacity(0.7)
+                    .foregroundStyle(.secondary)
                     .font(.footnote)
                     HStack {
                         if let recap = item.recap, recap {
@@ -116,8 +116,7 @@ struct EpisodeDetailsView: View {
                     .padding(20)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-                    .shadow(radius: 0.5)
-                    .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
+                    .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
                     .contextMenu {
                         Button {
                             UIPasteboard.general.string = synopsis

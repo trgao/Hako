@@ -27,8 +27,8 @@ struct CharacterGridItem: View {
         NavigationLink(value: Route.characterZoom(ZoomTransitionItem(content: content, namespaceId: namespace))) {
             VStack {
                 ImageFrame(id: "character\(id)", imageUrl: imageUrl, imageSize: .medium)
-                    .contentShape(RoundedRectangle(cornerRadius: 10))
-                    .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
+                    .contentShape(.rect(cornerRadius: 10))
+                    .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
                     .contextMenu {
                         ShareLink(item: URL(string: "https://myanimelist.net/character/\(id)")!) {
                             Label("Share", systemImage: "square.and.arrow.up")

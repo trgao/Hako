@@ -32,7 +32,6 @@ struct ThemeSongs: View {
             .frame(width: min(450, screenSize.width - 34), alignment: .center)
             .frame(maxHeight: .infinity)
             .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-            .shadow(radius: 0.5)
     }
 
     var body: some View {

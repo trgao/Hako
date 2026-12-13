@@ -46,6 +46,6 @@ struct TagItem: View {
         .foregroundStyle(textColor)
         .padding(.horizontal, 10)
         .padding(.vertical, 7)
-        .background(background, in: RoundedRectangle(cornerRadius: 10))
+        .background(background, in: .rect(cornerRadius: 10))
     }
 }

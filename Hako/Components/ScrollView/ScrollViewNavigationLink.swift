@@ -28,8 +28,8 @@ struct ScrollViewNavigationLink: View {
         HStack {
             HStack(alignment: .top) {
                 Text(title)
+                    .foregroundStyle(.secondary)
                     .font(.footnote)
-                    .opacity(0.7)
                 Spacer()
                 WrappingHStack(alignment: .trailing, horizontalSpacing: 4, verticalSpacing: 4) {
                     ForEach(items, id: \.self) { item in
@@ -42,7 +42,7 @@ struct ScrollViewNavigationLink: View {
                 .font(.caption)
                 .foregroundStyle(Color(.systemGray2))
         }
-        .contentShape(RoundedRectangle(cornerRadius: 10))
+        .contentShape(.rect(cornerRadius: 10))
         .onTapGesture {
             isPressed = true
             router.push(Route.groupList(item))
@@ -56,7 +56,7 @@ struct ScrollViewNavigationLink: View {
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
         .background(isPressed || isLongPress ? Color(.systemGray4) : Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-        .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
+        .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
         .contextMenu {
             Button {
                 UIPasteboard.general.string = content

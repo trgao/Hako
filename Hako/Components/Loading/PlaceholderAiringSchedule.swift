@@ -20,15 +20,14 @@ struct PlaceholderAiringSchedule: View {
     var body: some View {
         HStack {
             RoundedRectangle(cornerRadius: 10)
-                .foregroundStyle(.gray)
-                .opacity(0.7)
+                .foregroundStyle(.secondary)
                 .frame(width: width, height: height)
             VStack(alignment: .leading) {
                 Text("placeholderplaceholderplaceholderplaceholder")
                     .lineLimit(settings.getLineLimit())
                     .bold()
                 Text("placeholderplaceholder")
-                    .opacity(0.7)
+                    .foregroundStyle(.secondary)
                     .font(.footnote)
                     .padding(.top, 2)
                 Label("Episode 0 aired at placeholder", systemImage: "alarm.fill")
@@ -42,7 +41,7 @@ struct PlaceholderAiringSchedule: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(15)
         .background(Color(.systemGray6))
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .clipShape(.rect(cornerRadius: 10))
         .skeleton()
     }
 }

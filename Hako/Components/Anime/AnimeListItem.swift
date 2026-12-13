@@ -74,9 +74,8 @@ struct AnimeListItem: View {
                             }
                             .bold()
                         }
-                        .opacity(0.7)
+                        .foregroundStyle(Color.secondary)
                         .font(.caption)
-                        .foregroundStyle(Color.primary)
                         Spacer()
                         if networker.isSignedIn && !isOtherUser {
                             Button {

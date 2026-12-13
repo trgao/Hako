@@ -57,7 +57,7 @@ struct ReviewItem: View {
                             .foregroundStyle(.secondary)
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
                             .padding(.vertical, 14)
-                            .background(Color.secondary.opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
+                            .background(Color.secondary.opacity(0.1), in: .rect(cornerRadius: 10))
                     }
                     .buttonStyle(.plain)
                 } else {
@@ -71,7 +71,6 @@ struct ReviewItem: View {
             .frame(maxHeight: .infinity, alignment: .top)
             .padding(20)
             .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-            .shadow(radius: 0.5)
         }
         .buttonStyle(.plain)
     }

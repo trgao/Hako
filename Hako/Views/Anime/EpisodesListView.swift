@@ -34,11 +34,11 @@ struct EpisodesListView: View {
                                     Text("#\(episode.id): \(title.isEmpty ? "Episode \(episode.id)" : title)")
                                     if let aired = episode.aired {
                                         Text("Aired on \(aired.toString())")
-                                            .opacity(0.7)
+                                            .foregroundStyle(.secondary)
                                             .font(.footnote)
                                     }
                                     Text("\(episode.score == nil ? "N/A" : "\(episode.score! * 2)") ⭐, \(episode.duration == nil || episode.duration == 0 ? "?" : "\(episode.duration! / 60)") mins")
-                                        .opacity(0.7)
+                                        .foregroundStyle(.secondary)
                                         .font(.footnote)
                                     HStack {
                                         if let recap = episode.recap, recap {

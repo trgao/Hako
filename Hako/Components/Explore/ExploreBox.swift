@@ -30,7 +30,7 @@ struct ExploreBox: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 15)
-        .contentShape(RoundedRectangle(cornerRadius: 10))
+        .contentShape(.rect(cornerRadius: 10))
         .onTapGesture {
             isPressed = true
             if let screen = Screen(rawValue: item) {
@@ -45,6 +45,6 @@ struct ExploreBox: View {
         }) {}
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(isPressed || isLongPress ? Color(.systemGray4) : Color(.systemGray6))
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .clipShape(.rect(cornerRadius: 10))
     }
 }

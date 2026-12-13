@@ -68,8 +68,8 @@ struct ImageCarousel: View {
                                     } placeholder: {
                                         ProgressView()
                                     }
-                                    .clipShape(RoundedRectangle(cornerRadius: 10))
-                                    .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
+                                    .clipShape(.rect(cornerRadius: 10))
+                                    .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
                                     .frame(
                                         maxWidth: screenSize.width < screenSize.height ?  min(screenSize.width * 4 / 5, 500) : .infinity,
                                         maxHeight: screenSize.width < screenSize.height ? .infinity : min(screenSize.height * 4 / 5, 500)

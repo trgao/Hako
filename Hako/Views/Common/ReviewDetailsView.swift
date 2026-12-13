@@ -50,8 +50,7 @@ struct ReviewDetailsView: View {
                         .padding(20)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-                        .shadow(radius: 0.5)
-                        .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
+                        .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
                         .contextMenu {
                             Button {
                                 UIPasteboard.general.string = text

@@ -53,12 +53,12 @@ struct AnimeGridItem: View {
                                         .blur(radius: 8, opaque: false)
                                 }
                                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                                .clipShape(.rect(cornerRadius: 10))
                         }
                     }
                     .listedFade(show: showFade, id: id, type: .anime)
-                    .contentShape(RoundedRectangle(cornerRadius: 10))
-                    .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
+                    .contentShape(.rect(cornerRadius: 10))
+                    .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
                     .contextMenu {
                         if let mean = anime.mean {
                             Label("\(String(mean))", systemImage: "star.fill")

@@ -91,7 +91,7 @@ struct UserListStatusPicker: View {
                 ClearSegmentedPicker(selection: $selection, options: options, onAutoScroll: autoScroll(by:))
                     .disabled(isLoading)
             }
-            .background(Color(.systemGray4).opacity(colorScheme == .light ? 0.4 : 0.7), in: RoundedRectangle(cornerRadius: cornerRadius))
+            .background(Color(.systemGray4).opacity(colorScheme == .light ? 0.4 : 0.7), in: .rect(cornerRadius: cornerRadius))
             .padding(.horizontal, 6)
             .scrollPosition($scrollPosition)
             .scrollClipDisabled()
@@ -143,7 +143,7 @@ struct UserListStatusPicker: View {
             }
             .scrollIndicators(.never)
             .background(Color(.systemGray4).opacity(0.7))
-            .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
+            .clipShape(.rect(cornerRadius: cornerRadius))
             .padding(.horizontal, horizontalPadding)
             .onScrollGeometryChange(for: Bool.self) { geometry in
                 geometry.contentSize.width > 0 && geometry.containerSize.width > 0

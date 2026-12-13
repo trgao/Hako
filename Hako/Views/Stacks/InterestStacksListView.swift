@@ -38,7 +38,7 @@ struct InterestStacksListView: View {
                             } else {
                                 ForEach(Array(controller.animeItems.enumerated()), id: \.1.id) { index, stack in
                                     NavigationLink(value: Route.stack(stack.id)) {
-                                        VStack(alignment: .leading, spacing: 10) {
+                                        VStack(alignment: .leading) {
                                             VStack(alignment: .leading, spacing: 2) {
                                                 Text(stack.title)
                                                     .font(.headline)

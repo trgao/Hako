@@ -24,7 +24,7 @@ struct ScrollViewLink: View {
             Text(text)
             Spacer()
         }
-        .contentShape(RoundedRectangle(cornerRadius: 10))
+        .contentShape(.rect(cornerRadius: 10))
         .onTapGesture {
             isPressed = true
             openURL(URL(string: url)!)

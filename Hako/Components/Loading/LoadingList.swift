@@ -28,8 +28,7 @@ struct LoadingList: View {
             HStack {
                 if showImage {
                     RoundedRectangle(cornerRadius: 10)
-                        .foregroundStyle(.gray)
-                        .opacity(0.7)
+                        .foregroundStyle(.secondary)
                         .frame(width: width, height: height)
                     VStack(alignment: .leading) {
                         Text("placeholderplaceholder")

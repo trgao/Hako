@@ -41,11 +41,11 @@ struct PersonGridItem: View {
                                         .blur(radius: 8, opaque: false)
                                 }
                                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                                .clipShape(.rect(cornerRadius: 10))
                         }
                     }
-                    .contentShape(RoundedRectangle(cornerRadius: 10))
-                    .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
+                    .contentShape(.rect(cornerRadius: 10))
+                    .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
                     .contextMenu {
                         ShareLink(item: URL(string: "https://myanimelist.net/people/\(id)")!) {
                             Label("Share", systemImage: "square.and.arrow.up")

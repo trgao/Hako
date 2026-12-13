@@ -73,7 +73,7 @@ struct ImageFrame: View {
                     }
                 }
                 .frame(width: width * screenRatio, height: height * screenRatio)
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .clipShape(.rect(cornerRadius: 10))
             }
         }
         .task(id: imageUrl) {

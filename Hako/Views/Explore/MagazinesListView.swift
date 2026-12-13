@@ -29,7 +29,7 @@ struct MagazinesListView: View {
                                         Text(name).bold()
                                         if let count = magazine.count {
                                             Text("\(count) manga")
-                                                .opacity(0.7)
+                                                .foregroundStyle(.secondary)
                                                 .font(.footnote)
                                         }
                                     }

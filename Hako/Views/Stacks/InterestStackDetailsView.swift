@@ -22,7 +22,7 @@ struct InterestStackDetailsView: View {
             if let stack = controller.stack {
                 ScrollView {
                     VStack(spacing: 10) {
-                        VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading) {
                             Text(stack.title).font(.title.bold())
                             if let username = stack.authorUsername {
                                 Text("by \(username)")
@@ -33,16 +33,21 @@ struct InterestStackDetailsView: View {
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                             if let description = stack.description, !description.isEmpty {
-                                Text(description).font(.subheadline)
+                                Text(description)
+                                    .font(.subheadline)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding(.vertical, 10)
+                                    .padding(.horizontal, 17)
+                                    .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
                             }
                         }
-                        .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.vertical, 10)
                         ForEach(controller.stack?.entries ?? []) { item in
                             InterestStackEntryItem(type: stack.stackType, entry: item)
                         }
                     }
                     .padding(.horizontal, 17)
+                    .padding(.vertical, 20)
                 }
                 .refreshable {
                     isRefresh = true

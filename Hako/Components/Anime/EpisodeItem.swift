@@ -27,11 +27,11 @@ struct EpisodeItem: View {
                 Text("\(item.id). \(title)")
                 if let aired = item.aired {
                     Text("Aired on \(aired.toString())")
-                        .opacity(0.7)
+                        .foregroundStyle(.secondary)
                         .font(.footnote)
                 }
                 Text("\(item.score == nil ? "N/A" : "\(item.score! * 2)") ⭐, \(item.duration == nil || item.duration == 0 ? "?" : "\(item.duration! / 60)") mins")
-                    .opacity(0.7)
+                    .foregroundStyle(.secondary)
                     .font(.footnote)
                 HStack {
                     if let recap = item.recap, recap {
@@ -61,7 +61,6 @@ struct EpisodeItem: View {
             .padding(20)
             .frame(width: min(450, screenSize.width - 34), alignment: .center)
             .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-            .shadow(radius: 0.5)
         }
         .buttonStyle(.plain)
     }

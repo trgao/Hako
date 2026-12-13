@@ -50,7 +50,7 @@ struct ProfileImage: View {
             }
         }
         .frame(width: 80, height: 80)
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .clipShape(.rect(cornerRadius: 10))
         .task {
             await controller.refresh()
         }
@@ -83,7 +83,7 @@ struct ProfileImage: View {
                                     .padding(.bottom, 50)
                             }
                             label
-                                .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
+                                .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
                                 .contextMenu {
                                     if let inputImage = controller.image {
                                         Button {

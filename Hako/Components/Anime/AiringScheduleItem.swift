@@ -38,7 +38,7 @@ struct AiringScheduleItem: View {
                         }
                         if let season = item.media.season, let year = item.media.seasonYear {
                             Text("\(season.lowercased().capitalized), \(String(year))")
-                                .opacity(0.7)
+                                .foregroundStyle(.secondary)
                                 .font(.footnote)
                                 .padding(.top, 2)
                         }
@@ -53,8 +53,8 @@ struct AiringScheduleItem: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(15)
                 .background(Color(.systemGray6))
-                .clipShape(RoundedRectangle(cornerRadius: 10))
-                .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
+                .clipShape(.rect(cornerRadius: 10))
+                .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
                 .contextMenu {
                     ShareLink(item: URL(string: "https://myanimelist.net/anime/\(id)")!) {
                         Label("Share", systemImage: "square.and.arrow.up")

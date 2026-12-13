@@ -19,10 +19,10 @@ struct PlaceholderEpisode: View {
         VStack(alignment: .leading) {
             Text("placeholderplaceholder")
             Text("placeholder")
-                .opacity(0.7)
+                .foregroundStyle(.secondary)
                 .font(.footnote)
             Text("placeholder")
-                .opacity(0.7)
+                .foregroundStyle(.secondary)
                 .font(.footnote)
             HStack {
                 TagItem(text: "Recap")
@@ -34,7 +34,6 @@ struct PlaceholderEpisode: View {
         .padding(20)
         .frame(width: min(450, screenSize.width - 34), alignment: .center)
         .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-        .shadow(radius: 0.5)
         .skeleton(isLoading)
     }
 }

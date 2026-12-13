@@ -39,15 +39,15 @@ struct TitleText: View {
                     Text(native)
                 }
             }
-            .opacity(0.7)
+            .foregroundStyle(.secondary)
             .font(UIDevice.current.userInterfaceIdiom == .phone ? .body : .title3)
             .multilineTextAlignment(.center)
         }
         .padding(.vertical, 5)
         .frame(maxWidth: .infinity, alignment: .center)
-        .clipShape(RoundedRectangle(cornerRadius: 10))
-        .contentShape(RoundedRectangle(cornerRadius: 10))
-        .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
+        .clipShape(.rect(cornerRadius: 10))
+        .contentShape(.rect(cornerRadius: 10))
+        .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
         .contextMenu {
             Button {
                 UIPasteboard.general.string = romaji

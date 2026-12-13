@@ -35,18 +35,20 @@ struct InterestStackEntryItem: View {
 
     var body: some View {
         NavigationLink(value: route) {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack(alignment: .center, spacing: 12) {
-                    ImageFrame(id: "\(type)\(entry.id)", imageUrl: entry.images?.jpg?.imageUrl, imageSize: .small)
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(entry.title).font(.headline)
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .center, spacing: 10) {
+                    ImageFrame(id: "\(type)\(entry.id)", imageUrl: entry.images?.jpg?.imageUrl, imageSize: .small).padding(.trailing, 10)
+                    VStack(alignment: .leading) {
+                        Text(entry.title)
+                            .font(.headline)
+                            .fixedSize(horizontal: false, vertical: true)
                         Group {
                             if let type = entry.type {
                                 Text(type)
                             }
                             Text(subtitle)
                             if let score = entry.authorScore, score > 0 {
-                                Text("\(score) ⭐").bold()
+                                Label("\(score) ⭐", systemImage: "person.fill").bold()
                             }
                         }
                         .foregroundStyle(.secondary)

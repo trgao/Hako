@@ -77,7 +77,7 @@ struct AnimeDetailsView: View {
                                     }
                                     Text("\(anime.numEpisodes == 0 || anime.numEpisodes == nil ? "?" : String(anime.numEpisodes!)) episode\(anime.numEpisodes == 1 ? "" : "s"), \((anime.averageEpisodeDuration == 0 || anime.averageEpisodeDuration == nil) ? "?" : String(anime.averageEpisodeDuration! / 60)) minutes")
                                 }
-                                .opacity(0.7)
+                                .foregroundStyle(.secondary)
                                 .font(.caption)
                             }
                             .padding(.horizontal, 20)

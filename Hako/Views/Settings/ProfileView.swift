@@ -98,27 +98,19 @@ struct ProfileView: View {
             }
             .navigationBarTitleDisplayMode(.inline)
             .navigationTitle(networker.user?.name ?? "")
+            .toolbar(removing: hideTitle ? .title : nil)
             .toolbar {
-                if hideTitle {
-                    ToolbarItem(placement: .title) {
-                        Text("").hidden()
-                    }
-                }
                 if controller.loadingState == .error {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button {
-                            Task {
-                                await controller.refresh()
-                            }
-                        } label: {
-                            Image(systemName: "exclamationmark.triangle")
+                    Button {
+                        Task {
+                            await controller.refresh()
                         }
+                    } label: {
+                        Image(systemName: "exclamationmark.triangle")
                     }
                 }
-                ToolbarItem(placement: .topBarTrailing) {
-                    ShareLink(item: URL(string: "https://myanimelist.net/profile/\(networker.user?.name ?? "")")!) {
-                        Image(systemName: "square.and.arrow.up")
-                    }
+                ShareLink(item: URL(string: "https://myanimelist.net/profile/\(networker.user?.name ?? "")")!) {
+                    Image(systemName: "square.and.arrow.up")
                 }
             }
         }

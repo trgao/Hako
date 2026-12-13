@@ -9,7 +9,6 @@ import SwiftUI
 
 struct ReviewDetailsView: View {
     @Environment(\.screenSize) private var screenSize
-    @State private var showTranslation = false
     private var item: Review
 
     init(item: Review) {
@@ -50,23 +49,7 @@ struct ReviewDetailsView: View {
                         .padding(20)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-                        .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
-                        .contextMenu {
-                            Button {
-                                UIPasteboard.general.string = text
-                            } label: {
-                                Label("Copy", systemImage: "document.on.document")
-                            }
-                            if !ProcessInfo.processInfo.isMacCatalystApp {
-                                Button {
-                                    showTranslation = true
-                                } label: {
-                                    Label("Translate", systemImage: "translate")
-                                }
-                            }
-                        }
-                        .translationPresentation(isPresented: $showTranslation,
-                                                 text: text)
+                        .textSelection(.enabled)
                 }
             }
             .padding(17)

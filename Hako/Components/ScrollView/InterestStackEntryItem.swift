@@ -34,8 +34,8 @@ struct InterestStackEntryItem: View {
     }
 
     var body: some View {
-        NavigationLink(value: route) {
-            VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 10) {
+            NavigationLink(value: route) {
                 HStack(alignment: .center, spacing: 10) {
                     ImageFrame(id: "\(type)\(entry.id)", imageUrl: entry.images?.jpg?.imageUrl, imageSize: .small).padding(.trailing, 10)
                     VStack(alignment: .leading) {
@@ -60,20 +60,22 @@ struct InterestStackEntryItem: View {
                         .font(.caption)
                         .foregroundStyle(Color(.systemGray2))
                 }
-                if let note = entry.note, !note.isEmpty {
-                    Text(note)
-                        .font(.subheadline)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 8)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Color(.tertiarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-                }
+                .contentShape(.rect(cornerRadius: 10))
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 20)
-            .padding(.vertical, 10)
-            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
+            .buttonStyle(.plain)
+            if let note = entry.note, !note.isEmpty {
+                Text(note)
+                    .font(.subheadline)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 8)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color(.tertiarySystemGroupedBackground), in: .rect(cornerRadius: 10))
+                    .textSelection(.enabled)
+            }
         }
-        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 10)
+        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
     }
 }

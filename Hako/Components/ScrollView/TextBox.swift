@@ -6,14 +6,12 @@
 //
 
 import SwiftUI
-import Translation
 
 struct TextBox: View {
     @Environment(\.screenSize) private var screenSize
     @ScaledMetric private var chevronSize = 30
     @State private var isExpanded = false
     @State private var canBeExpanded = false
-    @State private var showTranslation = false
     @State private var revealed: Set<Int> = []
     private let title: String
     private let text: String?
@@ -52,7 +50,7 @@ struct TextBox: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(5)
                         .lineSpacing(2)
-                        .translationPresentation(isPresented: $showTranslation, text: text)
+                        .textSelection(.enabled)
                     if canBeExpanded {
                         Button {
                             isExpanded.toggle()
@@ -79,21 +77,6 @@ struct TextBox: View {
                 .padding(.horizontal, 20)
                 .padding(.vertical, 10)
                 .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-                .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
-                .contextMenu {
-                    Button {
-                        UIPasteboard.general.string = text
-                    } label: {
-                        Label("Copy", systemImage: "document.on.document")
-                    }
-                    if !ProcessInfo.processInfo.isMacCatalystApp {
-                        Button {
-                            showTranslation = true
-                        } label: {
-                            Label("Translate", systemImage: "translate")
-                        }
-                    }
-                }
             }
         }
     }

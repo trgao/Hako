@@ -99,29 +99,21 @@ struct CharacterDetailsView: View {
         }
         .navigationBarTitleDisplayMode(.inline)
         .navigationTitle(controller.character?.name ?? "")
+        .toolbar(removing: hideTitle ? .title : nil)
         .toolbar {
-            if hideTitle {
-                ToolbarItem(placement: .title) {
-                    Text("").hidden()
-                }
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                if let character = controller.character, !character.isEmpty() && controller.loadingState == .loading {
-                    ProgressView()
-                } else if controller.loadingState == .error {
-                    Button {
-                        Task {
-                            await controller.refresh()
-                        }
-                    } label: {
-                        Image(systemName: "exclamationmark.triangle")
+            if let character = controller.character, !character.isEmpty() && controller.loadingState == .loading {
+                ProgressView()
+            } else if controller.loadingState == .error {
+                Button {
+                    Task {
+                        await controller.refresh()
                     }
+                } label: {
+                    Image(systemName: "exclamationmark.triangle")
                 }
             }
-            ToolbarItem(placement: .topBarTrailing) {
-                ShareLink(item: URL(string: "https://myanimelist.net/character/\(id)")!) {
-                    Image(systemName: "square.and.arrow.up")
-                }
+            ShareLink(item: URL(string: "https://myanimelist.net/character/\(id)")!) {
+                Image(systemName: "square.and.arrow.up")
             }
         }
     }

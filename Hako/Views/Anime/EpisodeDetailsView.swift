@@ -9,7 +9,6 @@ import SwiftUI
 
 struct EpisodeDetailsView: View {
     @EnvironmentObject private var settings: SettingsManager
-    @State private var showTranslation = false
     private let item: Episode
 
     private var title: String {
@@ -116,23 +115,7 @@ struct EpisodeDetailsView: View {
                     .padding(20)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-                    .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
-                    .contextMenu {
-                        Button {
-                            UIPasteboard.general.string = synopsis
-                        } label: {
-                            Label("Copy", systemImage: "document.on.document")
-                        }
-                        if !ProcessInfo.processInfo.isMacCatalystApp {
-                            Button {
-                                showTranslation = true
-                            } label: {
-                                Label("Translate", systemImage: "translate")
-                            }
-                        }
-                    }
-                    .translationPresentation(isPresented: $showTranslation,
-                                             text: synopsis)
+                    .textSelection(.enabled)
             }
             .padding(17)
         }

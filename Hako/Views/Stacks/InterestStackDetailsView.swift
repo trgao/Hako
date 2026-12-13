@@ -21,13 +21,15 @@ struct InterestStackDetailsView: View {
         ZStack {
             if let stack = controller.stack {
                 ScrollView {
-                    VStack(spacing: 10) {
+                    VStack(spacing: 5) {
                         VStack(alignment: .leading) {
                             Text(stack.title).font(.title.bold())
                             if let username = stack.authorUsername {
-                                Text("by \(username)")
-                                    .font(.footnote)
-                                    .foregroundStyle(.secondary)
+                                HStack(spacing: 0) {
+                                    Text("by ").foregroundStyle(.secondary)
+                                    NavigationLink(username, value: Route.userList(UserList(username: username)))
+                                }
+                                .font(.footnote)
                             }
                             Text("\(stack.entryCount.formatted()) entries ・ \(stack.restackCount.formatted()) restacks")
                                 .font(.footnote)
@@ -39,6 +41,7 @@ struct InterestStackDetailsView: View {
                                     .padding(.vertical, 10)
                                     .padding(.horizontal, 17)
                                     .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
+                                    .textSelection(.enabled)
                             }
                         }
                         .padding(.vertical, 10)
@@ -47,7 +50,7 @@ struct InterestStackDetailsView: View {
                         }
                     }
                     .padding(.horizontal, 17)
-                    .padding(.vertical, 20)
+                    .padding(.bottom, 20)
                 }
                 .refreshable {
                     isRefresh = true
@@ -66,6 +69,9 @@ struct InterestStackDetailsView: View {
                 LoadingView()
             }
         }
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(controller.stack?.title ?? "")
+        .toolbar(removing: .title)
         .toolbar {
             ShareLink(item: URL(string: "https://myanimelist.net/stacks/\(id)")!) {
                 Image(systemName: "square.and.arrow.up")

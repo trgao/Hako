@@ -178,42 +178,36 @@ struct AnimeDetailsView: View {
         }
         .navigationBarTitleDisplayMode(.inline)
         .navigationTitle(title)
+        .toolbar(removing: .title)
         .toolbar {
-            ToolbarItem(placement: .title) {
-                Text("").hidden()
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                if let anime = controller.anime, !anime.isEmpty() {
-                    if controller.loadingState == .loading {
-                        ProgressView()
-                    } else if networker.isSignedIn && !settings.useWithoutAccount {
-                        Button {
-                            isEditViewPresented = true
-                        } label: {
-                            Image(systemName: listStatus?.status == nil ? "plus" : "square.and.pencil")
-                        }
-                        .sheet(isPresented: $isEditViewPresented) {
-                            AnimeEditView(anime: anime)
-                                .presentationBackground {
-                                    ImageFrame(id: "anime\(id)", imageUrl: controller.anime?.mainPicture?.large, imageSize: .background)
-                                }
-                        }
-                        .disabled(controller.loadingState == .loading)
-                    }
-                } else if controller.loadingState == .error {
+            if let anime = controller.anime, !anime.isEmpty() {
+                if controller.loadingState == .loading {
+                    ProgressView()
+                } else if networker.isSignedIn && !settings.useWithoutAccount {
                     Button {
-                        Task {
-                            await controller.refresh()
-                        }
+                        isEditViewPresented = true
                     } label: {
-                        Image(systemName: "exclamationmark.triangle")
+                        Image(systemName: listStatus?.status == nil ? "plus" : "square.and.pencil")
                     }
+                    .sheet(isPresented: $isEditViewPresented) {
+                        AnimeEditView(anime: anime)
+                            .presentationBackground {
+                                ImageFrame(id: "anime\(id)", imageUrl: controller.anime?.mainPicture?.large, imageSize: .background)
+                            }
+                    }
+                    .disabled(controller.loadingState == .loading)
+                }
+            } else if controller.loadingState == .error {
+                Button {
+                    Task {
+                        await controller.refresh()
+                    }
+                } label: {
+                    Image(systemName: "exclamationmark.triangle")
                 }
             }
-            ToolbarItem(placement: .topBarTrailing) {
-                ShareLink(item: URL(string: "https://myanimelist.net/anime/\(id)")!) {
-                    Image(systemName: "square.and.arrow.up")
-                }
+            ShareLink(item: URL(string: "https://myanimelist.net/anime/\(id)")!) {
+                Image(systemName: "square.and.arrow.up")
             }
         }
         .onAppear {

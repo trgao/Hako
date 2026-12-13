@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct ScrollViewSection<Content: View>: View {
-    @Environment(\.colorScheme) private var colorScheme
     private let title: String?
     private let content: () -> Content
 
@@ -28,8 +27,7 @@ struct ScrollViewSection<Content: View>: View {
             VStack(spacing: 0) {
                 content()
             }
-            .background(colorScheme == .light ? Color(.systemBackground) : Color(.systemGray6))
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
         }
         .padding(.vertical, 5)
         .padding(.horizontal, 17)

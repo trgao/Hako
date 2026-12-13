@@ -29,9 +29,7 @@ struct CharacterDetailsView: View {
 
     var body: some View {
         ZStack {
-            if controller.loadingState == .error && controller.character == nil {
-                ErrorView(refresh: controller.refresh)
-            } else if let character = controller.character {
+            if let character = controller.character {
                 ScrollView {
                     VStack {
                         VStack {
@@ -92,6 +90,8 @@ struct CharacterDetailsView: View {
                         .bold()
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if controller.loadingState == .error {
+                ErrorView(refresh: controller.refresh)
             }
             if controller.loadingState == .loading && controller.character == nil {
                 LoadingView()

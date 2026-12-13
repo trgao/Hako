@@ -562,6 +562,25 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
         return response.data
     }
 
+    func getInterestStacks(type: TypeEnum, page: Int, search: String, sort: SortEnum) async throws -> [InterestStack] {
+        var items: [URLQueryItem] = [
+            .init(name: "stack_type", value: type.rawValue.lowercased()),
+            .init(name: "page", value: String(page)),
+            .init(name: "order_by", value: sort.toParameter()),
+            .init(name: "sort", value: sort.toDirection())
+        ]
+        if !search.isEmpty {
+            items.append(.init(name: "q", value: search))
+        }
+        let response = try await getTenraiResponse(path: "/stacks", query: items, type: APIDataResponse<[InterestStack]>.self)
+        return response.data
+    }
+
+    func getInterestStack(id: Int) async throws -> InterestStack {
+        let response = try await getTenraiResponse(path: "/stacks/\(id)", type: APIDataResponse<InterestStack>.self)
+        return response.data
+    }
+
     func getNews() async throws -> [RSSFeedItem]? {
         let rssfeed = try await RSSFeed(urlString: "https://myanimelist.net/rss/news.xml")
         return rssfeed.channel?.items

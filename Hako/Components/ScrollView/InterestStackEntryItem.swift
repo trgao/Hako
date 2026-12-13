@@ -1,0 +1,77 @@
+//
+//  InterestStackEntryItem.swift
+//  Hako
+//
+//  Created by Gao Tianrun on 11/12/26.
+//
+
+import SwiftUI
+
+struct InterestStackEntryItem: View {
+    private let type: TypeEnum
+    private let entry: InterestStackEntry
+
+    init(type: TypeEnum, entry: InterestStackEntry) {
+        self.type = type
+        self.entry = entry
+    }
+
+    private var route: Route {
+        type == .anime ? Route.anime(Anime(id: entry.id, title: entry.title, imageUrl: entry.images?.jpg?.largeImageUrl)) : Route.manga(Manga(id: entry.id, title: entry.title, imageUrl: entry.images?.jpg?.largeImageUrl))
+    }
+
+    private var subtitle: String {
+        var parts: [String] = []
+        if let year = entry.airedFromYear ?? entry.publishedFromYear {
+            parts.append(String(year))
+        }
+        if let episodes = entry.episodes {
+            parts.append("\(episodes) \(episodes == 1 ? "ep" : "eps")")
+        } else if let volumes = entry.volumes {
+            parts.append("\(volumes) \(volumes == 1 ? "vol" : "vols")")
+        }
+        return parts.joined(separator: " ・ ")
+    }
+
+    var body: some View {
+        NavigationLink(value: route) {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(alignment: .center, spacing: 12) {
+                    ImageFrame(id: "\(type)\(entry.id)", imageUrl: entry.images?.jpg?.imageUrl, imageSize: .small)
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(entry.title).font(.headline)
+                        Group {
+                            if let type = entry.type {
+                                Text(type)
+                            }
+                            Text(subtitle)
+                            if let score = entry.authorScore, score > 0 {
+                                Text("\(score) ⭐").bold()
+                            }
+                        }
+                        .foregroundStyle(.secondary)
+                        .font(.caption)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .bold()
+                        .font(.caption)
+                        .foregroundStyle(Color(.systemGray2))
+                }
+                if let note = entry.note, !note.isEmpty {
+                    Text(note)
+                        .font(.subheadline)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 8)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color(.tertiarySystemGroupedBackground), in: .rect(cornerRadius: 10))
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
+            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
+        }
+        .buttonStyle(.plain)
+    }
+}

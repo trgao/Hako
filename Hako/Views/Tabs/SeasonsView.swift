@@ -67,13 +67,6 @@ struct SeasonsView: View {
         .id(controller.sort)
     }
 
-    private var nothingFoundView: some View {
-        ContentUnavailableView(
-            "No anime",
-            systemImage: "calendar"
-        )
-    }
-
     private var tabPicker: some View {
         TabPicker(selection: $controller.season, options: Constants.seasons.map { ($0.rawValue.capitalized, $0) })
             .onChange(of: controller.season) {
@@ -101,7 +94,7 @@ struct SeasonsView: View {
                         } else if controller.loadingState == .error {
                             ErrorView(refresh: { await controller.refresh() })
                         } else if controller.loadingState == .idle {
-                            nothingFoundView
+                            ContentUnavailableView("No anime", systemImage: "calendar")
                         }
                     } else if controller.season == .winter {
                         SeasonView(controller.winterItems, controller.winterContinuingItems, geometry.size.width)

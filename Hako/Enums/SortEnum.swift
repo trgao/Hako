@@ -8,7 +8,7 @@
 import Foundation
 
 enum SortEnum: String {
-    case listScore, mean, listUpdatedAt, animeTitle, animeStartDate, mangaTitle, mangaStartDate, noOfUsers, score, members, title, startDate
+    case listScore, mean, listUpdatedAt, animeTitle, animeStartDate, mangaTitle, mangaStartDate, noOfUsers, score, members, title, startDate, createdAt, restackCount, entryCount
 
     func toParameter() -> String {
         switch self {
@@ -22,6 +22,9 @@ enum SortEnum: String {
         case .members: return "members"
         case .title: return "title"
         case .startDate: return "start_date"
+        case .createdAt: return "created_at"
+        case .restackCount: return "restack_count"
+        case .entryCount: return "entry_count"
         default: return ""
         }
     }
@@ -38,6 +41,9 @@ enum SortEnum: String {
         case .animeTitle, .mangaTitle, .title: return "By title"
         case .animeStartDate, .mangaStartDate, .startDate: return "By start date"
         case .noOfUsers, .members: return "By members"
+        case .createdAt: return "By created date"
+        case .restackCount: return "By restack count"
+        case .entryCount: return "By entry count"
         }
     }
 
@@ -46,8 +52,9 @@ enum SortEnum: String {
         case .listScore, .mean, .score: return "star"
         case .listUpdatedAt: return "arrow.trianglehead.clockwise.rotate.90"
         case .animeTitle, .mangaTitle, .title: return "character"
-        case .animeStartDate, .mangaStartDate, .startDate: return "calendar"
+        case .animeStartDate, .mangaStartDate, .startDate, .createdAt: return "calendar"
         case .noOfUsers, .members: return "person.2"
+        case .restackCount, .entryCount: return "number.sign"
         }
     }
 }

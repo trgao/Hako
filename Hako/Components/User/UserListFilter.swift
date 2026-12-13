@@ -35,8 +35,7 @@ struct UserListFilter: View {
             .pickerStyle(.inline)
             .labelsVisibility(.visible)
         } label: {
-            Label("Menu", systemImage: settings.useStatusTabBar ? "arrow.up.arrow.down.circle" : "line.3.horizontal.decrease.circle")
-                .labelStyle(.iconOnly)
+            Label("Menu", systemImage: settings.useStatusTabBar ? "arrow.up.arrow.down.circle" : "line.3.horizontal.decrease.circle").labelStyle(.iconOnly)
         }
         .disabled(controller.isLoading())
     }

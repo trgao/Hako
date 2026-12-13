@@ -9,7 +9,6 @@ import SwiftUI
 import WrappingHStack
 
 struct ScrollViewNavigationLink: View {
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(Router.self) private var router
     @State private var isPressed = false
     @State private var isLongPress = false
@@ -56,8 +55,7 @@ struct ScrollViewNavigationLink: View {
         }) {}
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
-        .background(isPressed || isLongPress ? Color(.systemGray4) : colorScheme == .dark ? Color(.systemGray6) : Color(.systemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .background(isPressed || isLongPress ? Color(.systemGray4) : Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
         .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
         .contextMenu {
             Button {

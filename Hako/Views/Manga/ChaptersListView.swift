@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct ChaptersListView: View {
-    @Environment(\.colorScheme) private var colorScheme
     @EnvironmentObject private var settings: SettingsManager
     @StateObject private var controller: SimplePaginatedController<Chapter>
     @State private var isRefresh = false

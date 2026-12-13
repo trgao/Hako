@@ -65,7 +65,7 @@ final class Router {
 }
 
 enum Screen: String, Hashable {
-    case schedule, randomAnime, randomManga, randomCharacter, randomPerson, anime, manga, characters, people, news, top, companies, magazines, profile, general, appearance, customise, customiseExplore, safariExtension, about
+    case schedule, randomAnime, randomManga, randomCharacter, randomPerson, anime, manga, characters, people, stacks, news, top, companies, magazines, profile, general, appearance, customise, customiseExplore, safariExtension, about
 }
 
 enum Route: Hashable {
@@ -81,6 +81,7 @@ enum Route: Hashable {
     case manga(Manga)
     case character(Character)
     case person(Person)
+    case stack(Int)
     case characterList([ListCharacter]?)
     case staffList([Staff]?)
     case relatedList(RelatedList)

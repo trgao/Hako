@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct EpisodeDetailsView: View {
-    @Environment(\.colorScheme) private var colorScheme
     @EnvironmentObject private var settings: SettingsManager
     @State private var showTranslation = false
     private let item: Episode
@@ -116,9 +115,8 @@ struct EpisodeDetailsView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(20)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(colorScheme == .light ? Color(.systemBackground) : Color(.systemGray6))
+                    .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
                     .shadow(radius: 0.5)
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
                     .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
                     .contextMenu {
                         Button {

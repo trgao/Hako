@@ -9,7 +9,6 @@ import SwiftUI
 
 struct PlaceholderChapter: View {
     @Environment(\.screenSize) private var screenSize
-    @Environment(\.colorScheme) private var colorScheme
     private let isLoading: Bool
 
     init(isLoading: Bool = true) {
@@ -27,9 +26,8 @@ struct PlaceholderChapter: View {
         .frame(maxHeight: .infinity, alignment: .center)
         .padding(20)
         .frame(width: min(450, screenSize.width - 34), alignment: .center)
-        .background(colorScheme == .light ? Color(.systemBackground) : Color(.systemGray6))
+        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
         .shadow(radius: 0.5)
-        .clipShape(RoundedRectangle(cornerRadius: 10))
         .skeleton(isLoading)
     }
 }

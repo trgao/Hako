@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct Episodes: View {
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.screenSize) private var screenSize
     @EnvironmentObject private var settings: SettingsManager
     @State private var episodesPreview: [Episode] = []

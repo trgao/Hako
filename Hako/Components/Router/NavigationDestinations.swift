@@ -55,6 +55,9 @@ struct NavigationDestinationsViewModifier: ViewModifier {
                 case .person(let item):
                     PersonDetailsView(id: item.id, name: item.name, imageUrl: item.images?.jpg?.imageUrl)
 
+                case .stack(let item):
+                    InterestStackDetailsView(id: item)
+
                 case .characterList(let item):
                     if let item {
                         CharactersListView(characters: item)
@@ -111,6 +114,8 @@ struct NavigationDestinationsViewModifier: ViewModifier {
                         CharacterDetailsView(id: item.id)
                     case .person:
                         PersonDetailsView(id: item.id)
+                    case .stack:
+                        InterestStackDetailsView(id: item.id)
                     }
 
                 case .screen(let screen):
@@ -133,6 +138,8 @@ struct NavigationDestinationsViewModifier: ViewModifier {
                         ExploreCharactersView()
                     case .people:
                         ExplorePeopleView()
+                    case .stacks:
+                        InterestStacksListView()
                     case .news:
                         NewsListView()
                     case .top:

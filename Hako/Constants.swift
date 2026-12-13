@@ -29,7 +29,7 @@ struct Constants {
     static let searchTypes: [SearchEnum] = [.anime, .manga, .character, .person]
     static let sentiments: [SentimentEnum] = [.all, .recommended, .mixed_feelings, .not_recommended]
 
-    static let exploreItems = ["anime", "manga", "characters", "people", "news", "top"]
+    static let exploreItems = ["anime", "manga", "characters", "people", "stacks", "news", "top"]
     static let exploreItemIcons = [
         "anime": "tv.fill",
         "manga": "book.fill",
@@ -269,7 +269,7 @@ struct Constants {
     static let mangaRankings: [RankingEnum] = [.all, .manga, .lightnovels, .novels, .oneshots, .manhwa, .manhua, .bypopularity, .favorite]
 
     static let groupSorts: [SortEnum] = [.score, .members, .title, .startDate]
-
+    static let stackSorts: [SortEnum] = [.restackCount, .entryCount, .title, .createdAt]
     static let seasonSorts: [SortEnum] = [.score, .members, .title, .startDate]
 
     static let animeStatuses: [StatusEnum] = [.none, .watching, .completed, .onHold, .dropped, .planToWatch]

@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct Chapters: View {
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.screenSize) private var screenSize
     @EnvironmentObject private var settings: SettingsManager
     @State private var chaptersPreview: [Chapter] = []
@@ -52,9 +51,8 @@ struct Chapters: View {
                 .frame(maxHeight: .infinity, alignment: .center)
                 .padding(20)
                 .frame(width: min(450, screenSize.width - 34), alignment: .center)
-                .background(colorScheme == .light ? Color(.systemBackground) : Color(.systemGray6))
+                .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
                 .shadow(radius: 0.5)
-                .clipShape(RoundedRectangle(cornerRadius: 10))
             }
         }
         .task {

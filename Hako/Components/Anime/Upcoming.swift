@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct Upcoming: View {
-    @Environment(\.colorScheme) private var colorScheme
     @EnvironmentObject private var settings: SettingsManager
     private let nextEpisode: NextAiringEpisode?
     private let load: () async -> Void
@@ -48,7 +47,7 @@ struct Upcoming: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(.horizontal, 20)
                             .padding(.vertical, 10)
-                            .background(colorScheme == .light ? Color(.systemBackground) : Color(.systemGray6))
+                            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
                             .contentShape(RoundedRectangle(cornerRadius: 10))
                             .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
                             .contextMenu {

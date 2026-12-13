@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct LoadingReviews: View {
-    @Environment(\.colorScheme) private var colorScheme
     private let sentiment: SentimentEnum
 
     init(sentiment: SentimentEnum) {
@@ -25,6 +24,6 @@ struct LoadingReviews: View {
             .padding(17)
         }
         .disabled(true)
-        .background(colorScheme == .light ? Color(.systemGray6) : .black)
+        .background(ImageFrame(id: "", imageUrl: nil, imageSize: .background))
     }
 }

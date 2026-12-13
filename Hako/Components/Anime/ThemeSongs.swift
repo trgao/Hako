@@ -9,7 +9,6 @@ import SwiftUI
 
 struct ThemeSongs: View {
     @Environment(\.screenSize) private var screenSize
-    @Environment(\.colorScheme) private var colorScheme
     @State private var openingPreview: [Theme] = []
     @State private var endingPreview: [Theme] = []
     private let openingThemes: [Theme]?
@@ -32,9 +31,8 @@ struct ThemeSongs: View {
             .padding(20)
             .frame(width: min(450, screenSize.width - 34), alignment: .center)
             .frame(maxHeight: .infinity)
-            .background(colorScheme == .light ? Color(.systemBackground) : Color(.systemGray6))
+            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
             .shadow(radius: 0.5)
-            .clipShape(RoundedRectangle(cornerRadius: 10))
     }
 
     var body: some View {

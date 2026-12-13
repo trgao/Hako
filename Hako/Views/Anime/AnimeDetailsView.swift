@@ -50,9 +50,7 @@ struct AnimeDetailsView: View {
 
     var body: some View {
         ZStack {
-            if controller.loadingState == .error && controller.anime == nil {
-                ErrorView(refresh: controller.refresh)
-            } else if let anime = controller.anime {
+            if let anime = controller.anime {
                 GeometryReader { geometry in
                     ScrollView {
                         VStack {
@@ -171,6 +169,8 @@ struct AnimeDetailsView: View {
                         .bold()
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if controller.loadingState == .error {
+                ErrorView(refresh: controller.refresh)
             }
             if controller.loadingState == .loading && controller.anime == nil {
                 LoadingView()

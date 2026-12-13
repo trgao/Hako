@@ -6,5 +6,5 @@
 //
 
 enum ViewTypeEnum: String {
-    case anime, manga, character, person
+    case anime, manga, character, person, stack
 }

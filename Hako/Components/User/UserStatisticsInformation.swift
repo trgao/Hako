@@ -9,7 +9,6 @@ import SwiftUI
 
 struct UserStatisticsInformation: View {
     @EnvironmentObject private var settings: SettingsManager
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.screenSize) private var screenSize
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     private let userStatistics: UserStatistics?
@@ -42,8 +41,7 @@ struct UserStatisticsInformation: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
-        .background(colorScheme == .light ? Color(.systemBackground) : Color(.systemGray6))
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
         .contentShape(RoundedRectangle(cornerRadius: 10))
         .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
         .contextMenu {
@@ -82,8 +80,7 @@ struct UserStatisticsInformation: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
-        .background(colorScheme == .light ? Color(.systemBackground) : Color(.systemGray6))
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
         .contentShape(RoundedRectangle(cornerRadius: 10))
         .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
         .contextMenu {
@@ -156,8 +153,7 @@ struct UserStatisticsInformation: View {
                 StatisticsStatusRow("Dropped", malAnimeStatistics?.numItemsDropped, .dropped)
                 StatisticsStatusRow("Plan to watch", malAnimeStatistics?.numItemsPlanToWatch, .planToWatch)
             }
-            .background(colorScheme == .light ? Color(.systemBackground) : Color(.systemGray6))
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
         }
         .padding(.vertical, 5)
         .padding(.horizontal, 17)

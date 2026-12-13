@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct AnimeInformation: View {
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     private let anime: Anime
     private let isEmpty: Bool
@@ -58,8 +57,7 @@ struct AnimeInformation: View {
                         ScrollViewRow(title: "Titles", content: "\(titles.joined(separator: ",\n"))")
                     }
                 }
-                .background(colorScheme == .light ? Color(.systemBackground) : Color(.systemGray6))
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
             }
         }
         .padding(.vertical, 5)

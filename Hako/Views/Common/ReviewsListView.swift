@@ -17,13 +17,6 @@ struct ReviewsListView: View {
         self._controller = StateObject(wrappedValue: ReviewsListViewController(id: id, type: type))
     }
 
-    private var nothingFoundView: some View {
-        ContentUnavailableView(
-            "No reviews",
-            systemImage: "text.bubble"
-        )
-    }
-
     var body: some View {
         ZStack {
             if controller.reviews.isEmpty {
@@ -32,7 +25,7 @@ struct ReviewsListView: View {
                 } else if controller.loadingState == .error {
                     ErrorView(refresh: { await controller.refresh() })
                 } else if controller.loadingState == .idle {
-                    nothingFoundView
+                    ContentUnavailableView("No reviews", systemImage: "text.bubble")
                 }
             } else {
                 ScrollView {
@@ -54,7 +47,7 @@ struct ReviewsListView: View {
                             .padding(.vertical, 20)
                     }
                 }
-                .background(colorScheme == .light ? Color(.systemGray6) : .black)
+                .background(ImageFrame(id: "", imageUrl: nil, imageSize: .background))
                 if isRefresh {
                     LoadingView()
                 }

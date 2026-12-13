@@ -271,6 +271,11 @@ struct MainView: View {
             tab = Constants.settingsTab
             settingsRouter.popToRoot()
 
+        case "stacks":
+            tab = Constants.exploreTab
+            exploreRouter.restartWith(Route.screen(.stacks))
+            isSearchPresented = false
+
         case "news":
             tab = Constants.exploreTab
             exploreRouter.restartWith(Route.screen(.news))
@@ -285,7 +290,7 @@ struct MainView: View {
             exploreRouter.restartWith(Route.groupDetail(GroupDetail(id: itemId, name: name, type: type, group: "genres")))
             isSearchPresented = false
 
-        case "anime", "manga", "character", "person":
+        case "anime", "manga", "character", "person", "stack":
             guard let itemId, let viewType = ViewTypeEnum(rawValue: page) else {
                 return
             }
@@ -302,6 +307,7 @@ struct MainView: View {
             tab = Constants.exploreTab
             exploreRouter.restartWith(Route.groupDetail(GroupDetail(id: itemId, name: components.value("name") ?? "", type: page == "producer" ? .anime : .manga, group: "\(page)s")))
             isSearchPresented = false
+
         case "profile":
             guard let user else {
                 return
@@ -429,7 +435,6 @@ struct MainView: View {
             }
             .opacity(isLocked ? 0 : 1)
             .disabled(isLocked)
-            .accessibilityHidden(isLocked)
             if isLocked {
                 VStack {
                     Text("Hako is locked")

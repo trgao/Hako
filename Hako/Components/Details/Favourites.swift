@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct Favourites: View {
-    @Environment(\.colorScheme) private var colorScheme
     private var favorites: Int?
 
     init(favorites: Int?) {
@@ -21,8 +20,7 @@ struct Favourites: View {
                 .labelStyle(.iconTint(.red))
                 .frame(maxWidth: .infinity, alignment: .center)
                 .padding(.vertical, 10)
-                .background(colorScheme == .light ? Color(.systemBackground) : Color(.systemGray6))
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
         }
     }
 }

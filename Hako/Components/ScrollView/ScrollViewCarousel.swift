@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct ScrollViewCarousel<Content: View, Placeholder: View>: View {
-    @Environment(\.colorScheme) private var colorScheme
     private let title: String
     private let count: Int?
     private let item: Route?

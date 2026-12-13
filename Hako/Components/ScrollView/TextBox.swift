@@ -10,7 +10,6 @@ import Translation
 
 struct TextBox: View {
     @Environment(\.screenSize) private var screenSize
-    @Environment(\.colorScheme) private var colorScheme
     @ScaledMetric private var chevronSize = 30
     @State private var isExpanded = false
     @State private var canBeExpanded = false
@@ -79,7 +78,7 @@ struct TextBox: View {
                 }
                 .padding(.horizontal, 20)
                 .padding(.vertical, 10)
-                .background(colorScheme == .light ? Color(.systemBackground) : Color(.systemGray6))
+                .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
                 .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
                 .contextMenu {
                     Button {

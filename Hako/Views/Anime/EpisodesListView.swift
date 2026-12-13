@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct EpisodesListView: View {
-    @Environment(\.colorScheme) private var colorScheme
     @EnvironmentObject private var settings: SettingsManager
     @StateObject private var controller: SimplePaginatedController<Episode>
     @State private var isRefresh = false

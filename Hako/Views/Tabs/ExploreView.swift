@@ -128,11 +128,8 @@ struct ExploreView: View {
     }
 
     private var nothingFoundView: some View {
-        ContentUnavailableView(
-            "No results",
-            systemImage: "magnifyingglass"
-        )
-        .frame(maxWidth: .infinity, minHeight: 200)
+        ContentUnavailableView("No results", systemImage: "magnifyingglass")
+            .frame(maxWidth: .infinity, minHeight: 200)
     }
 
     private var searchView: some View {

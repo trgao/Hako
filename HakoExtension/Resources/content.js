@@ -183,6 +183,15 @@ function convertURL() {
         if (pathArray.length >= 2) {
             window.location.replace(`${base}person?id=${pathArray[1]}`)
         }
+    } else if (path.startsWith("/stacks/search")) {
+        window.location.replace(`${base}stacks`)
+    } else if (path.startsWith("/stacks")) {
+        const pathArray = path.slice(1).split("/")
+        if (pathArray.length >= 2) {
+            window.location.replace(`${base}stack?id=${pathArray[1]}`)
+        } else {
+            window.location.replace(`${base}stacks`)
+        }
     } else if (path.startsWith("/profile")) {
         const pathArray = path.slice(1).split("/")
         if (pathArray.length >= 2) {

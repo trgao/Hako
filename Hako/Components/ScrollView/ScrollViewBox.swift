@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct ScrollViewBox: View {
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.screenSize) private var screenSize
     @EnvironmentObject private var settings: SettingsManager
     @ScaledMetric private var height = 20
@@ -47,8 +46,7 @@ struct ScrollViewBox: View {
         .padding(10)
         .frame(maxWidth: .infinity)
         .frame(height: height + 45)
-        .background(colorScheme == .light ? Color(.systemBackground) : Color(.systemGray6))
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
         .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
         .contextMenu {
             Button {

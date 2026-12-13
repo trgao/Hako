@@ -49,7 +49,6 @@ struct CustomiseExploreView: View {
                                     .foregroundStyle(.tint)
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel("Add \(item)")
                         }
                     }
                 }

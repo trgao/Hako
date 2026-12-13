@@ -67,13 +67,6 @@ struct ScheduleView: View {
         }
     }
 
-    private var nothingFoundView: some View {
-        ContentUnavailableView(
-            "No anime",
-            systemImage: "calendar.badge.clock"
-        )
-    }
-
     private var content: some View {
         ZStack {
             GeometryReader { geometry in
@@ -88,7 +81,7 @@ struct ScheduleView: View {
                     } else if controller.loadingState == .error {
                         ErrorView(refresh: { await controller.refresh() })
                     } else if controller.loadingState == .idle {
-                        nothingFoundView
+                        ContentUnavailableView("No anime", systemImage: "calendar.badge.clock")
                     }
                 } else {
                     ScrollViewReader { proxy in

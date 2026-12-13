@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct ScrollViewLink: View {
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.openURL) private var openURL
     @State private var isPressed = false
     @State private var isLongPress = false
@@ -38,7 +37,6 @@ struct ScrollViewLink: View {
         }) {}
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
-        .background(isPressed || isLongPress ? Color(.systemGray4) : (colorScheme == .light ? Color(.systemBackground) : Color(.systemGray6)))
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .background(isPressed || isLongPress ? Color(.systemGray4) : Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
     }
 }

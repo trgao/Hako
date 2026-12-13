@@ -52,7 +52,7 @@ class TopViewController: ObservableObject {
             loadingState = .idle
         } catch {
             if !Task.isCancelled && !(error is CancellationError) {
-               loadingState = .error
+                loadingState = .error
             }
         }
     }
@@ -74,7 +74,7 @@ class TopViewController: ObservableObject {
             loadingState = .idle
         } catch {
             if !Task.isCancelled && !(error is CancellationError) {
-               loadingState = .error
+                loadingState = .error
             }
         }
     }

@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct ReviewItem: View {
-    @Environment(\.colorScheme) private var colorScheme
     @State private var isSpoilerRevealed = false
     private let item: Review
 
@@ -71,9 +70,8 @@ struct ReviewItem: View {
             }
             .frame(maxHeight: .infinity, alignment: .top)
             .padding(20)
-            .background(colorScheme == .light ? Color(.systemBackground) : Color(.systemGray6))
+            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
             .shadow(radius: 0.5)
-            .clipShape(RoundedRectangle(cornerRadius: 10))
         }
         .buttonStyle(.plain)
     }

@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct ScrollViewListItem: View {
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(Router.self) private var router
     @State private var isPressed = false
     private let id: String
@@ -60,8 +59,7 @@ struct ScrollViewListItem: View {
         }) {}
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
-        .background(isPressed ? Color(.systemGray4) : (colorScheme == .dark ? Color(.systemGray6) : Color(.systemBackground)))
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .background(isPressed ? Color(.systemGray4) : Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
         .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 10))
         .contextMenu {
             ShareLink(item: URL(string: url)!) {

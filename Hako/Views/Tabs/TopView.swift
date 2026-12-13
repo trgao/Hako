@@ -78,13 +78,6 @@ struct TopView: View {
             .bold()
     }
 
-    private var nothingFoundView: some View {
-        ContentUnavailableView(
-            "No \(controller.type.rawValue)",
-            systemImage: "medal"
-        )
-    }
-
     private var content: some View {
         ZStack {
             if controller.type == .anime {
@@ -98,7 +91,7 @@ struct TopView: View {
                         } else if controller.loadingState == .error {
                             ErrorView(refresh: { await controller.refresh() })
                         } else if controller.loadingState == .idle {
-                            nothingFoundView
+                            ContentUnavailableView("No anime", systemImage: "medal")
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -136,7 +129,7 @@ struct TopView: View {
                         } else if controller.loadingState == .error {
                             ErrorView(refresh: { await controller.refresh() })
                         } else if controller.loadingState == .idle {
-                            nothingFoundView
+                            ContentUnavailableView("No manga", systemImage: "medal")
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)

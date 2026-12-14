@@ -9,6 +9,8 @@ import SwiftUI
 
 struct CustomiseExploreView: View {
     @EnvironmentObject private var settings: SettingsManager
+    @State private var editMode: EditMode = .inactive
+
     private var availableItems: [String] {
         Constants.exploreItems.filter { !settings.exploreItems.contains($0) }
     }
@@ -30,7 +32,9 @@ struct CustomiseExploreView: View {
                     )
                 }
                 .onDelete { offsets in
-                    settings.exploreItems.remove(atOffsets: offsets)
+                    withAnimation {
+                        settings.exploreItems.remove(atOffsets: offsets)
+                    }
                 }
             }
 
@@ -43,10 +47,11 @@ struct CustomiseExploreView: View {
                             Label(item.capitalized, systemImage: Constants.exploreItemIcons[item] ?? "")
                             Spacer()
                             Button {
-                                settings.exploreItems.append(item)
+                                withAnimation {
+                                    settings.exploreItems.append(item)
+                                }
                             } label: {
-                                Image(systemName: "plus.circle")
-                                    .foregroundStyle(.tint)
+                                Image(systemName: "plus").foregroundStyle(.tint)
                             }
                             .buttonStyle(.plain)
                         }
@@ -54,11 +59,17 @@ struct CustomiseExploreView: View {
                 }
             }
         }
-        .id(settings.exploreItems.count)
         .navigationTitle("Customise explore items")
         .navigationBarTitleDisplayMode(.inline)
+        .environment(\.editMode, $editMode)
         .toolbar {
-            EditButton()
+            Button {
+                withAnimation {
+                    editMode = editMode == .active ? .inactive : .active
+                }
+            } label: {
+                Image(systemName: editMode == .active ? "checkmark" : "square.and.pencil")
+            }
         }
     }
 }

@@ -106,6 +106,11 @@ struct GeneralView: View {
             } footer: {
                 Text("This is the default sort for anime or manga grid view for genres, studios or magazines")
             }
+            Section("Stacks") {
+                let stackSorts = Constants.stackSorts.map { $0.toString() }
+                PickerRow(title: "Default anime sort", selection: $settings.defaultAnimeStackSort, labels: stackSorts)
+                PickerRow(title: "Default manga sort", selection: $settings.defaultMangaStackSort, labels: stackSorts)
+            }
             if networker.isSignedIn {
                 Section("Edit") {
                     Toggle(isOn: $settings.autofillStartDate) {

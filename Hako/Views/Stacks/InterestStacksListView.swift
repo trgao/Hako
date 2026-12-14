@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct InterestStacksListView: View {
+    @EnvironmentObject private var settings: SettingsManager
     @StateObject private var controller = InterestStacksListViewController()
     @State private var isInit = false
     @State private var isRefresh = false
@@ -37,7 +38,7 @@ struct InterestStacksListView: View {
                                 nothingFoundView
                             } else {
                                 ForEach(Array(controller.animeItems.enumerated()), id: \.1.id) { index, stack in
-                                    NavigationLink(value: Route.stack(stack.id)) {
+                                    NavigationLink(value: Route.stack(stack)) {
                                         VStack(alignment: .leading) {
                                             VStack(alignment: .leading, spacing: 2) {
                                                 Text(stack.title)
@@ -78,7 +79,7 @@ struct InterestStacksListView: View {
                                 nothingFoundView
                             } else {
                                 ForEach(Array(controller.mangaItems.enumerated()), id: \.1.id) { index, stack in
-                                    NavigationLink(value: Route.stack(stack.id)) {
+                                    NavigationLink(value: Route.stack(stack)) {
                                         VStack(alignment: .leading, spacing: 10) {
                                             VStack(alignment: .leading, spacing: 2) {
                                                 Text(stack.title)
@@ -182,11 +183,15 @@ struct InterestStacksListView: View {
             }
         }
         .task(id: isRefresh) {
-            isInit = true
+            if !isInit {
+                controller.animeSort = settings.getAnimeStackSort()
+                controller.mangaSort = settings.getMangaStackSort()
+            }
             if controller.isItemsEmpty() || isRefresh {
                 await controller.refresh()
                 isRefresh = false
             }
+            isInit = true
         }
     }
 }

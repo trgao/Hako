@@ -41,6 +41,9 @@ class SettingsManager: ObservableObject {
 
     @AppStorage("defaultGroupSort") var defaultGroupSort = 1
 
+    @AppStorage("defaultAnimeStackSort") var defaultAnimeStackSort = 0
+    @AppStorage("defaultMangaStackSort") var defaultMangaStackSort = 0
+
     @AppStorage("autofillStartDate") var autofillStartDate = true
     @AppStorage("autofillEndDate") var autofillEndDate = true
 
@@ -141,6 +144,14 @@ class SettingsManager: ObservableObject {
 
     func getGroupSort() -> SortEnum {
         pick(Constants.groupSorts, defaultGroupSort)
+    }
+
+    func getAnimeStackSort() -> SortEnum {
+        pick(Constants.stackSorts, defaultAnimeStackSort)
+    }
+
+    func getMangaStackSort() -> SortEnum {
+        pick(Constants.stackSorts, defaultMangaStackSort)
     }
 
     func getLineLimit() -> Int? {

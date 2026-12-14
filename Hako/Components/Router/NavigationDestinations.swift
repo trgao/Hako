@@ -56,7 +56,7 @@ struct NavigationDestinationsViewModifier: ViewModifier {
                     PersonDetailsView(id: item.id, name: item.name, imageUrl: item.images?.jpg?.imageUrl)
 
                 case .stack(let item):
-                    InterestStackDetailsView(id: item)
+                    InterestStackDetailsView(stack: item)
 
                 case .characterList(let item):
                     if let item {

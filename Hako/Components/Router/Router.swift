@@ -81,7 +81,7 @@ enum Route: Hashable {
     case manga(Manga)
     case character(Character)
     case person(Person)
-    case stack(Int)
+    case stack(InterestStack)
     case characterList([ListCharacter]?)
     case staffList([Staff]?)
     case relatedList(RelatedList)

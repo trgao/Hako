@@ -37,7 +37,7 @@ struct InterestStackEntryItem: View {
         VStack(alignment: .leading, spacing: 10) {
             NavigationLink(value: route) {
                 HStack(alignment: .center, spacing: 10) {
-                    ImageFrame(id: "\(type)\(entry.id)", imageUrl: entry.images?.jpg?.imageUrl, imageSize: .small).padding(.trailing, 10)
+                    ImageFrame(id: "\(type)\(entry.id)", imageUrl: entry.images?.jpg?.largeImageUrl, imageSize: .small).padding(.trailing, 10)
                     VStack(alignment: .leading) {
                         Text(entry.title)
                             .font(.headline)

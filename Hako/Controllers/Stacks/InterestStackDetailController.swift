@@ -7,8 +7,8 @@
 
 import Foundation
 
- @MainActor
- class InterestStackDetailController: ObservableObject {
+@MainActor
+class InterestStackDetailController: ObservableObject {
     @Published var stack: InterestStack?
     @Published var loadingState: LoadingEnum = .loading
     private let id: Int
@@ -16,6 +16,14 @@ import Foundation
 
     init(id: Int) {
         self.id = id
+        Task {
+            await refresh()
+        }
+    }
+
+    init(stack: InterestStack) {
+        self.id = stack.id
+        self.stack = stack
         Task {
             await refresh()
         }
@@ -30,4 +38,4 @@ import Foundation
             loadingState = .error
         }
     }
- }
+}

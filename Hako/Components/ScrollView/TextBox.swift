@@ -13,10 +13,10 @@ struct TextBox: View {
     @State private var isExpanded = false
     @State private var canBeExpanded = false
     @State private var revealed: Set<Int> = []
-    private let title: String
+    private let title: String?
     private let text: String?
 
-    init(title: String, text: String?) {
+    init(title: String? = nil, text: String?) {
         self.title = title
         self.text = text
     }
@@ -48,7 +48,6 @@ struct TextBox: View {
                                 }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(5)
                         .lineSpacing(2)
                         .textSelection(.enabled)
                     if canBeExpanded {
@@ -75,7 +74,7 @@ struct TextBox: View {
                     }
                 }
                 .padding(.horizontal, 20)
-                .padding(.vertical, 10)
+                .padding(.vertical, 15)
                 .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
             }
         }
@@ -83,6 +82,7 @@ struct TextBox: View {
 }
 
 struct TextWithSpoilers: View {
+    @Environment(\.openURL) private var openURL
     @Binding private var revealed: Set<Int>
     private let segments: [Segment]
 
@@ -127,7 +127,8 @@ struct TextWithSpoilers: View {
         segments.reduce(Text("")) { $0 + render($1) }
             .environment(\.openURL, OpenURLAction { url in
                 guard url.scheme == "hako", url.host == "openspoiler", let id = url.port else {
-                    return .systemAction
+                    openURL(url)
+                    return .handled
                 }
                 if revealed.contains(id) {
                     revealed.remove(id)

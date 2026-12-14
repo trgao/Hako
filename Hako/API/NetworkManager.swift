@@ -234,7 +234,7 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
             throw NetworkError.badResponse
         }
 
-        guard httpResponse.statusCode != 403 else {
+        guard httpResponse.statusCode != 401 else {
             signOut()
             throw NetworkError.invalidRefreshToken
         }

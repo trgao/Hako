@@ -52,7 +52,7 @@ struct UserProfileView: View {
                         UserStatisticsInformation(userStatistics: controller.userStatistics, loadingState: controller.loadingState)
                         UserFavouritesInformation(anime: controller.anime, manga: controller.manga, characters: controller.characters, people: controller.people, loadingState: controller.favouritesLoadingState, load: controller.loadFavourites)
                     }
-                    .padding(.bottom, 20)
+                    .padding(.bottom, 10)
                 }
                 .refreshable {
                     isRefresh = true

@@ -52,7 +52,7 @@ struct RecentlyViewedItems: View {
                             isEditing.toggle()
                         }
                     } label: {
-                        Image(systemName: isEditing ? "checkmark" : "pencil")
+                        Image(systemName: isEditing ? "checkmark" : "pencil").font(.system(size: 20))
                     }
                 }
             }

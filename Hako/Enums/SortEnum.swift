@@ -41,9 +41,9 @@ enum SortEnum: String {
         case .animeTitle, .mangaTitle, .title: return "By title"
         case .animeStartDate, .mangaStartDate, .startDate: return "By start date"
         case .noOfUsers, .members: return "By members"
-        case .createdAt: return "By creation date"
-        case .restackCount: return "By restack count"
-        case .entryCount: return "By entry count"
+        case .createdAt: return "By created at"
+        case .restackCount: return "By restacks"
+        case .entryCount: return "By entries"
         }
     }
 

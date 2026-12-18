@@ -15,15 +15,15 @@ struct Related: Codable, Hashable {
 struct RelatedEntry: Codable, Identifiable, Hashable {
     var id: Int { malId }
     let malId: Int
-    let name: String?
+    let name: String
     let type: TypeEnum?
+    let images: Images?
 }
 
 struct RelatedItem: Codable, Identifiable, Hashable {
     var id: Int { malId }
     let malId: Int
     let type: TypeEnum?
-    let title: String?
     let relation: String?
     var anime: Anime?
     var manga: Manga?

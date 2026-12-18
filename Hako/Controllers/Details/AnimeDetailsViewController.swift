@@ -78,7 +78,7 @@ class AnimeDetailsViewController: ObservableObject {
                 self.anime = anime
                 var prequels: [RelatedItem] = [], sequels: [RelatedItem] = [], others: [RelatedItem] = []
                 anime.relatedAnime?.forEach {
-                    let item = RelatedItem(malId: $0.id, type: .anime, title: $0.node.title, relation: $0.relationTypeFormatted, anime: $0.node)
+                    let item = RelatedItem(malId: $0.id, type: .anime, relation: $0.relationTypeFormatted, anime: $0.node)
                     if item.relation == "Prequel" {
                         prequels.append(item)
                     } else if item.relation == "Sequel" {
@@ -170,7 +170,7 @@ class AnimeDetailsViewController: ObservableObject {
         relatedLoadingState = .loading
         do {
             relatedManga = try await networker.getAnimeRelations(id: id)
-                .flatMap { category in category.entry.map { RelatedItem(malId: $0.malId, type: $0.type, title: $0.name, relation: category.relation?.lowercased().initialCapitalise(), anime: nil, manga: nil) } }
+                .flatMap { category in category.entry.map { RelatedItem(malId: $0.malId, type: $0.type, relation: category.relation?.lowercased().initialCapitalise(), anime: nil, manga: Manga(id: $0.malId, title: $0.name, imageUrl: $0.images?.jpg?.largeImageUrl)) } }
                 .filter { $0.type == .manga }
             relatedLoadingState = .idle
             if let items = relatedManga {

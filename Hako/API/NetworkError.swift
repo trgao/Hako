@@ -19,16 +19,16 @@ enum NetworkError: Error {
 
     var description: String {
         switch self {
-        case .badResponse: return "Bad http response"
-        case .notFound: return "Request failed 404"
-        case let .badStatusCode(statusCode): return "Request failed \(statusCode)"
-        case .badData: return "Data is not of correct type"
-        case .invalidURL: return "Invalid url"
-        case .invalidRefreshToken: return "Refresh token is no longer valid"
-        case .outOfRetries: return "Retried same api call too many times"
-        case .jsonParseFailure: return "Error parsing json"
-        case .cancelledLogin: return "User cancelled login"
-        case let .unknownError(error): return "Unknown error occurred: \(error.localizedDescription)"
+        case .badResponse: "Bad http response"
+        case .notFound: "Request failed 404"
+        case let .badStatusCode(statusCode): "Request failed \(statusCode)"
+        case .badData: "Data is not of correct type"
+        case .invalidURL: "Invalid url"
+        case .invalidRefreshToken: "Refresh token is no longer valid"
+        case .outOfRetries: "Retried same api call too many times"
+        case .jsonParseFailure: "Error parsing json"
+        case .cancelledLogin: "User cancelled login"
+        case let .unknownError(error): "Unknown error occurred: \(error.localizedDescription)"
         }
     }
 }

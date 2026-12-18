@@ -92,7 +92,7 @@ struct AnimeListItem: View {
                             ProgressView(value: watchProgress)
                                 .tint(listStatus?.status?.toColour())
                             Label("\(numEpisodesWatched) / \(numEpisodes)", systemImage: "video.fill")
-                                .foregroundStyle(Color(.systemGray))
+                                .foregroundStyle(.secondary)
                                 .labelStyle(.reducedSpace)
                                 .font(.caption)
                         }

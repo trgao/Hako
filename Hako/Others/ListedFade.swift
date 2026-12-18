@@ -28,15 +28,15 @@ struct ListedFade: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .opacity(showFade ? 0.35 : 1)
+            .opacity(showFade ? 0.4 : 1)
             // Overlay comes after opacity so the badge stays fully opaque
             .overlay(alignment: .topTrailing) {
                 if let status, show {
                     Label(status.toString(), systemImage: status.toIcon())
-                        .labelStyle(.iconTint(status.toColour()))
                         .font(.caption)
                         .padding(5)
-                        .background(.black.opacity(0.6), in: Capsule())
+                        .foregroundStyle(status.toColour().contrastingTextColor)
+                        .background(status.toColour(), in: Capsule())
                         .padding(5)
                 }
             }

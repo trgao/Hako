@@ -35,7 +35,7 @@ struct CharacterListItem: View {
                         .bold()
                     if let subtitle {
                         Text(subtitle)
-                            .foregroundStyle(Color(.systemGray))
+                            .foregroundStyle(.secondary)
                             .font(.footnote)
                     }
                 }

@@ -17,22 +17,22 @@ struct ImageFrame: View {
     private let networker = NetworkManager.shared
     private var width: CGFloat {
         switch imageSize {
-        case .reviewUser: return 30
-        case .small: return 75
-        case .medium: return 100
-        case .large: return 150
-        case .episode: return 142
-        case .background: return 100000
+        case .reviewUser: 30
+        case .small: 75
+        case .medium: 100
+        case .large: 150
+        case .episode: 142
+        case .background: 100000
         }
     }
     private var height: CGFloat {
         switch imageSize {
-        case .reviewUser: return 30
-        case .small: return 106
-        case .medium: return 142
-        case .large: return 213
-        case .episode: return 100
-        case .background: return 100000
+        case .reviewUser: 30
+        case .small: 106
+        case .medium: 142
+        case .large: 213
+        case .episode: 100
+        case .background: 100000
         }
     }
 

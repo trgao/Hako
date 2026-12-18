@@ -46,7 +46,7 @@ struct RelatedGridView: View {
                     .padding(.vertical, 10)
                     .padding(.horizontal, 20)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .foregroundStyle(Color(.systemGray))
+                    .foregroundStyle(.secondary)
                     .bold()
             }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150 * screenRatio), spacing: 5, alignment: .top)]) {

@@ -32,10 +32,10 @@ struct ScrollViewListItem: View {
             HStack {
                 VStack(alignment: .leading) {
                     Text(title ?? "")
-                        .foregroundStyle(Color.primary)
+                        .foregroundStyle(.primary)
                         .multilineTextAlignment(.leading)
                     Text(subtitle ?? "")
-                        .foregroundStyle(Color(.systemGray))
+                        .foregroundStyle(.secondary)
                         .font(.footnote)
                 }
                 Spacer()

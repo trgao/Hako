@@ -110,12 +110,11 @@ struct MangaListItem: View {
                                 .tint(listStatus?.status?.toColour())
                             HStack {
                                 Label("\(numVolumesRead) / \(numVolumes)", systemImage: "book.closed.fill")
-                                    .foregroundStyle(Color(.systemGray))
                                     .labelStyle(.reducedSpace)
                                 Label("\(numChaptersRead) / \(numChapters)", systemImage: "book.pages.fill")
-                                    .foregroundStyle(Color(.systemGray))
                                     .labelStyle(.reducedSpace)
                             }
+                            .foregroundStyle(.secondary)
                             .font(.footnote)
                         }
                         .padding(.top, 5)

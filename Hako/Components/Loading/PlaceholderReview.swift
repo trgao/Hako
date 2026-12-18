@@ -15,9 +15,9 @@ struct PlaceholderReview: View {
     private let sentiment: SentimentEnum
     private var tag: String {
         switch sentiment {
-        case .mixed_feelings: return "Mixed Feelings"
-        case .not_recommended: return "Not Recommended"
-        default: return "Recommended"
+        case .mixed_feelings: "Mixed Feelings"
+        case .not_recommended: "Not Recommended"
+        default: "Recommended"
         }
     }
 

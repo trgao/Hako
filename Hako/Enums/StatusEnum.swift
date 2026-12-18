@@ -27,50 +27,49 @@ enum StatusEnum: String, Codable {
 
     func toParameter() -> String {
         switch self {
-        case .watching: return "watching"
-        case .completed: return "completed"
-        case .onHold: return "on_hold"
-        case .dropped: return "dropped"
-        case .planToWatch: return "plan_to_watch"
-        case .reading: return "reading"
-        case .planToRead: return "plan_to_read"
-        default: return ""
+        case .watching: "watching"
+        case .completed: "completed"
+        case .onHold: "on_hold"
+        case .dropped: "dropped"
+        case .planToWatch: "plan_to_watch"
+        case .reading: "reading"
+        case .planToRead: "plan_to_read"
+        default: ""
         }
     }
 
     func toString() -> String {
         switch self {
-        case .none: return "All"
-        case .watching: return "Watching"
-        case .completed: return "Completed"
-        case .onHold: return "On hold"
-        case .dropped: return "Dropped"
-        case .planToWatch: return "Plan to watch"
-        case .reading: return "Reading"
-        case .planToRead: return "Plan to read"
+        case .none: "All"
+        case .watching: "Watching"
+        case .completed: "Completed"
+        case .onHold: "On hold"
+        case .dropped: "Dropped"
+        case .planToWatch: "Plan to watch"
+        case .reading: "Reading"
+        case .planToRead: "Plan to read"
         }
     }
 
     func toColour() -> Color {
         switch self {
-        case .watching: return Color(.systemGreen)
-        case .completed: return Color(.systemBlue)
-        case .onHold: return Color(.systemYellow)
-        case .dropped: return Color(.systemRed)
-        case .reading: return Color(.systemGreen)
-        default: return .primary
+        case .watching, .reading: .green
+        case .completed: .blue
+        case .onHold: .yellow
+        case .dropped: .red
+        default: .primary
         }
     }
 
     func toIcon() -> String {
         switch self {
-        case .none: return "circle.circle"
-        case .watching: return "play.circle"
-        case .completed: return "checkmark.circle"
-        case .onHold: return "pause.circle"
-        case .dropped: return "minus.circle"
-        case .planToWatch, .planToRead: return "plus.circle.dashed"
-        case .reading: return "book.circle"
+        case .none: "circle.circle"
+        case .watching: "play.circle"
+        case .completed: "checkmark.circle"
+        case .onHold: "pause.circle"
+        case .dropped: "minus.circle"
+        case .planToWatch, .planToRead: "plus.circle.dashed"
+        case .reading: "book.circle"
         }
     }
 }

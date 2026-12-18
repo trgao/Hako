@@ -27,13 +27,6 @@ struct TagItem: View {
         }
     }
 
-    private var textColor: Color {
-        switch background {
-        case .green, .teal, .orange, .yellow, .mint, .cyan: .black
-        default: .white
-        }
-    }
-
     var body: some View {
         Group {
             if let systemImage {
@@ -43,7 +36,7 @@ struct TagItem: View {
             }
         }
         .font(.footnote)
-        .foregroundStyle(textColor)
+        .foregroundStyle(background.contrastingTextColor)
         .padding(.horizontal, 10)
         .padding(.vertical, 7)
         .background(background, in: .rect(cornerRadius: 10))

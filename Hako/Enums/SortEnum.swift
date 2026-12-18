@@ -12,20 +12,20 @@ enum SortEnum: String {
 
     func toParameter() -> String {
         switch self {
-        case .listScore: return "list_score"
-        case .listUpdatedAt: return "list_updated_at"
-        case .animeTitle: return "anime_title"
-        case .animeStartDate: return "anime_start_date"
-        case .mangaTitle: return "manga_title"
-        case .mangaStartDate: return "manga_start_date"
-        case .score: return "score"
-        case .members: return "members"
-        case .title: return "title"
-        case .startDate: return "start_date"
-        case .createdAt: return "created_at"
-        case .restackCount: return "restack_count"
-        case .entryCount: return "entry_count"
-        default: return ""
+        case .listScore: "list_score"
+        case .listUpdatedAt: "list_updated_at"
+        case .animeTitle: "anime_title"
+        case .animeStartDate: "anime_start_date"
+        case .mangaTitle: "manga_title"
+        case .mangaStartDate: "manga_start_date"
+        case .score: "score"
+        case .members: "members"
+        case .title: "title"
+        case .startDate: "start_date"
+        case .createdAt: "created_at"
+        case .restackCount: "restack_count"
+        case .entryCount: "entry_count"
+        default: ""
         }
     }
 
@@ -35,26 +35,26 @@ enum SortEnum: String {
 
     func toString() -> String {
         switch self {
-        case .listScore: return "By user score"
-        case .mean, .score: return "By score"
-        case .listUpdatedAt: return "By last update"
-        case .animeTitle, .mangaTitle, .title: return "By title"
-        case .animeStartDate, .mangaStartDate, .startDate: return "By start date"
-        case .noOfUsers, .members: return "By members"
-        case .createdAt: return "By created at"
-        case .restackCount: return "By restacks"
-        case .entryCount: return "By entries"
+        case .listScore: "By user score"
+        case .mean, .score: "By score"
+        case .listUpdatedAt: "By last update"
+        case .animeTitle, .mangaTitle, .title: "By title"
+        case .animeStartDate, .mangaStartDate, .startDate: "By start date"
+        case .noOfUsers, .members: "By members"
+        case .createdAt: "By created at"
+        case .restackCount: "By restacks"
+        case .entryCount: "By entries"
         }
     }
 
     func toIcon() -> String {
         switch self {
-        case .listScore, .mean, .score: return "star"
-        case .listUpdatedAt: return "arrow.trianglehead.clockwise.rotate.90"
-        case .animeTitle, .mangaTitle, .title: return "character"
-        case .animeStartDate, .mangaStartDate, .startDate, .createdAt: return "calendar"
-        case .noOfUsers, .members: return "person.2"
-        case .restackCount, .entryCount: return "number.sign"
+        case .listScore, .mean, .score: "star"
+        case .listUpdatedAt: "arrow.trianglehead.clockwise.rotate.90"
+        case .animeTitle, .mangaTitle, .title: "character"
+        case .animeStartDate, .mangaStartDate, .startDate, .createdAt: "calendar"
+        case .noOfUsers, .members: "person.2"
+        case .restackCount, .entryCount: "number.sign"
         }
     }
 }

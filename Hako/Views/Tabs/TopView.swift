@@ -65,7 +65,7 @@ struct TopView: View {
             .padding(.vertical, 10)
             .padding(.horizontal, 20)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .foregroundStyle(Color(.systemGray))
+            .foregroundStyle(.secondary)
             .bold()
     }
 
@@ -74,7 +74,7 @@ struct TopView: View {
             .padding(.vertical, 10)
             .padding(.horizontal, 20)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .foregroundStyle(Color(.systemGray))
+            .foregroundStyle(.secondary)
             .bold()
     }
 

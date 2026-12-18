@@ -12,25 +12,25 @@ enum RankingEnum: String {
 
     func toString() -> String {
         switch self {
-        case .bypopularity: return "Popularity"
-        case .favorite: return "Favourites"
-        case .lightnovels: return "Light novels"
-        case .all: return "All"
-        default: return self.rawValue.formatMediaType()
+        case .bypopularity: "Popularity"
+        case .favorite: "Favourites"
+        case .lightnovels: "Light novels"
+        case .all: "All"
+        default: self.rawValue.formatMediaType()
         }
     }
 
     func toIcon() -> String {
         switch self {
-        case .all: return "star"
-        case .tv, .ova: return "tv"
-        case .movie: return "movieclapper"
-        case .special: return "sparkles.tv"
-        case .manga, .manhwa, .manhua: return "book"
-        case .lightnovels, .novels: return "book.closed"
-        case .oneshots: return "book.pages"
-        case .bypopularity: return "popcorn"
-        case .favorite: return "heart"
+        case .all: "star"
+        case .tv, .ova: "tv"
+        case .movie: "movieclapper"
+        case .special: "sparkles.tv"
+        case .manga, .manhwa, .manhua: "book"
+        case .lightnovels, .novels: "book.closed"
+        case .oneshots: "book.pages"
+        case .bypopularity: "popcorn"
+        case .favorite: "heart"
         }
     }
 }

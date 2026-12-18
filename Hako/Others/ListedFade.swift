@@ -33,8 +33,8 @@ struct ListedFade: ViewModifier {
             .overlay(alignment: .topTrailing) {
                 if let status, show {
                     Label(status.toString(), systemImage: status.toIcon())
+                        .labelStyle(.iconTint(status.toColour()))
                         .font(.caption)
-                        .foregroundStyle(.white)
                         .padding(5)
                         .background(.black.opacity(0.6), in: Capsule())
                         .padding(5)

@@ -43,34 +43,23 @@ struct AnimeProgress: View {
             VStack {
                 if isLoading {
                     HStack {
-                        Text("Placeholder")
-                            .bold()
+                        Text("Placeholder").bold()
                         Spacer()
                         Text("0 / 0")
                     }
                     .skeleton()
-                    ProgressView(value: 0)
-                        .skeleton()
-                } else if let status = listStatus?.status {
+                    ProgressView(value: 0).skeleton()
+                } else {
+                    let status = listStatus?.status
                     HStack {
-                        Text(status.toString())
-                            .foregroundStyle(status.toColour())
+                        Text(status?.toString() ?? "Not added")
+                            .foregroundStyle(status?.toColour() ?? .primary)
                             .bold()
                         Spacer()
                         Label("\(numEpisodesWatched) / \(numEpisodes)", systemImage: "video.fill")
                             .labelStyle(.reducedSpace)
                     }
-                    ProgressView(value: watchProgress)
-                        .tint(status.toColour())
-                } else {
-                    HStack {
-                        Text("Not added")
-                            .bold()
-                        Spacer()
-                        Label("0 / \(numEpisodes)", systemImage: "video.fill")
-                            .labelStyle(.reducedSpace)
-                    }
-                    ProgressView(value: 0)
+                    ProgressView(value: watchProgress).tint(status?.toColour())
                 }
             }
             .padding(.vertical, 15)

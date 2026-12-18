@@ -41,6 +41,7 @@ struct MangaGridItem: View {
         NavigationLink(value: Route.mangaZoom(ZoomTransitionItem(content: manga, namespaceId: namespace))) {
             VStack {
                 ImageFrame(id: "manga\(id)", imageUrl: imageUrl, imageSize: .large)
+                    .listedFade(show: showFade, id: id, type: .manga)
                     .overlay {
                         if let subtitle {
                             Text(subtitle)
@@ -56,7 +57,6 @@ struct MangaGridItem: View {
                                 .clipShape(.rect(cornerRadius: 10))
                         }
                     }
-                    .listedFade(show: showFade, id: id, type: .manga)
                     .contentShape(.rect(cornerRadius: 10))
                     .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
                     .contextMenu {

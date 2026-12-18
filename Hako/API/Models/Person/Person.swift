@@ -18,6 +18,7 @@ struct Person: Codable, Identifiable, Hashable {
     let anime: [AnimePosition]?
     let manga: [MangaPosition]?
     let voices: [AnimeVoice]?
+    var isPartial: Bool?
 
     init(id: Int, name: String?, imageUrl: String?) {
         self.malId = id
@@ -29,10 +30,11 @@ struct Person: Codable, Identifiable, Hashable {
         self.anime = nil
         self.manga = nil
         self.voices = nil
+        self.isPartial = true
     }
 
-    // Used to check if the model has been loaded from API or just used information from previous page, might need better way of checking this
+    // Used to check if the model has been loaded from API or just used information from previous page
     func isEmpty() -> Bool {
-        return birthday == nil && about == nil && favorites == nil && anime == nil && manga == nil && voices == nil
+        return isPartial == true
     }
 }

@@ -36,6 +36,7 @@ struct Anime: Codable, Identifiable, Hashable {
     let recommendations: [MALListAnime]?
     let relatedAnime: [RelatedAnime]?
     let numListUsers: Int?
+    var isPartial: Bool?
 
     init(id: Int, title: String, enTitle: String? = nil, jaTitle: String? = nil, imageUrl: String?) {
         self.id = id
@@ -66,6 +67,7 @@ struct Anime: Codable, Identifiable, Hashable {
         self.recommendations = nil
         self.relatedAnime = nil
         self.numListUsers = nil
+        self.isPartial = true
     }
 
     init(item: ThirdPartyListItem) {
@@ -99,8 +101,8 @@ struct Anime: Codable, Identifiable, Hashable {
         self.numListUsers = item.members
     }
 
-    // Used to check if the model has been loaded from API or just used information from previous page, might need better way of checking this
+    // Used to check if the model has been loaded from API or just used information from previous page
     func isEmpty() -> Bool {
-        return pictures == nil && startDate == nil && endDate == nil && synopsis == nil && mean == nil && rank == nil && popularity == nil && mediaType == nil && status == nil && genres == nil && myListStatus == nil && numEpisodes == nil && startSeason == nil && broadcast == nil && source == nil && averageEpisodeDuration == nil && rating == nil && studios == nil && openingThemes == nil && endingThemes == nil && videos == nil && recommendations == nil && relatedAnime == nil && numListUsers == nil
+        return isPartial == true
     }
 }

@@ -1,17 +1,8 @@
-//
-//  RelatedGridView.swift
-//  Hako
-//
-//  Created by Gao Tianrun on 21/3/26.
-//
-
 import SwiftUI
 
 struct RelatedGridView: View {
     @Environment(\.screenRatio) private var screenRatio
     @State private var type: String?
-    @State private var filteredAnime: [RelatedItem] = []
-    @State private var filteredManga: [RelatedItem] = []
     private let itemType: TypeEnum
     private let relatedAnime: [RelatedItem]?
     private let relatedManga: [RelatedItem]?
@@ -21,22 +12,22 @@ struct RelatedGridView: View {
         self.itemType = .anime
         self.relatedAnime = relatedAnime
         self.relatedManga = nil
-        relatedAnime?.forEach {
-            if let type = $0.relation {
-                types.insert(type)
-            }
-        }
+        types = Set(relatedAnime?.compactMap(\.relation) ?? [])
     }
 
     init(relatedManga: [RelatedItem]?) {
         self.itemType = .manga
         self.relatedAnime = nil
         self.relatedManga = relatedManga
-        relatedManga?.forEach {
-            if let type = $0.relation {
-                types.insert(type)
-            }
-        }
+        types = Set(relatedManga?.compactMap(\.relation) ?? [])
+    }
+
+    private var filteredAnime: [RelatedItem] {
+        relatedAnime?.filter { type == nil || $0.relation == type } ?? []
+    }
+
+    private var filteredManga: [RelatedItem] {
+        relatedManga?.filter { type == nil || $0.relation == type } ?? []
     }
 
     var body: some View {
@@ -49,6 +40,7 @@ struct RelatedGridView: View {
                     .foregroundStyle(.secondary)
                     .bold()
             }
+
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150 * screenRatio), spacing: 5, alignment: .top)]) {
                 if relatedAnime != nil {
                     ForEach(filteredAnime) { item in
@@ -77,17 +69,6 @@ struct RelatedGridView: View {
             } label: {
                 Label("Menu", systemImage: "line.3.horizontal.decrease.circle")
                     .labelStyle(.iconOnly)
-            }
-            .onAppear {
-                if let relatedAnime {
-                    filteredAnime = relatedAnime
-                } else if let relatedManga {
-                    filteredManga = relatedManga
-                }
-            }
-            .onChange(of: type) {
-                filteredAnime = relatedAnime?.filter { type == nil || $0.relation == type } ?? []
-                filteredManga = relatedManga?.filter { type == nil || $0.relation == type } ?? []
             }
         }
     }

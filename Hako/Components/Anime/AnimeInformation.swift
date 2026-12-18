@@ -47,10 +47,10 @@ struct AnimeInformation: View {
                         ScrollViewRow(title: "Aired", content: "\(startDate.toString()) to \(anime.endDate?.toString() ?? "?")")
                     }
                     if let studios = anime.studios, !studios.isEmpty {
-                        ScrollViewNavigationLink(title: "Studios", items: studios.map { $0.name }, item: GroupList(items: studios, name: "Studios", type: .anime, group: "producers"))
+                        ScrollViewNavigationLink(title: "Studios", items: studios.map(\.name), item: GroupList(items: studios, name: "Studios", type: .anime, group: "producers"))
                     }
                     if let genres = anime.genres?.filter({ $0.id < 84 }), !genres.isEmpty {
-                        ScrollViewNavigationLink(title: "Genres", items: genres.map { $0.name }, item: GroupList(items: genres, name: "Genres", type: .anime, group: "genres"))
+                        ScrollViewNavigationLink(title: "Genres", items: genres.map(\.name), item: GroupList(items: genres, name: "Genres", type: .anime, group: "genres"))
                     }
                     if let alternativeTitles = anime.alternativeTitles {
                         let titles = [anime.title, alternativeTitles.en, alternativeTitles.ja].compactMap { $0 }.filter { !$0.isEmpty }

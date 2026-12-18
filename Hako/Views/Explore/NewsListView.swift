@@ -36,8 +36,8 @@ struct NewsListView: View {
                         LoadingList()
                     } else {
                         ForEach(news.filter { URL(string: $0.link ?? "") != nil }, id: \.hashValue) { item in
-                            if let link = item.link {
-                                Link(destination: URL(string: link)!) {
+                            if let link = item.link, let url = URL(string: link) {
+                                Link(destination: url) {
                                     HStack {
                                         ImageFrame(id: "news\(item.hashValue)", imageUrl: item.media?.thumbnails?.first?.text, imageSize: Constants.listImageSize)
                                         VStack(alignment: .leading) {
@@ -51,10 +51,14 @@ struct NewsListView: View {
                                                 .padding(.top, 1)
                                         }
                                         .padding(5)
+                                        Spacer()
+                                        Image(systemName: "arrow.up.right")
+                                            .font(.footnote.weight(.semibold))
+                                            .foregroundStyle(Color.secondary)
                                     }
                                     .padding(5)
                                     .contextMenu {
-                                        ShareLink(item: URL(string: link)!) {
+                                        ShareLink(item: url) {
                                             Label("Share", systemImage: "square.and.arrow.up")
                                         }
                                     }

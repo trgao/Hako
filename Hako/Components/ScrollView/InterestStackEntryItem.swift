@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct InterestStackEntryItem: View {
+    @Environment(Router.self) private var router
+    @State private var isPressed = false
     private let type: TypeEnum
     private let entry: InterestStackEntry
 
@@ -34,35 +36,51 @@ struct InterestStackEntryItem: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            NavigationLink(value: route) {
-                HStack(alignment: .center, spacing: 10) {
-                    ImageFrame(id: "\(type)\(entry.id)", imageUrl: entry.images?.jpg?.largeImageUrl, imageSize: .small).padding(.trailing, 10)
-                    VStack(alignment: .leading) {
-                        Text(entry.title)
-                            .font(.headline)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Group {
-                            if let type = entry.type {
-                                Text(type)
-                            }
-                            Text(subtitle)
-                            if let score = entry.authorScore, score > 0 {
-                                Label("\(score) ⭐", systemImage: "person.fill").bold()
-                            }
+        VStack(alignment: .leading) {
+            HStack(alignment: .center, spacing: 10) {
+                ImageFrame(id: "\(type)\(entry.id)", imageUrl: entry.images?.jpg?.largeImageUrl, imageSize: .small).padding(.trailing, 10)
+                VStack(alignment: .leading) {
+                    Text(entry.title)
+                        .font(.headline)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Group {
+                        if let type = entry.type {
+                            Text(type)
                         }
-                        .foregroundStyle(.secondary)
-                        .font(.caption)
+                        Text(subtitle)
+                        if let score = entry.authorScore, score > 0 {
+                            Label("\(score) ⭐", systemImage: "person.fill").bold()
+                        }
                     }
-                    Spacer()
-                    Image(systemName: "chevron.right")
-                        .bold()
-                        .font(.caption)
-                        .foregroundStyle(Color(.systemGray2))
+                    .foregroundStyle(.secondary)
+                    .font(.caption)
                 }
-                .contentShape(.rect(cornerRadius: 10))
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .bold()
+                    .font(.caption)
+                    .foregroundStyle(Color(.systemGray2))
             }
-            .buttonStyle(.plain)
+            .contentShape(.rect(cornerRadius: 10))
+            .onTapGesture {
+                isPressed = true
+                router.push(route)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    isPressed = false
+                }
+            }
+            .onLongPressGesture(minimumDuration: 0.1, pressing: { pressing in
+                isPressed = pressing
+            }) {}
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
+            .background(isPressed ? Color(.systemGray4) : Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
+            .contentShape(.contextMenuPreview, .rect(cornerRadius: 10))
+            .contextMenu {
+                ShareLink(item: URL(string: "https://myanimelist.net/\(type)/\(entry.id)")!) {
+                    Label("Share", systemImage: "square.and.arrow.up")
+                }
+            }
             if let note = entry.note, !note.isEmpty {
                 Text(note)
                     .font(.subheadline)
@@ -71,11 +89,11 @@ struct InterestStackEntryItem: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(Color(.tertiarySystemGroupedBackground), in: .rect(cornerRadius: 10))
                     .textSelection(.enabled)
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 10)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 20)
-        .padding(.vertical, 10)
         .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
     }
 }

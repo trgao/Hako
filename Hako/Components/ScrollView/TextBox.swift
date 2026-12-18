@@ -52,7 +52,9 @@ struct TextBox: View {
                         .textSelection(.enabled)
                     if canBeExpanded {
                         Button {
-                            isExpanded.toggle()
+                            withAnimation {
+                                isExpanded.toggle()
+                            }
                         } label: {
                             Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
                                 .frame(width: chevronSize, height: chevronSize)

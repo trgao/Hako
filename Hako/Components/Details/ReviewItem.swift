@@ -22,18 +22,23 @@ struct ReviewItem: View {
     var body: some View {
         NavigationLink(value: Route.review(item)) {
             VStack(alignment: .leading) {
-                if let username = item.user?.username, let date = item.date {
-                    NavigationLink(value: Route.userList(UserList(username: username))) {
-                        HStack {
-                            ImageFrame(id: "user\(username)", imageUrl: item.user?.images?.jpg?.imageUrl, imageSize: .reviewUser)
-                            Text("\(username) ・ \(date.toString())")
+                HStack {
+                    if let username = item.user?.username {
+                        NavigationLink(value: Route.userList(UserList(username: username))) {
+                            HStack {
+                                ImageFrame(id: "user\(username)", imageUrl: item.user?.images?.jpg?.imageUrl, imageSize: .reviewUser)
+                                Text(username)
+                            }
                         }
                     }
-                    .buttonStyle(.plain)
-                    .font(.caption)
-                    .bold()
-                    .padding(.bottom, 5)
+                    Spacer()
+                    if let date = item.date {
+                        Text(date.toString())
+                    }
                 }
+                .font(.caption)
+                .bold()
+                .padding(.bottom, 5)
                 HStack {
                     if let recommended = item.tags?.filter({ $0 == "Recommended" || $0 == "Not Recommended" || $0 == "Mixed Feelings" }).first {
                         TagItem(text: recommended)

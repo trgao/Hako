@@ -108,12 +108,16 @@ struct MangaListItem: View {
                         VStack(alignment: .leading) {
                             ProgressView(value: settings.mangaReadProgress == 0 ? chaptersReadProgress : volumesReadProgress)
                                 .tint(listStatus?.status?.toColour())
-                            HStack {
-                                Label("\(numVolumesRead) / \(numVolumes)", systemImage: "book.closed.fill")
-                                    .labelStyle(.reducedSpace)
-                                Label("\(numChaptersRead) / \(numChapters)", systemImage: "book.pages.fill")
-                                    .labelStyle(.reducedSpace)
+                            Group {
+                                HStack {
+                                    Label("\(numVolumesRead) / \(numVolumes)", systemImage: "book.closed.fill")
+                                    Label("\(numChaptersRead) / \(numChapters)", systemImage: "book.pages.fill")
+                                }
+                                if listStatus?.isRereading == true {
+                                    Label("Rereading", systemImage: "repeat")
+                                }
                             }
+                            .labelStyle(.reducedSpace)
                             .foregroundStyle(.secondary)
                             .font(.footnote)
                         }

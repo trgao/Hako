@@ -58,6 +58,8 @@ struct AnimeEditView: View {
                                 if let numEpisodes = anime.numEpisodes, numEpisodes > 0, listStatus.numEpisodesWatched != numEpisodes {
                                     listStatus.numEpisodesWatched = numEpisodes
                                 }
+                            } else {
+                                listStatus.isRewatching = false
                             }
                         }
                     PickerRow(title: "Score", selection: $listStatus.score, labels: Constants.scoreLabels)
@@ -68,12 +70,18 @@ struct AnimeEditView: View {
                             }
                             if let numEpisodes = anime.numEpisodes, cur == numEpisodes && numEpisodes > 0 {
                                 listStatus.status = .completed
+                                listStatus.isRewatching = false
                             }
                         }
                 }
                 Section {
                     DatePickerRow(title: "Start date", date: $listStatus.startDate)
                     DatePickerRow(title: "Finish date", date: $listStatus.finishDate)
+                }
+                if listStatus.status == .completed {
+                    Section {
+                        Toggle("Rewatching", isOn: $listStatus.isRewatching)
+                    }
                 }
                 if initialData.updatedAt != nil {
                     Button {

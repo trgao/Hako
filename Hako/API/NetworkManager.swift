@@ -450,7 +450,8 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
             .init(name: "score", value: String(listStatus.score)),
             .init(name: "num_watched_episodes", value: String(listStatus.numEpisodesWatched)),
             .init(name: "start_date", value: listStatus.startDate?.toMALString() ?? ""),
-            .init(name: "finish_date", value: listStatus.finishDate?.toMALString() ?? "")
+            .init(name: "finish_date", value: listStatus.finishDate?.toMALString() ?? ""),
+            .init(name: "is_rewatching", value: "\(listStatus.isRewatching)")
         ]
         let body = components.percentEncodedQuery?.data(using: .utf8)
         let updatedListStatus: MyListStatus = try await sendMALRequest(url: url, method: "PATCH", body: body, "application/x-www-form-urlencoded")
@@ -473,7 +474,8 @@ class NetworkManager: NSObject, ObservableObject, ASWebAuthenticationPresentatio
             .init(name: "num_volumes_read", value: String(listStatus.numVolumesRead)),
             .init(name: "num_chapters_read", value: String(listStatus.numChaptersRead)),
             .init(name: "start_date", value: listStatus.startDate?.toMALString() ?? ""),
-            .init(name: "finish_date", value: listStatus.finishDate?.toMALString() ?? "")
+            .init(name: "finish_date", value: listStatus.finishDate?.toMALString() ?? ""),
+            .init(name: "is_rereading", value: "\(listStatus.isRereading)")
         ]
         let body = components.percentEncodedQuery?.data(using: .utf8)
         let updatedListStatus: MyListStatus = try await sendMALRequest(url: url, method: "PATCH", body: body, "application/x-www-form-urlencoded")

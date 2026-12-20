@@ -91,10 +91,15 @@ struct AnimeListItem: View {
                         VStack(alignment: .leading) {
                             ProgressView(value: watchProgress)
                                 .tint(listStatus?.status?.toColour())
-                            Label("\(numEpisodesWatched) / \(numEpisodes)", systemImage: "video.fill")
-                                .foregroundStyle(.secondary)
-                                .labelStyle(.reducedSpace)
-                                .font(.caption)
+                            Group {
+                                Label("\(numEpisodesWatched) / \(numEpisodes)", systemImage: "video.fill")
+                                if listStatus?.isRewatching == true {
+                                    Label("Rewatching", systemImage: "repeat")
+                                }
+                            }
+                            .foregroundStyle(.secondary)
+                            .labelStyle(.reducedSpace)
+                            .font(.caption)
                         }
                         .padding(.top, 5)
                     }

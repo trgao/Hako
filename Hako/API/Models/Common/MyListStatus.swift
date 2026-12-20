@@ -16,6 +16,8 @@ struct MyListStatus: Codable, Equatable, Hashable {
     var startDate: Date?
     var finishDate: Date?
     var updatedAt: Date?
+    var isRewatching = false
+    var isRereading = false
 
     static let animeDefault = MyListStatus(status: .planToWatch)
     static let mangaDefault = MyListStatus(status: .planToRead)
@@ -30,6 +32,8 @@ struct MyListStatus: Codable, Equatable, Hashable {
         self.startDate = try container.decodeIfPresent(Date.self, forKey: .startDate)
         self.finishDate = try container.decodeIfPresent(Date.self, forKey: .finishDate)
         self.updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt)
+        self.isRewatching = try container.decodeIfPresent(Bool.self, forKey: .isRewatching) ?? false
+        self.isRereading = try container.decodeIfPresent(Bool.self, forKey: .isRereading) ?? false
     }
 
     init(status: StatusEnum) {

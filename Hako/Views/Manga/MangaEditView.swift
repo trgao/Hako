@@ -61,6 +61,8 @@ struct MangaEditView: View {
                                 if let numChapters = manga.numChapters, listStatus.numChaptersRead != numChapters, numChapters > 0 {
                                     listStatus.numChaptersRead = numChapters
                                 }
+                            } else {
+                                listStatus.isRereading = false
                             }
                         }
                     PickerRow(title: "Score", selection: $listStatus.score, labels: Constants.scoreLabels)
@@ -71,6 +73,7 @@ struct MangaEditView: View {
                             }
                             if settings.mangaReadProgress == 1, let numVolumes = manga.numVolumes, cur == numVolumes && numVolumes > 0 {
                                 listStatus.status = .completed
+                                listStatus.isRereading = false
                             }
                         }
                     NumberSelector(title: "Chapters read", num: $listStatus.numChaptersRead, max: manga.numChapters)
@@ -80,12 +83,18 @@ struct MangaEditView: View {
                             }
                             if settings.mangaReadProgress == 0, let numChapters = manga.numChapters, cur == numChapters && numChapters > 0 {
                                 listStatus.status = .completed
+                                listStatus.isRereading = false
                             }
                         }
                 }
                 Section {
                     DatePickerRow(title: "Start date", date: $listStatus.startDate)
                     DatePickerRow(title: "Finish date", date: $listStatus.finishDate)
+                }
+                if listStatus.status == .completed {
+                    Section {
+                        Toggle("Rereading", isOn: $listStatus.isRereading)
+                    }
                 }
                 if initialData.updatedAt != nil {
                     Button {

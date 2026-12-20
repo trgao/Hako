@@ -69,6 +69,7 @@ struct MyListView: View {
                                 listStatus.numEpisodesWatched += 1
                                 if settings.swipeActionAutoComplete && listStatus.numEpisodesWatched == item.node.numEpisodes {
                                     listStatus.status = .completed
+                                    listStatus.isRewatching = false
                                 }
                                 await controller.updateAnime(id: item.id, listStatus: listStatus)
                             }
@@ -128,6 +129,7 @@ struct MyListView: View {
                                         listStatus.numChaptersRead += 1
                                         if settings.swipeActionAutoComplete && listStatus.numChaptersRead == item.node.numChapters {
                                             listStatus.status = .completed
+                                            listStatus.isRereading = false
                                         }
                                         await controller.updateManga(id: item.id, listStatus: listStatus)
                                     }
@@ -141,6 +143,7 @@ struct MyListView: View {
                                     listStatus.numVolumesRead += 1
                                     if settings.swipeActionAutoComplete && listStatus.numVolumesRead == item.node.numVolumes {
                                         listStatus.status = .completed
+                                        listStatus.isRereading = false
                                     }
                                     await controller.updateManga(id: item.id, listStatus: listStatus)
                                 }

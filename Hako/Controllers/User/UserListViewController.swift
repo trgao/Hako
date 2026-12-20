@@ -47,20 +47,40 @@ class UserListViewController: ObservableObject {
         guard user == Constants.user else {
             return true
         }
-        guard let current = networker.getAnimeListStatus(item.id).value?.status else {
+
+        guard let current = networker.getAnimeListStatus(item.id).value else {
             return false
         }
-        return status == .none || current == status
+
+        if status == .none {
+            return true
+        }
+
+        if current.status == .completed && current.isRewatching {
+            return status == .watching
+        }
+
+        return current.status == status
     }
 
     private func isVisible(_ item: MALListManga, in status: StatusEnum) -> Bool {
         guard user == Constants.user else {
             return true
         }
-        guard let current = networker.getMangaListStatus(item.id).value?.status else {
+
+        guard let current = networker.getMangaListStatus(item.id).value else {
             return false
         }
-        return status == .none || current == status
+
+        if status == .none {
+            return true
+        }
+
+        if current.status == .completed && current.isRereading {
+            return status == .reading
+        }
+
+        return current.status == status
     }
 
     // Items for the currently selected status

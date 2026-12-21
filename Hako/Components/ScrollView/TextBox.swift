@@ -49,7 +49,6 @@ struct TextBox: View {
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .lineSpacing(2)
-                        .textSelection(.enabled)
                     if canBeExpanded {
                         Button {
                             withAnimation {
@@ -78,6 +77,7 @@ struct TextBox: View {
                 .padding(.horizontal, 20)
                 .padding(.vertical, 15)
                 .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
+                .textActions(text)
             }
         }
     }

@@ -37,7 +37,7 @@ struct InterestStackEntryItem: View {
 
     var body: some View {
         VStack(alignment: .leading) {
-            HStack(alignment: .center, spacing: 10) {
+            HStack(alignment: .center) {
                 ImageFrame(id: "\(type)\(entry.id)", imageUrl: entry.images?.jpg?.largeImageUrl, imageSize: .small).padding(.trailing, 10)
                 VStack(alignment: .leading) {
                     Text(entry.title)
@@ -88,7 +88,7 @@ struct InterestStackEntryItem: View {
                     .padding(.vertical, 8)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(Color(.tertiarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-                    .textSelection(.enabled)
+                    .textActions(note)
                     .padding(.horizontal, 20)
                     .padding(.bottom, 10)
             }

@@ -115,7 +115,7 @@ struct EpisodeDetailsView: View {
                     .padding(20)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-                    .textSelection(.enabled)
+                    .textActions(synopsis)
             }
             .padding(17)
         }

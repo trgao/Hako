@@ -54,7 +54,7 @@ struct ReviewDetailsView: View {
                         .padding(20)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 10))
-                        .textSelection(.enabled)
+                        .textActions(text)
                 }
             }
             .padding(17)

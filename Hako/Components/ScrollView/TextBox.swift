@@ -51,9 +51,7 @@ struct TextBox: View {
                         .lineSpacing(2)
                     if canBeExpanded {
                         Button {
-                            withAnimation {
-                                isExpanded.toggle()
-                            }
+                            isExpanded.toggle()
                         } label: {
                             Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
                                 .frame(width: chevronSize, height: chevronSize)
@@ -86,56 +84,29 @@ struct TextBox: View {
 struct TextWithSpoilers: View {
     @Environment(\.openURL) private var openURL
     @Binding private var revealed: Set<Int>
-    private let segments: [Segment]
-
-    private enum Segment {
-        case plain(String)
-        case spoiler(id: Int, text: String)
-    }
+    private let text: String
 
     init(_ text: String, revealed: Binding<Set<Int>>) {
-        self.segments = Self.parse(text)
+        self.text = text
         self._revealed = revealed
     }
 
-    // Hidden spoiler content is left out entirely, so VoiceOver can't read it.
-    private func render(_ segment: Segment) -> Text {
-        switch segment {
-        case .plain(let text):
-            return Text(.init(text))
-        case .spoiler(let id, let text):
-            let toggle = Text(.init("[[Spoiler]](hako://openspoiler:\(id))"))
-            return revealed.contains(id) ? toggle + Text(.init(text)) : toggle
+    private var markdown: String {
+        var id = 0
+        return text.replacing(/\[Spoiler[^\]]*\]([\s\S]*?)\[\/Spoiler\]/) { match -> String in
+            defer { id += 1 }
+            let toggle = "[[Spoiler]](hako://spoiler/\(id))"
+            return revealed.contains(id) ? toggle + match.1 : toggle
         }
-    }
-
-    private static func parse(_ text: String) -> [Segment] {
-        var segments: [Segment] = []
-        var remaining = text.startIndex
-        for (id, match) in text.matches(of: /\[Spoiler[^\]]*\]([\s\S]*?)\[\/Spoiler\]/).enumerated() {
-            if match.range.lowerBound > remaining {
-                segments.append(.plain(String(text[remaining..<match.range.lowerBound])))
-            }
-            segments.append(.spoiler(id: id, text: String(match.output.1)))
-            remaining = match.range.upperBound
-        }
-        if remaining < text.endIndex {
-            segments.append(.plain(String(text[remaining...])))
-        }
-        return segments
     }
 
     var body: some View {
-        segments.reduce(Text("")) { $0 + render($1) }
+        Text(.init(markdown))
             .environment(\.openURL, OpenURLAction { url in
-                guard url.scheme == "hako", url.host == "openspoiler", let id = url.port else {
-                    openURL(url)
-                    return .handled
-                }
-                if revealed.contains(id) {
-                    revealed.remove(id)
+                if url.scheme == "hako", url.host() == "spoiler", let id = Int(url.lastPathComponent) {
+                    revealed.formSymmetricDifference([id])
                 } else {
-                    revealed.insert(id)
+                    openURL(url)
                 }
                 return .handled
             })

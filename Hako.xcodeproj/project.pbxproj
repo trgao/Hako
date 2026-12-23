@@ -149,6 +149,7 @@
 		EEA2F1B830CC309800C2104A /* InterestStackEntryItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA2F1B730CC309400C2104A /* InterestStackEntryItem.swift */; };
 		EEA2F1BC30D4E5A400C2104A /* ColorExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA2F1BB30D4E5A100C2104A /* ColorExtension.swift */; };
 		EEA2F1BE30D8CF5D00C2104A /* TextActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA2F1BD30D8CF5B00C2104A /* TextActions.swift */; };
+		EEA2F1D330DA91C800C2104A /* NumberExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA2F1D230DA91C400C2104A /* NumberExtension.swift */; };
 		EEA5E93F2CEE825B00B2513B /* ImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA5E93E2CEE825800B2513B /* ImageCache.swift */; };
 		EEA5E9412CEE826900B2513B /* ItemCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA5E9402CEE826200B2513B /* ItemCache.swift */; };
 		EEA5E94E2CEE8D4100B2513B /* GeneralView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA5E94D2CEE8D3B00B2513B /* GeneralView.swift */; };
@@ -419,6 +420,7 @@
 		EEA2F1B730CC309400C2104A /* InterestStackEntryItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterestStackEntryItem.swift; sourceTree = "<group>"; };
 		EEA2F1BB30D4E5A100C2104A /* ColorExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorExtension.swift; sourceTree = "<group>"; };
 		EEA2F1BD30D8CF5B00C2104A /* TextActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextActions.swift; sourceTree = "<group>"; };
+		EEA2F1D230DA91C400C2104A /* NumberExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberExtension.swift; sourceTree = "<group>"; };
 		EEA5E93E2CEE825800B2513B /* ImageCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCache.swift; sourceTree = "<group>"; };
 		EEA5E9402CEE826200B2513B /* ItemCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemCache.swift; sourceTree = "<group>"; };
 		EEA5E94D2CEE8D3B00B2513B /* GeneralView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralView.swift; sourceTree = "<group>"; };
@@ -1228,6 +1230,7 @@
 		EED406902FB04073003D50A2 /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
+				EEA2F1D230DA91C400C2104A /* NumberExtension.swift */,
 				EEA2F1BB30D4E5A100C2104A /* ColorExtension.swift */,
 				EEE1FA032EE32DCB0045B7B5 /* ArrayExtension.swift */,
 				EE00FE052E2292C8001A3836 /* ViewExtension.swift */,
@@ -1589,6 +1592,7 @@
 				EECA42282FFCCB1B0099A19B /* Episode.swift in Sources */,
 				EE33A4D22BE1FC0C00A98F00 /* TopViewController.swift in Sources */,
 				EEEEA3152DD22CC400302A81 /* ErrorView.swift in Sources */,
+				EEA2F1D330DA91C800C2104A /* NumberExtension.swift in Sources */,
 				EE960E812DD389BC00E4EDC9 /* SequenceExtension.swift in Sources */,
 				EE9A891E2BEF39790048DD73 /* ThirdPartyListItem.swift in Sources */,
 				EE7807852F28F64C001522BD /* LoadingEnum.swift in Sources */,
@@ -1663,7 +1667,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.8.4;
+				MARKETING_VERSION = 1.8.5;
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
@@ -1700,7 +1704,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.8.4;
+				MARKETING_VERSION = 1.8.5;
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
@@ -1866,7 +1870,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.8.4;
+				MARKETING_VERSION = 1.8.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.trgao.hako;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -1902,7 +1906,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.8.4;
+				MARKETING_VERSION = 1.8.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.trgao.hako;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

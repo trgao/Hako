@@ -37,7 +37,7 @@ struct EpisodesListView: View {
                                             .foregroundStyle(.secondary)
                                             .font(.footnote)
                                     }
-                                    Text("\(episode.score == nil ? "N/A" : "\(episode.score! * 2)") ⭐, \(episode.duration == nil || episode.duration == 0 ? "?" : "\(episode.duration! / 60)") mins")
+                                    Text("\(episode.score.map { $0 * 2 }.formatScore()), \(episode.duration.map { $0 / 60 }.formatCount("min"))")
                                         .foregroundStyle(.secondary)
                                         .font(.footnote)
                                     HStack {

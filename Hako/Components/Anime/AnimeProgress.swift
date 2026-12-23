@@ -9,7 +9,6 @@ import SwiftUI
 
 struct AnimeProgress: View {
     private let anime: Anime
-    private let numEpisodes: String
     private let isLoading: Bool
     private let networker = NetworkManager.shared
 
@@ -31,11 +30,6 @@ struct AnimeProgress: View {
     init(anime: Anime, isLoading: Bool) {
         self.anime = anime
         self.isLoading = isLoading
-        if let numEpisodes = anime.numEpisodes, numEpisodes > 0 {
-            self.numEpisodes = String(numEpisodes)
-        } else {
-            self.numEpisodes = "?"
-        }
     }
 
     var body: some View {
@@ -56,7 +50,7 @@ struct AnimeProgress: View {
                             .foregroundStyle(status?.toColour() ?? .primary)
                             .bold()
                         Spacer()
-                        Label("\(numEpisodesWatched) / \(numEpisodes)", systemImage: "video.fill")
+                        Label("\(numEpisodesWatched) / \(anime.numEpisodes.formatCount())", systemImage: "video.fill")
                             .labelStyle(.reducedSpace)
                     }
                     ProgressView(value: watchProgress).tint(status?.toColour())

@@ -10,8 +10,6 @@ import SwiftUI
 struct MangaProgress: View {
     @EnvironmentObject private var settings: SettingsManager
     private let manga: Manga
-    private let numChapters: String
-    private let numVolumes: String
     private let isLoading: Bool
     private let networker = NetworkManager.shared
 
@@ -44,16 +42,6 @@ struct MangaProgress: View {
     init(manga: Manga, isLoading: Bool) {
         self.manga = manga
         self.isLoading = isLoading
-        if let numChapters = manga.numChapters, numChapters > 0 {
-            self.numChapters = String(numChapters)
-        } else {
-            self.numChapters = "?"
-        }
-        if let numVolumes = manga.numVolumes, numVolumes > 0 {
-            self.numVolumes = String(numVolumes)
-        } else {
-            self.numVolumes = "?"
-        }
     }
 
     var body: some View {
@@ -74,9 +62,9 @@ struct MangaProgress: View {
                             .foregroundStyle(status?.toColour() ?? .primary)
                             .bold()
                         Spacer()
-                        Label("\(numVolumesRead) / \(numVolumes)", systemImage: "book.closed.fill")
+                        Label("\(numVolumesRead) / \(manga.numVolumes.formatCount())", systemImage: "book.closed.fill")
                             .labelStyle(.reducedSpace)
-                        Label("\(numChaptersRead) / \(numChapters)", systemImage: "book.pages.fill")
+                        Label("\(numChaptersRead) / \(manga.numChapters.formatCount())", systemImage: "book.pages.fill")
                             .labelStyle(.reducedSpace)
                     }
                     Group {

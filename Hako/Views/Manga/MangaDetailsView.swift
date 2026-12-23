@@ -58,7 +58,7 @@ struct MangaDetailsView: View {
                                 ImageCarousel(id: "manga\(manga.id)", imageUrl: manga.mainPicture?.large, pictures: manga.pictures)
                                 TitleText(romaji: manga.title, english: manga.alternativeTitles?.en, native: manga.alternativeTitles?.ja)
                                 HStack {
-                                    Text("\(manga.mean == nil ? "N/A" : String(manga.mean!)) ⭐")
+                                    Text(manga.mean.formatScore())
                                     if let myScore = listStatus?.score, myScore > 0 {
                                         Label("\(myScore) ⭐", systemImage: "person.fill")
                                             .labelStyle(.reducedSpace)
@@ -72,7 +72,7 @@ struct MangaDetailsView: View {
                                     if let mediaType = manga.mediaType, let status = manga.status {
                                         Text("\(mediaType.formatMediaType()) ・ \(status.formatStatus())")
                                     }
-                                    Text("\(manga.numVolumes == 0 || manga.numVolumes == nil ? "?" : String(manga.numVolumes!)) volume\(manga.numVolumes == 1 ? "" : "s"), \(manga.numChapters == 0 || manga.numChapters == nil ? "?" : String(manga.numChapters!)) chapter\(manga.numChapters == 1 ? "" : "s")")
+                                    Text("\(manga.numVolumes.formatCount("volume")), \(manga.numChapters.formatCount("chapter"))")
                                 }
                                 .foregroundStyle(.secondary)
                                 .font(.caption)

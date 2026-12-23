@@ -58,7 +58,7 @@ struct AnimeDetailsView: View {
                                 ImageCarousel(id: "anime\(anime.id)", imageUrl: anime.mainPicture?.large, pictures: anime.pictures)
                                 TitleText(romaji: anime.title, english: anime.alternativeTitles?.en, native: anime.alternativeTitles?.ja)
                                 HStack {
-                                    Text("\(anime.mean == nil ? "N/A" : String(anime.mean!)) ⭐")
+                                    Text(anime.mean.formatScore())
                                     if let myScore = listStatus?.score, myScore > 0 {
                                         Label("\(myScore) ⭐", systemImage: "person.fill")
                                             .labelStyle(.reducedSpace)
@@ -75,7 +75,7 @@ struct AnimeDetailsView: View {
                                     if let mediaType = anime.mediaType, let status = anime.status {
                                         Text("\(mediaType.formatMediaType()) ・ \(status.formatStatus())")
                                     }
-                                    Text("\(anime.numEpisodes == 0 || anime.numEpisodes == nil ? "?" : String(anime.numEpisodes!)) episode\(anime.numEpisodes == 1 ? "" : "s"), \((anime.averageEpisodeDuration == 0 || anime.averageEpisodeDuration == nil) ? "?" : String(anime.averageEpisodeDuration! / 60)) minutes")
+                                    Text("\(anime.numEpisodes.formatCount("episode")), \(anime.averageEpisodeDuration.map { $0 / 60 }.formatCount("minute"))")
                                 }
                                 .foregroundStyle(.secondary)
                                 .font(.caption)

@@ -12,8 +12,6 @@ struct MangaListItem: View {
     @ObservedObject private var networker = NetworkManager.shared
     @Binding private var selectedManga: MALListManga?
     private let manga: MALListManga
-    private let numChapters: String
-    private let numVolumes: String
     private let isLoading: Bool
     private let isOtherUser: Bool
 
@@ -52,17 +50,6 @@ struct MangaListItem: View {
         self.isLoading = isLoading
         self.isOtherUser = isOtherUser
         self._selectedManga = selectedManga
-
-        if let chapters = manga.node.numChapters, chapters > 0 {
-            self.numChapters = String(chapters)
-        } else {
-            self.numChapters = "?"
-        }
-        if let volumes = manga.node.numVolumes, volumes > 0 {
-            self.numVolumes = String(volumes)
-        } else {
-            self.numVolumes = "?"
-        }
     }
 
     var body: some View {
@@ -83,7 +70,7 @@ struct MangaListItem: View {
                                 Text(status.formatStatus())
                             }
                             HStack {
-                                Text("\(manga.node.mean == nil ? "N/A" : String(manga.node.mean!)) ⭐")
+                                Text(manga.node.mean.formatScore())
                                 if let score = listStatus?.score, score > 0 {
                                     Label("\(score) ⭐", systemImage: "person.fill")
                                         .labelStyle(.reducedSpace)
@@ -110,8 +97,8 @@ struct MangaListItem: View {
                                 .tint(listStatus?.status?.toColour())
                             Group {
                                 HStack {
-                                    Label("\(numVolumesRead) / \(numVolumes)", systemImage: "book.closed.fill")
-                                    Label("\(numChaptersRead) / \(numChapters)", systemImage: "book.pages.fill")
+                                    Label("\(numVolumesRead) / \(manga.node.numVolumes.formatCount())", systemImage: "book.closed.fill")
+                                    Label("\(numChaptersRead) / \(manga.node.numChapters.formatCount())", systemImage: "book.pages.fill")
                                 }
                                 if listStatus?.isRereading == true {
                                     Label("Rereading", systemImage: "repeat")

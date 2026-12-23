@@ -28,9 +28,9 @@ struct InterestStackEntryItem: View {
             parts.append(String(year))
         }
         if let episodes = entry.episodes {
-            parts.append("\(episodes) \(episodes == 1 ? "ep" : "eps")")
+            parts.append(episodes.formatCount("episode"))
         } else if let volumes = entry.volumes {
-            parts.append("\(volumes) \(volumes == 1 ? "vol" : "vols")")
+            parts.append(volumes.formatCount("volume"))
         }
         return parts.joined(separator: " ・ ")
     }

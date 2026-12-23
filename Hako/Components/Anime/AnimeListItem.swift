@@ -12,7 +12,6 @@ struct AnimeListItem: View {
     @ObservedObject private var networker = NetworkManager.shared
     @Binding private var selectedAnime: MALListAnime?
     private let anime: MALListAnime
-    private let numEpisodes: String
     private let isLoading: Bool
     private let isOtherUser: Bool
 
@@ -40,12 +39,6 @@ struct AnimeListItem: View {
         self.isLoading = isLoading
         self.isOtherUser = isOtherUser
         self._selectedAnime = selectedAnime
-
-        if let episodes = anime.node.numEpisodes, episodes > 0 {
-            self.numEpisodes = String(episodes)
-        } else {
-            self.numEpisodes = "?"
-        }
     }
 
     var body: some View {
@@ -66,7 +59,7 @@ struct AnimeListItem: View {
                                 Text(status.formatStatus())
                             }
                             HStack {
-                                Text("\(anime.node.mean == nil ? "N/A" : String(anime.node.mean!)) ⭐")
+                                Text(anime.node.mean.formatScore())
                                 if let score = listStatus?.score, score > 0 {
                                     Label("\(score) ⭐", systemImage: "person.fill")
                                         .labelStyle(.reducedSpace)
@@ -92,7 +85,7 @@ struct AnimeListItem: View {
                             ProgressView(value: watchProgress)
                                 .tint(listStatus?.status?.toColour())
                             Group {
-                                Label("\(numEpisodesWatched) / \(numEpisodes)", systemImage: "video.fill")
+                                Label("\(numEpisodesWatched) / \(anime.node.numEpisodes.formatCount())", systemImage: "video.fill")
                                 if listStatus?.isRewatching == true {
                                     Label("Rewatching", systemImage: "repeat")
                                 }
